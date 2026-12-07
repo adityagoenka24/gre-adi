@@ -2,38 +2,39 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sales Dashboard · Resarcio </title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="vendor/plotly.min.js"></script>
 <script src="vendor/xlsx.full.min.js"></script>
 <style>
 :root{
-  --bg:#070d1c;
-  --bg2:#0c1530;
-  --panel:#101a36;
-  --panel2:#16224a;
-  --line:rgba(255,255,255,0.08);
-  --line2:rgba(255,255,255,0.14);
-  --tx:#f1f5fc;
-  --tx2:#a8b6d6;
-  --tx3:#5b6b95;
-  --acc:#5b8def;
-  --acc2:#7aa3ff;
-  --gold:#f4cf6b;
-  --gold2:#f1b740;
-  --green:#22d39a;
-  --green2:#11b886;
-  --red:#fc7474;
-  --red2:#f04848;
-  --amber:#ffb547;
-  --amber2:#ff9a2a;
-  --violet:#a78bff;
-  --violet2:#8a6cff;
-  --teal:#3ed8e0;
+  --bg:#F4F5F7;          /* page */
+  --bg2:#FFFFFF;         /* raised surface */
+  --panel:#FFFFFF;       /* card */
+  --panel2:#F0F2F5;      /* table header / inset */
+  --line:#E3E6EB;        /* hairline */
+  --line2:#CFD4DC;       /* stronger hairline */
+  --tx:#141A22;          /* primary ink */
+  --tx2:#4A5568;         /* secondary ink */
+  --tx3:#79839A;         /* tertiary ink */
+  --acc:#2E6BD4;  --acc2:#1F55B0;
+  --gold:#B07E1B; --gold2:#8F6412;
+  --green:#128A63; --green2:#0E7554;
+  --red:#D64545;   --red2:#B92E2E;
+  --amber:#C77B12; --amber2:#A5620A;
+  --violet:#6742E0; --violet2:#5330C4;
+  --teal:#12808C;
   --display:'Plus Jakarta Sans','Inter',system-ui,sans-serif;
   --font:'Inter',system-ui,sans-serif;
   --mono:'JetBrains Mono',Menlo,monospace;
+  /* UI polish tokens */
+  --sh-1:0 1px 2px rgba(20,26,34,.05);
+  --sh-2:0 4px 14px rgba(20,26,34,.08);
+  --sh-3:0 18px 48px rgba(20,26,34,.16);
+  --r-1:6px; --r-2:10px;
+  --card:#FFFFFF;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--bg);color:var(--tx);font-family:var(--font);-webkit-font-smoothing:antialiased;min-height:100vh}
@@ -42,19 +43,19 @@ button{cursor:pointer;border:0;background:none;color:inherit;font:inherit}
 
 /* ─── ONBOARDING SCREENS ─────────────────────────── */
 .screen{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
-  background:radial-gradient(circle at 25% 0%,#16335a 0%,#070d1c 60%);padding:24px}
+  background:radial-gradient(ellipse at 50% -10%,#E8EDF6 0%,var(--bg) 62%);padding:24px}
 .screen.hidden{display:none!important}
 .onboard{width:min(640px,100%);background:var(--panel);color:var(--tx);
   border-radius:16px;padding:38px 40px;border:1px solid var(--line2);
-  box-shadow:0 24px 80px rgba(0,0,0,.55),0 0 0 1px rgba(91,141,239,.08) inset}
+  box-shadow:var(--sh-3)}
 .brand-mark{display:flex;align-items:center;gap:11px;font-family:var(--display);font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--tx);margin-bottom:6px}
-.brand-mark .dot{width:12px;height:12px;border-radius:3px;background:linear-gradient(135deg,var(--acc),var(--gold));display:inline-block}
+.brand-mark .dot{width:12px;height:12px;border-radius:3px;background:var(--acc);display:inline-block}
 .brand-mark .suffix{color:var(--gold)}
 .brand-tag{display:inline-block;font-family:var(--display);font-weight:800;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--tx3);margin-bottom:20px}
 .screen-sub{color:var(--tx2);line-height:1.6;margin-bottom:24px;font-size:14.5px}
 .choice-stack{display:grid;gap:11px}
-.choice-btn{display:flex;align-items:center;gap:16px;width:100%;border:1px solid var(--line2);border-radius:12px;background:rgba(255,255,255,0.03);padding:18px 20px;text-align:left;transition:.16s ease;color:inherit}
-.choice-btn:hover{border-color:var(--acc);background:rgba(91,141,239,.10);transform:translateY(-1px);box-shadow:0 10px 28px rgba(91,141,239,.18)}
+.choice-btn{display:flex;align-items:center;gap:16px;width:100%;border:1px solid var(--line2);border-radius:12px;background:rgba(20,26,34,.025);padding:18px 20px;text-align:left;transition:.16s ease;color:inherit}
+.choice-btn:hover{border-color:var(--acc);background:rgba(91,141,239,.10);transform:translateY(-1px);box-shadow:var(--sh-2)}
 .choice-btn.primary{border-color:rgba(244,207,107,.35);background:rgba(244,207,107,.06)}
 .choice-icon{flex-shrink:0;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(91,141,239,.18);color:var(--acc);font-family:var(--display);font-weight:900;font-size:14px;letter-spacing:.04em}
 .choice-icon.gold{background:rgba(244,207,107,.18);color:var(--gold)}
@@ -63,38 +64,38 @@ button{cursor:pointer;border:0;background:none;color:inherit;font:inherit}
 .divider{display:flex;align-items:center;gap:12px;color:var(--tx3);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.18em;margin:4px 0}
 .divider:before,.divider:after{content:'';height:1px;background:var(--line2);flex:1}
 
-.file-slot{position:relative;border:1.5px dashed var(--line2);border-radius:12px;padding:16px 18px;display:flex;gap:14px;align-items:center;background:rgba(255,255,255,0.02);transition:.16s ease;color:inherit}
+.file-slot{position:relative;border:1.5px dashed var(--line2);border-radius:12px;padding:16px 18px;display:flex;gap:14px;align-items:center;background:rgba(20,26,34,.02);transition:.16s ease;color:inherit}
 .file-slot:hover{border-color:var(--acc);background:rgba(91,141,239,.08)}
 .file-slot.done{border-style:solid;border-color:var(--green2);background:rgba(34,211,154,.08)}
 .file-slot input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.file-icon{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,0.06);color:var(--tx);font-family:var(--display);font-weight:900;font-size:14px}
+.file-icon{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(20,26,34,.05);color:var(--tx);font-family:var(--display);font-weight:900;font-size:14px}
 .file-slot.done .file-icon{background:var(--green2);color:#03261c}
 .file-title{font-family:var(--display);font-weight:800;font-size:13.5px;color:var(--tx)}
 .file-desc{font-size:12px;color:var(--tx2);margin-top:3px;line-height:1.5}
 .err{display:none;margin:12px 0;color:var(--red);font-size:12.5px;font-weight:700}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.btn-primary{border-radius:10px;background:var(--gold2);color:#231701;font-family:var(--display);font-weight:800;padding:11px 22px;box-shadow:0 8px 20px rgba(241,183,64,.30);font-size:13.5px;transition:.15s ease;border:0}
+.btn-primary{border-radius:10px;background:var(--gold2);color:#231701;font-family:var(--display);font-weight:800;padding:11px 22px;box-shadow:var(--sh-1);font-size:13.5px;transition:.15s ease;border:0}
 .btn-primary:hover{background:var(--gold);transform:translateY(-1px);box-shadow:0 12px 24px rgba(244,207,107,.40)}
 .btn-secondary{border:1px solid var(--line2);border-radius:10px;background:transparent;color:var(--tx2);font-family:var(--display);font-weight:700;padding:10px 18px;font-size:13px}
 .btn-secondary:hover{border-color:var(--acc);color:var(--acc)}
 
 /* ─── MAPPER ─────────────────────────── */
 #s-mapper{align-items:flex-start;overflow:auto;padding:32px 16px}
-.mapper{width:min(1020px,100%);background:var(--panel);color:var(--tx);border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.55);padding:32px 36px;border:1px solid var(--line2)}
+.mapper{width:min(1020px,100%);background:var(--panel);color:var(--tx);border-radius:16px;box-shadow:var(--sh-3);padding:32px 36px;border:1px solid var(--line2)}
 .mapper-title{font-family:var(--display);font-size:24px;font-weight:800;letter-spacing:-.03em;margin-bottom:4px}
 .mapper-sub{color:var(--tx2);line-height:1.55;margin-bottom:22px;font-size:13.5px}
 .map-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .map-section{grid-column:1/-1;font-family:var(--display);font-weight:800;color:var(--acc);padding:10px 0 6px;border-bottom:1px solid var(--line2);margin-top:10px;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
 .map-section.gold{color:var(--gold)}
 .map-section.violet{color:var(--violet)}
-.map-row{border:1px solid var(--line);background:rgba(255,255,255,0.02);border-radius:8px;padding:12px;display:flex;align-items:center;gap:12px}
+.map-row{border:1px solid var(--line);background:rgba(20,26,34,.02);border-radius:8px;padding:12px;display:flex;align-items:center;gap:12px}
 .map-label{width:180px;font-weight:800;color:var(--tx);font-family:var(--display);font-size:12.5px}
 .map-label small{display:block;font-family:var(--mono);font-weight:500;color:var(--tx3);font-size:10.5px;margin-top:3px;letter-spacing:.02em}
 .map-row select{flex:1;min-width:0;background:var(--bg2);border:1px solid var(--line2);color:var(--tx);font-size:12.5px;padding:7px 9px;border-radius:6px;font-family:var(--font);outline:none}
 .map-row select:focus{border-color:var(--acc)}
-.preview{margin:16px 0 0;border:1px solid var(--line);background:rgba(255,255,255,0.02);border-radius:8px;padding:14px;color:var(--tx2);line-height:1.85;max-height:180px;overflow:auto;font-size:12px;font-family:var(--mono)}
+.preview{margin:16px 0 0;border:1px solid var(--line);background:rgba(20,26,34,.02);border-radius:8px;padding:14px;color:var(--tx2);line-height:1.85;max-height:180px;overflow:auto;font-size:12px;font-family:var(--mono)}
 .loader{text-align:center;color:rgba(255,255,255,.85)}
-.spinner{width:46px;height:46px;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:var(--gold);margin:0 auto 18px;animation:spin .8s linear infinite}
+.spinner{width:46px;height:46px;border-radius:50%;border:4px solid rgba(20,26,34,.12);border-top-color:var(--gold);margin:0 auto 18px;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ─── APP SHELL ─────────────────────────── */
@@ -102,17 +103,17 @@ button{cursor:pointer;border:0;background:none;color:inherit;font:inherit}
 #app.visible{display:flex}
 
 .topbar{position:relative;z-index:50;height:54px;display:flex;align-items:center;gap:18px;padding:0 26px;
-  background:linear-gradient(180deg,rgba(7,13,28,.97),rgba(7,13,28,.85));
+  background:var(--bg2);
   border-bottom:1px solid var(--line);backdrop-filter:blur(20px)}
 .app-brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:-.025em;color:var(--tx)}
-.app-brand .dot{width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,var(--acc),var(--gold))}
+.app-brand .dot{width:10px;height:10px;border-radius:3px;background:var(--acc)}
 .app-brand .suffix{color:var(--gold)}
 .client-line{font-size:12px;color:var(--tx2);border-left:1px solid var(--line2);padding-left:14px}
 .client-line strong{color:var(--tx);font-weight:800;display:block;font-size:13px;letter-spacing:.01em}
 .top-spacer{flex:1}
-.slide-counter{font-family:var(--mono);font-size:13px;color:var(--tx2);font-weight:700;letter-spacing:.04em;padding:6px 13px;background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:8px}
+.slide-counter{font-family:var(--mono);font-size:13px;color:var(--tx2);font-weight:700;letter-spacing:.04em;padding:6px 13px;background:rgba(20,26,34,.03);border:1px solid var(--line2);border-radius:8px}
 .slide-counter b{color:var(--gold);font-weight:800;margin-right:2px}
-.thin-btn{border:1px solid var(--line2);background:rgba(255,255,255,.03);border-radius:8px;height:34px;padding:0 13px;color:var(--tx2);font-family:var(--display);font-weight:700;font-size:12px;transition:.14s ease;display:inline-flex;align-items:center;gap:6px}
+.thin-btn{border:1px solid var(--line2);background:rgba(20,26,34,.025);border-radius:8px;height:34px;padding:0 13px;color:var(--tx2);font-family:var(--display);font-weight:700;font-size:12px;transition:.14s ease;display:inline-flex;align-items:center;gap:6px}
 .thin-btn:hover{border-color:var(--gold);color:var(--gold)}
 .thin-btn.icon{padding:0 10px}
 
@@ -122,7 +123,7 @@ button{cursor:pointer;border:0;background:none;color:inherit;font:inherit}
 .deck{flex:1;overflow-y:auto;scroll-snap-type:y proximity;scroll-behavior:smooth;position:relative}
 .deck::-webkit-scrollbar{width:6px}
 .deck::-webkit-scrollbar-track{background:transparent}
-.deck::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.08);border-radius:3px}
+.deck::-webkit-scrollbar-thumb{background:rgba(20,26,34,.07);border-radius:3px}
 .deck::-webkit-scrollbar-thumb:hover{background:rgba(244,207,107,0.4)}
 .slide{min-height:calc(100vh - 100px);scroll-snap-align:start;padding:24px 48px 56px;display:flex;flex-direction:column;gap:16px;position:relative;animation:fadeIn .4s ease}
 @keyframes fadeIn{from{opacity:.35;transform:translateY(8px)} to{opacity:1;transform:none}}
@@ -131,53 +132,60 @@ button{cursor:pointer;border:0;background:none;color:inherit;font:inherit}
 .slide-head .crumb{display:inline-block;font-family:var(--display);font-weight:800;font-size:10.5px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:6px}
 .slide-head h1{font-family:var(--display);font-size:30px;font-weight:800;letter-spacing:-.035em;color:var(--tx);line-height:1.05}
 .slide-head .sub{margin-top:9px;color:var(--tx2);line-height:1.55;font-size:14.5px;max-width:780px}
-.period-badge{display:flex;flex-direction:column;align-items:flex-end;gap:3px;border:1px solid var(--line2);background:rgba(255,255,255,0.03);border-radius:10px;padding:9px 16px;color:var(--tx);white-space:nowrap}
+.period-badge{display:flex;flex-direction:column;align-items:flex-end;gap:3px;border:1px solid var(--line2);background:rgba(20,26,34,.025);border-radius:10px;padding:9px 16px;color:var(--tx);white-space:nowrap}
 .period-badge .lbl{font-family:var(--display);font-size:9.5px;font-weight:800;color:var(--tx3);text-transform:uppercase;letter-spacing:.12em}
 .period-badge .val{font-family:var(--display);font-weight:800;font-size:13.5px;color:var(--gold);letter-spacing:-.01em}
 
 /* ─── KPI MEGA — for cover ─────────────────── */
 .mega-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;flex:1}
-.mega{position:relative;overflow:hidden;border-radius:18px;padding:30px 26px;color:#fff;
-  background:linear-gradient(135deg,#16335a 0%,#0d2342 100%);box-shadow:0 12px 38px rgba(0,0,0,.40);
-  border:1px solid var(--line2);display:flex;flex-direction:column;gap:8px;justify-content:space-between}
-.mega.blue{background:linear-gradient(135deg,#1d3a8a 0%,#15296a 100%)}
-.mega.green{background:linear-gradient(135deg,#0a5b41 0%,#067653 100%)}
-.mega.gold{background:linear-gradient(135deg,#7a4f12 0%,#a07330 100%)}
-.mega.amber{background:linear-gradient(135deg,#8a3413 0%,#b25a18 100%)}
-.mega.violet{background:linear-gradient(135deg,#3e1a72 0%,#5e2cb8 100%)}
-.mega.red{background:linear-gradient(135deg,#84140a 0%,#b62018 100%)}
-.mega::before{content:'';position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.06)}
-.mega::after{content:'';position:absolute;right:-60px;bottom:-60px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.04)}
-.mega .lbl{font-family:var(--display);font-size:11.5px;font-weight:800;color:rgba(255,255,255,.78);text-transform:uppercase;letter-spacing:.14em;position:relative;z-index:1}
-.mega .val{font-family:var(--display);font-size:54px;font-weight:800;letter-spacing:-.04em;line-height:1;position:relative;z-index:1;color:#fff}
-.mega .val .unit{font-size:22px;font-weight:700;color:rgba(255,255,255,.65);margin-left:3px}
-.mega .sub{margin-top:6px;font-size:13.5px;color:rgba(255,255,255,.85);line-height:1.45;display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
-.mega-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.12);font-weight:800;font-size:12px;letter-spacing:.02em}
-.mega-chip.up{background:rgba(34,211,154,.28);color:#7af0c2}
-.mega-chip.down{background:rgba(252,116,116,.28);color:#ffb5b5}
-.mega-chip.neutral{background:rgba(255,255,255,.16);color:#fff}
-.mega .spark{position:absolute;right:18px;bottom:14px;height:46px;width:140px;opacity:.85;z-index:0}
+.mega{position:relative;overflow:hidden;border-radius:var(--r-2);padding:26px 24px;color:var(--tx);
+  background:var(--panel);box-shadow:var(--sh-1);border:1px solid var(--line);
+  display:flex;flex-direction:column;gap:8px;justify-content:space-between;transition:.16s ease}
+.mega:hover{box-shadow:var(--sh-2);border-color:var(--line2)}
+.mega::before{content:'';position:absolute;left:0;top:0;right:0;height:4px;background:var(--acc)}
+.mega.blue::before{background:var(--acc)}    .mega.green::before{background:var(--green)}
+.mega.gold::before{background:var(--gold)}   .mega.amber::before{background:var(--amber)}
+.mega.violet::before{background:var(--violet)} .mega.red::before{background:var(--red)}
+.mega .lbl{font-family:var(--display);font-size:11.5px;font-weight:800;color:var(--tx3);
+  text-transform:uppercase;letter-spacing:.14em;position:relative;z-index:1}
+.mega .val{font-family:var(--mono);font-size:50px;font-weight:700;letter-spacing:-.01em;line-height:1.12;
+  position:relative;z-index:1;color:var(--tx);font-variant-numeric:tabular-nums}
+.mega.blue .val{color:var(--acc2)}   .mega.green .val{color:var(--green2)}
+.mega.gold .val{color:var(--gold2)}  .mega.amber .val{color:var(--amber2)}
+.mega.violet .val{color:var(--violet2)} .mega.red .val{color:var(--red2)}
+.mega .val .unit{font-size:22px;font-weight:700;color:var(--tx3);margin-left:3px}
+.mega .sub{margin-top:6px;font-size:13.5px;color:var(--tx2);line-height:1.45;display:flex;
+  align-items:center;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.mega-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;
+  background:rgba(20,26,34,.05);font-weight:800;font-size:12px;color:var(--tx2)}
+.mega-chip.up{background:rgba(18,138,99,.12);color:var(--green2)}
+.mega-chip.up::before{content:'\25B2';font-size:9px}
+.mega-chip.down{background:rgba(214,69,69,.12);color:var(--red2)}
+.mega-chip.down::before{content:'\25BC';font-size:9px}
+.mega-chip.neutral{background:rgba(20,26,34,.05);color:var(--tx2)}
+.mega .spark{position:absolute;right:16px;bottom:12px;height:44px;width:136px;opacity:.55;z-index:0}
+
 
 /* ─── KPI ROW — smaller, for sub-sections ─────────── */
 .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;flex-shrink:0}
 .kpi-row.five{grid-template-columns:repeat(5,1fr)}
 .kpi-row.three{grid-template-columns:repeat(3,1fr)}
 .kpi-row.six{grid-template-columns:repeat(6,1fr)}
-.kpi{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel) 0%,var(--bg2) 100%);
+.kpi{position:relative;border:1px solid var(--line);background:var(--panel);
   border-radius:14px;padding:18px 18px 16px;overflow:hidden;transition:.18s ease}
-.kpi:hover{transform:translateY(-2px);border-color:var(--line2);box-shadow:0 12px 28px rgba(0,0,0,.4)}
+.kpi:hover{transform:translateY(-2px);border-color:var(--line2);box-shadow:var(--sh-2)}
 .kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--acc)}
 .kpi.c0::before{background:var(--acc)} .kpi.c1::before{background:var(--green)}
 .kpi.c2::before{background:var(--amber)} .kpi.c3::before{background:var(--red)}
 .kpi.c4::before{background:var(--violet)} .kpi.c5::before{background:var(--gold)}
 .kpi-lbl{font-family:var(--display);font-size:10.5px;color:var(--tx3);font-weight:800;text-transform:uppercase;letter-spacing:.10em;margin-bottom:11px}
-.kpi-val{font-family:var(--display);font-size:30px;font-weight:800;letter-spacing:-.035em;color:var(--tx);line-height:1.05;word-break:break-word}
+.kpi-val{font-family:var(--mono);font-size:29px;font-weight:700;letter-spacing:-.005em;color:var(--tx);line-height:1.2;word-break:break-word;font-variant-numeric:tabular-nums}
 .kpi-val .unit{font-size:14px;font-weight:700;color:var(--tx3);margin-left:2px}
 .kpi-sub{margin-top:9px;color:var(--tx2);font-size:12.5px;line-height:1.5;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .kpi-sub .delta{display:inline-flex;align-items:center;gap:2px;font-weight:800;font-size:12px;padding:2.5px 8px;border-radius:6px;font-family:var(--display)}
 .kpi-sub .delta.up{background:rgba(34,211,154,.18);color:var(--green)}
 .kpi-sub .delta.down{background:rgba(252,116,116,.18);color:var(--red)}
-.kpi-sub .delta.flat{background:rgba(255,255,255,.08);color:var(--tx2)}
+.kpi-sub .delta.flat{background:rgba(20,26,34,.06);color:var(--tx2)}
 
 /* ─── CHARTS / CARDS ─────────────────── */
 /* Grids no longer flex-fill — they take whatever the card heights demand */
@@ -187,7 +195,7 @@ button{cursor:pointer;border:0;background:none;color:inherit;font:inherit}
 .grid.two-one{grid-template-columns:2fr 1fr}
 .grid.one-two{grid-template-columns:1fr 2fr}
 .grid.three-one{grid-template-columns:3fr 1fr}
-.card{border:1px solid var(--line);background:linear-gradient(180deg,var(--panel) 0%,var(--bg2) 100%);
+.card{border:1px solid var(--line);background:var(--panel);
   border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;
   transition:.16s ease;overflow:hidden;position:relative}
 .card:hover{border-color:var(--line2)}
@@ -215,17 +223,18 @@ button{cursor:pointer;border:0;background:none;color:inherit;font:inherit}
 
 /* ─── TABLE / LISTS ────────────────────── */
 .mini-list{display:flex;flex-direction:column;gap:7px}
-.mini-row{display:flex;align-items:center;gap:10px;padding:8px 12px;background:rgba(255,255,255,0.03);border-radius:8px;border:1px solid var(--line);font-size:13px}
+.mini-row{display:flex;align-items:center;gap:10px;padding:8px 12px;background:rgba(20,26,34,.025);border-radius:8px;border:1px solid var(--line);font-size:13px}
 .mini-row .rk{font-family:var(--display);font-weight:800;color:var(--tx3);font-size:12px;width:22px;text-align:right}
 .mini-row .nm{flex:1;color:var(--tx);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mini-row .vl{font-family:var(--display);font-weight:800;color:var(--gold);font-size:13.5px;white-space:nowrap}
+.mini-row .vl{font-family:var(--mono);font-weight:700;color:var(--gold);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .mini-row .vl.up{color:var(--green)}
 .mini-row .vl.down{color:var(--red)}
 
-.tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,0.02);max-height:320px}
+.tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:rgba(20,26,34,.02);max-height:320px}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
 th{position:sticky;top:0;background:var(--panel2);color:var(--tx3);font-family:var(--display);font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:11px 13px;border-bottom:1px solid var(--line2);white-space:nowrap;z-index:1}
 th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+td.num{font-family:var(--mono);letter-spacing:0}
 td{padding:10px 13px;border-bottom:1px solid var(--line);color:var(--tx2);white-space:nowrap;vertical-align:middle;font-family:var(--font)}
 tr:last-child td{border-bottom:0}
 tbody tr:hover td{background:rgba(91,141,239,.05);color:var(--tx)}
@@ -242,13 +251,13 @@ tbody tr:hover td{background:rgba(91,141,239,.05);color:var(--tx)}
 .badge.focus{background:rgba(91,141,239,.18);color:var(--acc2)}
 .badge.gold{background:rgba(244,207,107,.16);color:var(--gold)}
 .badge.violet{background:rgba(167,139,255,.18);color:var(--violet)}
-.badge.muted{background:rgba(255,255,255,.06);color:var(--tx2)}
+.badge.muted{background:rgba(20,26,34,.045);color:var(--tx2)}
 
 /* ─── PYRAMID (Doctor portfolio) ─────────── */
 .pyramid-list{display:flex;flex-direction:column;gap:6px;overflow:auto;max-height:420px}
 .pyramid-row{display:flex;align-items:center;gap:10px;padding:7px 0}
 .pyramid-row .pname{width:160px;font-weight:700;color:var(--tx);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--display)}
-.pyramid-bar-wrap{flex:1;height:22px;background:rgba(255,255,255,.04);border-radius:5px;display:flex;overflow:hidden}
+.pyramid-bar-wrap{flex:1;height:22px;background:rgba(20,26,34,.03);border-radius:5px;display:flex;overflow:hidden}
 .pyramid-seg{height:100%;display:flex;align-items:center;padding:0 7px;color:#fff;font-weight:800;font-size:10.5px;font-family:var(--display)}
 .pyramid-seg.super{background:var(--violet2)}
 .pyramid-seg.vip{background:var(--gold2);color:#231701}
@@ -259,6 +268,35 @@ tbody tr:hover td{background:rgba(91,141,239,.05);color:var(--tx)}
 .legend-row .swatch{width:10px;height:10px;border-radius:3px;display:inline-block}
 
 /* ─── ACTION CARDS ─────────────────── */
+/* ── Performance chain (slide 9) ────────────────────────────────────────
+   Five linked stages, read left to right as the field-force loop: budget ->
+   doctors -> revenue per doctor -> lift -> target. The ring marks the weakest
+   link, which is the whole point of the component. */
+.chain{display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:stretch;margin:2px 0 4px}
+.chain-stage{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:13px 14px 12px;margin-right:16px}
+.chain-stage:last-child{margin-right:0}
+.chain-stage::after{content:'';position:absolute;right:-16px;top:50%;width:16px;height:1px;
+  background:var(--line2);z-index:0}
+.chain-stage:last-child::after{display:none}
+.chain-stage.weak{border-color:var(--amber);box-shadow:0 0 0 2px rgba(197,123,18,.13)}
+.chain-lbl{font-family:var(--display);font-size:9.5px;font-weight:800;letter-spacing:.10em;
+  text-transform:uppercase;color:var(--tx3);display:flex;align-items:center;gap:6px}
+.chain-lbl .step{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;
+  background:var(--line2);color:var(--tx2);font-size:8.5px;letter-spacing:0}
+.chain-val{font-family:var(--mono);font-size:21px;font-weight:700;margin-top:5px;letter-spacing:0;
+  font-variant-numeric:tabular-nums;color:var(--tx)}
+.chain-val.good{color:var(--green)}.chain-val.warn{color:var(--amber)}.chain-val.bad{color:var(--red)}
+.chain-peer{font-size:10.5px;color:var(--tx3);margin-top:3px;font-weight:600}
+.chain-bar{height:4px;border-radius:3px;background:var(--line2);margin-top:8px;overflow:hidden;position:relative}
+.chain-bar i{display:block;height:100%;border-radius:3px;background:var(--acc)}
+.chain-bar i.good{background:var(--green)}.chain-bar i.warn{background:var(--amber)}.chain-bar i.bad{background:var(--red)}
+.chain-bar .mid{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--tx3);opacity:.45}
+.chain-diag{margin-top:9px;font-size:11.5px;line-height:1.45;color:var(--tx2);font-weight:600;
+  border-top:1px dashed var(--line2);padding-top:8px}
+.chain-note{font-size:11.5px;color:var(--tx3);margin:6px 2px 0;font-weight:600}
+@media (max-width:900px){.chain{grid-template-columns:repeat(2,1fr);gap:10px}
+  .chain-stage{margin-right:0}.chain-stage::after{display:none}}
 .action-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .action{position:relative;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:12px;padding:16px 18px}
 .action.red{border-left-color:var(--red)}
@@ -285,11 +323,11 @@ tbody tr:hover td{background:rgba(91,141,239,.05);color:var(--tx)}
 .register-grid thead th.sorted-desc::after{content:' ▼';color:var(--gold);font-size:9px}
 .register-grid thead th.num{text-align:right}
 .register-grid thead .col-filter-row th{position:sticky;top:32px;z-index:2;padding:4px 6px;background:var(--bg2);border-bottom:1px solid var(--line2);cursor:default;font-weight:400;text-transform:none;letter-spacing:0}
-.register-grid thead .col-filter-row input{width:100%;background:#101a36;border:1px solid var(--line2);border-radius:4px;color:var(--tx);font-size:10.5px;padding:3px 6px;font-family:var(--font);outline:none}
+.register-grid thead .col-filter-row input{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:4px;color:var(--tx);font-size:10.5px;padding:3px 6px;font-family:var(--font);outline:none}
 .register-grid thead .col-filter-row input:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(244,207,107,.15)}
-.register-grid tbody td{padding:6px 10px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+.register-grid tbody td{padding:6px 10px;border-bottom:1px solid rgba(20,26,34,.03);color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
 .register-grid tbody tr:hover{background:rgba(91,141,239,.05)}
-.register-grid tbody td.num{text-align:right;font-variant-numeric:tabular-nums;color:var(--tx)}
+.register-grid tbody td.num{text-align:right;font-variant-numeric:tabular-nums;color:var(--tx);font-family:var(--mono);letter-spacing:0}
 .register-grid tbody td.up{color:var(--green);font-weight:700}
 .register-grid tbody td.down{color:var(--red);font-weight:700}
 .register-grid tbody td.strong{color:var(--tx);font-weight:600}
@@ -298,10 +336,10 @@ tbody tr:hover td{background:rgba(91,141,239,.05);color:var(--tx)}
 
 /* ─── NAVIGATION DOTS ──────────────────── */
 .nav-dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:9px}
-.nav-dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--tx3);background:transparent;cursor:pointer;transition:.15s ease;position:relative}
+.nav-dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line2);background:transparent;cursor:pointer;transition:.15s ease;position:relative}
 .nav-dot:hover{border-color:var(--gold);transform:scale(1.2)}
 .nav-dot.active{background:var(--gold);border-color:var(--gold);transform:scale(1.25)}
-.nav-dot .nav-label{position:absolute;right:18px;top:50%;transform:translateY(-50%);background:var(--panel);color:var(--tx);padding:5px 11px;border-radius:6px;font-family:var(--display);font-size:11px;font-weight:700;white-space:nowrap;opacity:0;pointer-events:none;transition:.15s ease;border:1px solid var(--line2);box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.nav-dot .nav-label{position:absolute;right:18px;top:50%;transform:translateY(-50%);background:var(--panel);color:var(--tx);padding:5px 11px;border-radius:6px;font-family:var(--display);font-size:11px;font-weight:700;white-space:nowrap;opacity:0;pointer-events:none;transition:.15s ease;border:1px solid var(--line2);box-shadow:var(--sh-2)}
 .nav-dot:hover .nav-label{opacity:1}
 
 /* ─── ARROW NAV ─────────────────────── */
@@ -319,7 +357,7 @@ tbody tr:hover td{background:rgba(91,141,239,.05);color:var(--tx)}
 .watermark{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--tx3);letter-spacing:.04em;font-family:var(--mono)}
 
 /* ─── FILTER BAR ─────────────────── */
-.filter-bar{display:flex;align-items:center;gap:8px;padding:8px 24px;background:rgba(7,13,28,.94);border-bottom:1px solid var(--line);flex-wrap:wrap;overflow-x:auto;scrollbar-width:thin}
+.filter-bar{display:flex;align-items:center;gap:8px;padding:8px 24px;background:var(--bg2);border-bottom:1px solid var(--line);flex-wrap:wrap;overflow-x:auto;scrollbar-width:thin}
 .filter-bar::-webkit-scrollbar{height:3px}
 .filter-bar::-webkit-scrollbar-thumb{background:var(--line2);border-radius:2px}
 .f-group{display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
@@ -330,7 +368,7 @@ tbody tr:hover td{background:rgba(91,141,239,.05);color:var(--tx)}
 .f-input:focus,.f-select:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(244,207,107,.15)}
 .f-reset{height:28px;padding:0 11px;background:transparent;border:1px solid var(--line2);color:var(--tx2);font-family:var(--display);font-size:10.5px;font-weight:700;border-radius:6px;flex-shrink:0;letter-spacing:.03em}
 .f-reset:hover{border-color:var(--red);color:var(--red)}
-.fy-chip{margin-left:auto;height:28px;display:inline-flex;align-items:center;padding:0 12px;background:linear-gradient(90deg,rgba(244,207,107,.10),rgba(91,141,239,.10));border:1px solid var(--line2);border-radius:6px;font-family:var(--display);font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--gold);white-space:nowrap;flex-shrink:0}
+.fy-chip{margin-left:auto;height:28px;display:inline-flex;align-items:center;padding:0 12px;background:linear-gradient(90deg,rgba(176,126,27,.10),rgba(46,107,212,.08));border:1px solid var(--line2);border-radius:6px;font-family:var(--display);font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--gold);white-space:nowrap;flex-shrink:0}
 
 /* ─── CARD-LOCAL FILTER STRIP ──── */
 .card-filter{display:none!important}
@@ -342,14 +380,15 @@ tbody tr:hover td{background:rgba(91,141,239,.05);color:var(--tx)}
 .bullet-list{display:flex;flex-direction:column;gap:6px;overflow:auto;max-height:420px}
 .bullet-row{display:flex;align-items:center;gap:10px;padding:7px 0}
 .bullet-row .bname{width:158px;font-weight:700;color:var(--tx);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--display)}
-.bullet-track{flex:1;height:22px;background:rgba(255,255,255,.04);border-radius:5px;display:flex;overflow:hidden;position:relative}
+.bullet-track{flex:1;height:22px;background:rgba(20,26,34,.03);border-radius:5px;display:flex;overflow:hidden;position:relative}
 .bullet-fill{height:100%;display:flex;align-items:center;padding:0 7px;color:#fff;font-weight:800;font-size:10.5px;font-family:var(--display);white-space:nowrap}
 .bullet-fill.good{background:var(--green2)}
 .bullet-fill.warn{background:var(--amber2);color:#231701}
 .bullet-fill.bad{background:var(--red2)}
-.bullet-fill.muted{background:rgba(255,255,255,.10);color:var(--tx2)}
+.bullet-fill.muted{background:rgba(20,26,34,.09);color:var(--tx2)}
 .bullet-over{height:100%;background:var(--green);opacity:.5}
-.bullet-marker{position:absolute;top:0;bottom:0;width:2px;background:var(--teal);z-index:2}
+.bullet-marker{position:absolute;top:0;bottom:0;width:2px;background:var(--tx);z-index:2}
+.bullet-marker.marker-80{opacity:.55}
 .bullet-val{width:56px;text-align:right;font-weight:800;color:var(--tx);font-family:var(--display);font-size:13px}
 .bullet-row .bflag{width:14px;text-align:center;font-size:10px;color:var(--amber)}
 
@@ -362,21 +401,15 @@ tbody tr:hover td{background:rgba(91,141,239,.05);color:var(--tx)}
 /* ─── VP LOCK ───────────────────────────────────── */
 .vp-lock{display:grid;place-items:center;text-align:center;gap:10px;padding:26px;color:var(--tx3);font-size:13px;line-height:1.55}
 .vp-lock .ic{font-size:20px;color:var(--tx3)}
-.vp-locked-blur{filter:blur(5px);opacity:.35;pointer-events:none;user-select:none}
-.vp-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-family:var(--display);
-  font-weight:800;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;cursor:pointer;
-  background:rgba(255,255,255,.06);color:var(--tx2);border:1px solid var(--line2)}
-.vp-chip:hover{border-color:var(--gold);color:var(--gold)}
-.vp-chip.on{background:rgba(244,207,107,.16);color:var(--gold);border-color:rgba(244,207,107,.35)}
 
 /* ─── YOY HERO STRIP / YOY BAND ─── */
 .yoy-band{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
-.yoy-tile{padding:11px 14px;border:1px solid var(--line2);border-radius:10px;background:linear-gradient(140deg,rgba(91,141,239,.08),rgba(255,255,255,.01));position:relative;overflow:hidden}
+.yoy-tile{padding:11px 14px;border:1px solid var(--line2);border-radius:10px;background:linear-gradient(140deg,rgba(91,141,239,.08),rgba(20,26,34,.03));position:relative;overflow:hidden}
 .yoy-tile::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
 .yoy-tile.up::after{background:var(--green)}
 .yoy-tile.down::after{background:var(--red)}
 .yoy-tile .lbl{font-family:var(--display);font-size:9.5px;font-weight:800;color:var(--tx3);text-transform:uppercase;letter-spacing:.10em}
-.yoy-tile .val{font-family:var(--display);font-size:21px;font-weight:900;color:var(--tx);margin-top:3px;letter-spacing:.01em}
+.yoy-tile .val{font-family:var(--mono);font-size:20px;font-weight:700;color:var(--tx);margin-top:3px;letter-spacing:0;font-variant-numeric:tabular-nums}
 .yoy-tile .sub{font-size:10.5px;color:var(--tx2);margin-top:2px;font-weight:500}
 .yoy-tile.up .val{color:var(--green)}
 .yoy-tile.down .val{color:var(--red)}
@@ -386,22 +419,22 @@ tbody tr:hover td{background:rgba(91,141,239,.05);color:var(--tx)}
 .rank-chip.flat{background:rgba(168,182,214,.14);color:var(--tx2)}
 
 /* ─── CROSS-FILTER BANNER ──────── */
-.cf-bar{display:none;align-items:center;gap:10px;margin:0 24px;margin-top:12px;border:1px solid rgba(244,207,107,.35);background:linear-gradient(90deg,rgba(244,207,107,.10),rgba(244,207,107,.02));color:var(--gold);border-radius:8px;padding:9px 14px;font-weight:700;font-size:12px;font-family:var(--display)}
+.cf-bar{display:none;align-items:center;gap:10px;margin:0 24px;margin-top:12px;border:1px solid rgba(244,207,107,.35);background:linear-gradient(90deg,rgba(176,126,27,.10),rgba(176,126,27,.02));color:var(--gold);border-radius:8px;padding:9px 14px;font-weight:700;font-size:12px;font-family:var(--display)}
 .cf-bar.on{display:flex}
 .cf-bar .ic{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:rgba(244,207,107,.20);font-weight:900;font-size:11px}
 .cf-bar button{margin-left:auto;color:var(--gold);font-weight:900;padding:3px 10px;border-radius:5px;border:1px solid rgba(244,207,107,.35);font-family:var(--display);font-size:10.5px;background:transparent}
 .cf-bar button:hover{background:rgba(244,207,107,.12)}
 
 /* ─── EXPAND BUTTON ─────────────── */
-.expand-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line2);background:rgba(255,255,255,0.03);color:var(--tx2);font-size:10.5px;font-weight:800;border-radius:6px;height:26px;padding:0 9px;font-family:var(--display);letter-spacing:.04em;transition:.15s ease;cursor:pointer;flex-shrink:0}
+.expand-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line2);background:rgba(20,26,34,.025);color:var(--tx2);font-size:10.5px;font-weight:800;border-radius:6px;height:26px;padding:0 9px;font-family:var(--display);letter-spacing:.04em;transition:.15s ease;cursor:pointer;flex-shrink:0}
 .expand-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(244,207,107,.10)}
 .expand-btn::before{content:'⤢';font-weight:900;font-size:12px}
 
 /* ─── CHART MODAL ──────────────── */
 .chart-modal{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:24px}
 .chart-modal.on{display:flex}
-.chart-modal-overlay{position:absolute;inset:0;background:rgba(7,13,28,.80);backdrop-filter:blur(8px);cursor:pointer}
-.chart-modal-box{position:relative;width:min(1400px,96vw);height:min(900px,92vh);background:var(--panel);border-radius:14px;box-shadow:0 32px 80px rgba(0,0,0,.65);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line2)}
+.chart-modal-overlay{position:absolute;inset:0;background:rgba(20,26,34,.44);backdrop-filter:blur(8px);cursor:pointer}
+.chart-modal-box{position:relative;width:min(1400px,96vw);height:min(900px,92vh);background:var(--panel);border-radius:14px;box-shadow:var(--sh-3);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line2)}
 .chart-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:18px 22px 14px;border-bottom:1px solid var(--line);flex-shrink:0}
 .chart-modal-head-left{min-width:0;flex:1}
 .chart-modal-title{font-family:var(--display);font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--tx)}
@@ -433,18 +466,18 @@ tbody tr:hover td{background:rgba(91,141,239,.05);color:var(--tx)}
 #op-root{flex:1;min-height:0;overflow-y:auto;padding:0 26px 40px}
 #op-root::-webkit-scrollbar{width:8px}
 #op-root::-webkit-scrollbar-track{background:transparent}
-#op-root::-webkit-scrollbar-thumb{background:rgba(255,255,255,.10);border-radius:4px}
+#op-root::-webkit-scrollbar-thumb{background:rgba(20,26,34,.09);border-radius:4px}
 #op-root::-webkit-scrollbar-thumb:hover{background:rgba(244,207,107,.4)}
 .op-tabs{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:8px;
-  padding:14px 0 12px;background:linear-gradient(180deg,var(--bg) 70%,transparent);margin-bottom:6px}
+  padding:14px 0 12px;background:linear-gradient(180deg,var(--bg) 74%,transparent);margin-bottom:6px}
 .op-tab{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.01em;
-  color:var(--tx3);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  color:var(--tx3);background:rgba(20,26,34,.03);border:1px solid rgba(20,26,34,.06);
   padding:9px 16px;border-radius:11px;cursor:pointer;transition:all .16s;white-space:nowrap}
-.op-tab:hover{color:var(--tx);border-color:rgba(255,255,255,.18)}
-.op-tab.active{color:#fff;background:linear-gradient(135deg,var(--acc),#3a6fd8);border-color:transparent;
-  box-shadow:0 6px 18px rgba(58,111,216,.32)}
+.op-tab:hover{color:var(--tx);border-color:rgba(20,26,34,.15)}
+.op-tab.active{color:#fff;background:var(--acc);border-color:transparent;
+  box-shadow:var(--sh-2)}
 .op-tab.reg{font-size:12px;color:var(--tx3);background:transparent}
-.op-tab.reg.active{background:rgba(255,255,255,.1);color:#fff;box-shadow:none}
+.op-tab.reg.active{background:var(--panel2);color:var(--tx);border-color:var(--line2);box-shadow:none}
 .op-tab-spacer{flex:1}
 .op-screen{display:none;animation:opfade .22s ease}
 .op-screen.active{display:block}
@@ -452,31 +485,31 @@ tbody tr:hover td{background:rgba(91,141,239,.05);color:var(--tx)}
 .op-screenhead{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:4px 0 14px}
 .op-eyebrow{font-family:var(--display);font-weight:800;font-size:11px;letter-spacing:.14em;
   text-transform:uppercase;color:var(--acc);margin-bottom:4px}
-.op-h2{font-family:var(--display);font-weight:800;font-size:24px;color:#fff;margin:0;letter-spacing:-.01em}
+.op-h2{font-family:var(--display);font-weight:800;font-size:24px;color:var(--tx);margin:0;letter-spacing:-.01em}
 .op-period{text-align:right;font-size:12px}
 .op-period .lbl{display:block;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.08em;font-size:10px}
 .op-period .val{font-family:var(--display);font-weight:800;color:var(--tx);font-size:13px}
 .op-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:16px}
-.op-kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;position:relative;overflow:hidden}
+.op-kpi{background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-1);border-radius:var(--r-2);padding:16px 16px 14px;position:relative;overflow:hidden}
 .op-kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--acc)}
 .op-kpi.blue::before{background:var(--acc)} .op-kpi.green::before{background:var(--green)}
 .op-kpi.red::before{background:var(--red)} .op-kpi.amber::before{background:var(--amber)}
 .op-kpi.gold::before{background:var(--gold)} .op-kpi.violet::before{background:var(--violet)}
 .op-kpi .lbl{font-family:var(--display);font-weight:800;font-size:11px;letter-spacing:.06em;
   text-transform:uppercase;color:var(--tx3);margin-bottom:7px}
-.op-kpi .val{font-family:var(--display);font-weight:800;font-size:25px;color:#fff;line-height:1.05;letter-spacing:-.02em}
+.op-kpi .val{font-family:var(--mono);font-weight:700;font-size:24px;color:var(--tx);font-variant-numeric:tabular-nums;line-height:1.15;letter-spacing:-.005em}
 .op-kpi .sub{font-size:11.5px;color:var(--tx2);margin-top:7px;line-height:1.35}
 .op-kpi .chip{display:inline-block;font-family:var(--display);font-weight:800;font-size:11px;
   padding:2px 8px;border-radius:7px;margin-top:8px}
 .op-kpi .chip.up{background:rgba(34,211,154,.16);color:var(--green)}
 .op-kpi .chip.down{background:rgba(240,72,72,.16);color:var(--red)}
-.op-kpi .chip.neutral{background:rgba(255,255,255,.08);color:var(--tx2)}
+.op-kpi .chip.neutral{background:rgba(20,26,34,.06);color:var(--tx2)}
 .op-mount{margin-bottom:16px}
 .op-grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;align-items:start}
 .op-toggcol{display:flex;flex-direction:column;gap:10px}
 .op-togghead{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .op-togg-lbl{font-family:var(--display);font-weight:800;font-size:13px;color:var(--tx);letter-spacing:.02em}
-.op-switch{display:inline-flex;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:3px}
+.op-switch{display:inline-flex;background:rgba(20,26,34,.04);border:1px solid rgba(20,26,34,.09);border-radius:9px;padding:3px}
 .op-switch button{font-family:var(--display);font-weight:800;font-size:11px;color:var(--tx3);
   background:transparent;border:0;padding:5px 11px;border-radius:7px;cursor:pointer;transition:all .14s}
 .op-switch button.on{background:var(--acc);color:#fff}
@@ -487,12 +520,12 @@ tbody tr:hover td{background:rgba(91,141,239,.05);color:var(--tx)}
   text-transform:uppercase;color:var(--gold);margin-bottom:10px}
 .op-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .op-actions:empty::after{content:'No actions surface from current data.';color:var(--tx3);font-size:12px}
-.op-act{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 14px;border-left:4px solid var(--acc)}
+.op-act{background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-1);border-radius:var(--r-2);padding:13px 14px;border-left:4px solid var(--acc)}
 .op-act.red{border-left-color:var(--red)} .op-act.green{border-left-color:var(--green)}
 .op-act.amber{border-left-color:var(--amber)} .op-act.gold{border-left-color:var(--gold)}
 .op-act.violet{border-left-color:var(--violet)}
 .op-act .albl{font-family:var(--display);font-weight:800;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3)}
-.op-act h4{font-family:var(--display);font-weight:800;font-size:14px;color:#fff;margin:5px 0 4px}
+.op-act h4{font-family:var(--display);font-weight:800;font-size:14px;color:var(--tx);margin:5px 0 4px}
 .op-act .ameta{font-size:11.5px;color:var(--tx2);line-height:1.4}
 @media(max-width:1100px){.op-kpis{grid-template-columns:repeat(2,1fr)}.op-grid2{grid-template-columns:1fr}.op-actions{grid-template-columns:1fr}}
 
@@ -567,8 +600,8 @@ tbody tr:hover td{background:rgba(91,141,239,.05);color:var(--tx)}
   .nav-dots{display:none}
 
   /* ─── HIDE REGISTER SECTIONS ON MOBILE ─── */
-  #slide-13,#slide-14,
-  #op-screen-3,#op-screen-4,
+  #slide-13,#slide-14,#slide-15,
+  #op-screen-4,#op-screen-5,#op-screen-6,
   .op-tab.reg,.op-tab-spacer{display:none!important}
 }
 
@@ -580,6 +613,33 @@ tbody tr:hover td{background:rgba(91,141,239,.05);color:var(--tx)}
   .slide-head h1{font-size:20px}
   .mega .val{font-size:34px}
   .chart,.chart.md,.chart.lg,.chart.xl,.chart.fixed-md,.chart.fixed-lg{height:260px}
+}
+
+/* ── UI polish additions (no layout change) ────────────────────── */
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:var(--r-1)}
+.thin-btn,.f-select,.f-input,.f-reset,.expand-btn,.btn-secondary{box-shadow:var(--sh-1)}
+.card{box-shadow:var(--sh-1)}
+.card:hover{box-shadow:var(--sh-2)}
+.kpi{box-shadow:var(--sh-1)}
+.badge.good::before{content:'\2713 '}
+.badge.bad::before,.badge.warn::before{content:'! '}
+.bullet-fill.good::before{content:'\2713 ';font-size:9px}
+.bullet-fill.warn::before{content:'~ ';font-size:9px}
+.bullet-fill.bad::before{content:'! ';font-size:9px}
+table tbody tr:hover td{background:rgba(46,107,212,.05)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2);border:2px solid var(--bg);border-radius:999px}
+::-webkit-scrollbar-thumb:hover{background:var(--tx3)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+@media print{
+  .topbar,.filter-bar,.nav-dots,.arrow-nav,.expand-btn,.op-tabs{display:none!important}
+  body{overflow:visible}.deck{overflow:visible}
+  .slide,.op-screen{page-break-after:always}
+  .card,.mega,.kpi{break-inside:avoid;box-shadow:none;border:1px solid var(--line2)}
 }
 </style>
 </head>
@@ -608,7 +668,7 @@ tbody tr:hover td{background:rgba(91,141,239,.05);color:var(--tx)}
         <input type="file" id="fi-sales" accept=".xls,.xlsx,.csv" onchange="onFile('sales',this)">
         <div class="file-icon">S</div>
         <div>
-          <div class="file-title" id="lbl-sales">Current-Year Sales Register <span style="color:var(--red);font-weight:800">(required)</span></div>
+          <div class="file-title" id="lbl-sales">Current-Year Sales Register <span style="color:var(--red2);font-weight:800">(required)</span></div>
           <div class="file-desc">File key: sales. Product-Customer Bill Wise export from SwilERP, Marg, Tally or similar ERP.</div>
         </div>
       </label>
@@ -616,7 +676,7 @@ tbody tr:hover td{background:rgba(91,141,239,.05);color:var(--tx)}
         <input type="file" id="fi-previous_sales" accept=".xls,.xlsx,.csv" onchange="onFile('previous_sales',this)">
         <div class="file-icon">Y</div>
         <div>
-          <div class="file-title" id="lbl-previous_sales">Previous-Year Sales Register <span style="color:var(--gold);font-weight:800">(YoY)</span></div>
+          <div class="file-title" id="lbl-previous_sales">Previous-Year Sales Register <span style="color:var(--gold2);font-weight:800">(YoY)</span></div>
           <div class="file-desc">File key: previous_sales. Same export format and same sales mapping as the current-year file.</div>
         </div>
       </label>
@@ -632,7 +692,7 @@ tbody tr:hover td{background:rgba(91,141,239,.05);color:var(--tx)}
         <input type="file" id="fi-doc" accept=".xls,.xlsx,.csv" onchange="onFile('doc',this)">
         <div class="file-icon">D</div>
         <div>
-          <div class="file-title" id="lbl-doc">Doctor Master <span style="color:var(--gold);font-weight:700">(unlocks Field Force)</span></div>
+          <div class="file-title" id="lbl-doc">Doctor Master <span style="color:var(--gold2);font-weight:700">(unlocks Field Force)</span></div>
           <div class="file-desc">Doctor → MSR with category (VIP / CORE / SUPER CORE), speciality, territory, target products.</div>
         </div>
       </label>
@@ -1000,15 +1060,16 @@ tbody tr:hover td{background:rgba(91,141,239,.05);color:var(--tx)}
     <section class="slide" id="slide-9" data-title="Field ROI">
       <div class="slide-head">
         <div>
-          <span class="crumb">09 · Spend &amp; Return</span>
-          <h1>Field ROI &amp; Spend Efficiency</h1>
+          <span class="crumb">09 · Field Force Performance</span>
+          <h1>Field Force Performance &amp; ROI</h1>
         </div>
         <div class="period-badge"><span class="lbl">Spend Grain</span><span class="val" id="roi-period">—</span></div>
       </div>
       <div id="roi-fab-banner"></div>
       <div class="kpi-row six" id="roi-strip"></div>
-      <div class="div-line"><span class="dot"></span><span class="lbl">Reported vs Billed · data integrity</span><span class="line"></span></div>
-      <div class="yoy-band" id="roi-integrity"></div>
+      <div class="div-line"><span class="dot"></span><span class="lbl">Where the chain breaks · every stage against the peer median</span><span class="line"></span></div>
+      <div class="chain" id="roi-chain"></div>
+      <div class="chain-note" id="roi-chain-note"></div>
       <div class="card">
         <div class="card-head">
           <div><div class="card-title">ROI Quadrant — Spend vs Return</div>
@@ -1019,37 +1080,40 @@ tbody tr:hover td{background:rgba(91,141,239,.05);color:var(--tx)}
       </div>
       <div class="grid two">
         <div class="card">
-          <div class="card-head"><div><div class="card-title">Claimed vs Audited ROI</div>
-          <div class="card-sub">Blue = field-reported secondary ÷ spend · gold = ERP-billed ÷ spend · line length is the gap</div></div>
-          <span class="card-pill pill-gold">Dual source</span></div>
-          <div id="ch-roi-dumbbell" class="chart lg"></div>
+          <div class="card-head"><div><div class="card-title">Team Spread by ABM</div>
+          <div class="card-sub">One dot per MSR · diamond = team median · a wide row means the ABM's number rests on one or two reps · click a dot to filter the deck</div></div></div>
+          <div id="ch-roi-abm" class="chart lg"></div>
         </div>
         <div class="card">
-          <div class="card-head"><div><div class="card-title">CRM Lift Multiple</div>
-          <div class="card-sub">Revenue per CRM doctor ÷ revenue per non-CRM doctor · non-CRM doctors get no spend, so they are the control group</div></div>
-          <span class="card-pill pill-violet">Control group</span></div>
-          <div id="ch-roi-lift" class="chart lg"></div>
+          <div class="card-head"><div><div class="card-title">What Each Lever Buys</div>
+          <div class="card-sub">Revenue per doctor by commercial treatment · CRM inputs vs special rate vs nothing · NON-CRM is the control group</div></div>
+          <span class="card-pill pill-gold">Causal read</span></div>
+          <div id="ch-roi-doceco" class="chart lg"></div>
         </div>
       </div>
-      <div class="grid two-one">
+      <div class="grid two">
         <div class="card">
+          <div class="card-head"><div><div class="card-title">Movement — Latest Month vs Prior</div>
+          <div class="card-sub">Change in net sales per rep · an aggregate hides a collapse, this does not</div></div></div>
+          <div id="ch-roi-momentum" class="chart lg"></div>
+        </div>
+        <div class="card" id="card-roi-bullets">
           <div class="card-head"><div><div class="card-title">Target Achievement by MSR</div>
           <div class="card-sub">Net sales vs sales target · teal marker = 100%</div></div></div>
           <div class="bullet-list" id="roi-bullets"></div>
           <div class="legend-row" id="roi-bullet-legend"></div>
         </div>
-        <div class="card">
-          <div class="card-head"><div><div class="card-title">Revenue Realisation</div>
-          <div class="card-sub">Primary → returns → net → due bills → realised</div></div></div>
-          <div id="ch-roi-waterfall" class="chart md"></div>
-        </div>
       </div>
-      <div class="card">
-        <div class="card-head"><div><div class="card-title">ROI Scorecard</div>
-        <div class="card-sub">Every rep · spend, both ROIs, achievement, utilisation, conversion</div></div>
-        <div id="roi-vp-toggle"></div></div>
-        <div class="tbl-wrap" style="max-height:320px">
-          <table><thead id="roi-tbl-h"></thead><tbody id="roi-tbl-b"></tbody></table>
+      <div class="grid two">
+        <div class="card" id="card-roi-praise">
+          <div class="card-head"><div><div class="card-title">Working Well</div>
+          <div class="card-sub">Named, with the reason — for the monthly review</div></div></div>
+          <div class="action-grid" id="roi-praise" style="grid-template-columns:1fr"></div>
+        </div>
+        <div class="card" id="card-roi-warn">
+          <div class="card-head"><div><div class="card-title">Needs Attention</div>
+          <div class="card-sub">Ranked by rupees at stake, not by percentage</div></div></div>
+          <div class="action-grid" id="roi-warn" style="grid-template-columns:1fr"></div>
         </div>
       </div>
       <div class="watermark">Sales Dashboard · Field ROI &amp; Spend Efficiency</div>
@@ -1260,6 +1324,50 @@ tbody tr:hover td{background:rgba(91,141,239,.05);color:var(--tx)}
       <div class="watermark">Sales Dashboard · Field Force Register</div>
     </section>
 
+    <section class="slide" id="slide-15" data-title="ROI Register">
+      <div class="slide-head">
+        <div>
+          <span class="crumb">15 · Detail</span>
+          <h1>ROI Register</h1>
+        </div>
+        <div class="period-badge"><span class="lbl">Spend Grain · MSR</span><span class="val" id="roi-reg-period">—</span></div>
+      </div>
+      <div id="roi-reg-fab-banner"></div>
+      <div class="card" id="card-roi-trust">
+        <div class="card-head"><div><div class="card-title">Channel Pull-Through — secondary sales vs ERP-billed primary</div>
+        <div class="card-sub">Secondary sales ÷ ERP-billed primary, by rep · ceiling at 1.00× — sell-out can't exceed sell-in inside the same window · green 0.85–1.00× · amber 0.60–0.85× · red below 0.60× or over 1.00×</div></div>
+        <span class="card-pill pill-gold">Channel Health</span></div>
+        <div id="ch-roi-trust" class="chart lg"></div>
+      </div>
+      <div class="card">
+        <div class="register-toolbar">
+          <input id="roi-reg-search" class="f-input" placeholder="Search · MSR · ABM · zone · state" oninput="onROIRegChange()" style="width:260px">
+          <select id="roi-reg-page-size" class="f-select" onchange="onROIRegChange()">
+            <option value="25">25 rows</option>
+            <option value="50" selected>50 rows</option>
+            <option value="100">100 rows</option>
+          </select>
+          <div class="register-note" id="roi-reg-note">One row per MSR · current filter window — no prior-year ROI register exists</div>
+          <div class="spacer"></div>
+          <div id="roi-reg-vp-toggle"></div>
+          <button class="thin-btn" onclick="exportROIRegisterAll()" title="Export all filtered rows">↓ Export (.xlsx)</button>
+          <button class="thin-btn" onclick="exportROIRegisterCSV()" title="Export as CSV">↓ CSV</button>
+        </div>
+        <div class="register-grid-wrap" id="roi-reg-grid-wrap">
+          <table class="register-grid" id="roi-reg-grid">
+            <thead id="roi-reg-h"></thead>
+            <tbody id="roi-reg-b"></tbody>
+          </table>
+        </div>
+        <div class="register-pager">
+          <button class="thin-btn" onclick="roiRegPage(-1)">‹ Prev</button>
+          <span id="roi-reg-pageinfo">—</span>
+          <button class="thin-btn" onclick="roiRegPage(1)">Next ›</button>
+        </div>
+      </div>
+      <div class="watermark">Sales Dashboard · ROI Register</div>
+    </section>
+
   </div>
 
   <!-- ═══════════════ ONE-PAGER OVERLAY (3 presentation screens + 2 registers) ═══════════════ -->
@@ -1268,9 +1376,11 @@ tbody tr:hover td{background:rgba(91,141,239,.05);color:var(--tx)}
       <button class="op-tab active" data-tab="0" onclick="opGo(0)">Revenue &amp; Products</button>
       <button class="op-tab" data-tab="1" onclick="opGo(1)">Customers &amp; Regions</button>
       <button class="op-tab" data-tab="2" onclick="opGo(2)">Team &amp; Doctors</button>
+      <button class="op-tab" data-tab="3" onclick="opGo(3)">Field ROI</button>
       <span class="op-tab-spacer"></span>
-      <button class="op-tab reg" data-tab="3" onclick="opGo(3)">Sales Register</button>
-      <button class="op-tab reg" data-tab="4" onclick="opGo(4)">Field Register</button>
+      <button class="op-tab reg" data-tab="4" onclick="opGo(4)">Sales Register</button>
+      <button class="op-tab reg" data-tab="5" onclick="opGo(5)">Field Register</button>
+      <button class="op-tab reg" data-tab="6" onclick="opGo(6)">ROI Register</button>
     </div>
 
     <!-- SCREEN 1 · REVENUE & PRODUCTS -->
@@ -1368,16 +1478,40 @@ tbody tr:hover td{background:rgba(91,141,239,.05);color:var(--tx)}
       <div class="op-actions-wrap"><div class="op-act-title">▸ Actions for the room</div><div class="op-actions" id="op-act-2"></div></div>
     </section>
 
-    <!-- SCREEN 4 · SALES REGISTER -->
+    <!-- SCREEN 4 · FIELD ROI -->
     <section class="op-screen" id="op-screen-3">
+      <div class="op-screenhead">
+        <div><div class="op-eyebrow">04 · Field ROI</div><h2 class="op-h2">Field Force Performance &amp; ROI</h2></div>
+        <div class="op-period"><span class="lbl">Spend grain</span><span class="val" id="op-roi-period">—</span></div>
+      </div>
+      <div id="op-roi-fab-mount"></div>
+      <div id="op-roi-strip-mount"></div>
+      <div id="op-roi-chain-mount"></div>
+      <div class="op-mount" id="op-roi-quad-mount"></div>
+      <div class="op-grid2" id="op-roi-pair-mount"></div>
+      <div class="op-grid2" id="op-roi-pair2-mount"></div>
+      <div class="op-grid2" id="op-roi-pair3-mount"></div>
+      <div class="op-actions-wrap"><div class="op-act-title">▸ Actions for the room</div><div class="op-actions" id="op-act-3"></div></div>
+    </section>
+
+    <!-- SCREEN 5 · SALES REGISTER -->
+    <section class="op-screen" id="op-screen-4">
       <div class="op-screenhead"><div><div class="op-eyebrow">Detail</div><h2 class="op-h2">Sales Register</h2></div></div>
       <div class="op-mount" id="op-reg1-mount"></div>
     </section>
 
-    <!-- SCREEN 5 · FIELD REGISTER -->
-    <section class="op-screen" id="op-screen-4">
+    <!-- SCREEN 6 · FIELD REGISTER -->
+    <section class="op-screen" id="op-screen-5">
       <div class="op-screenhead"><div><div class="op-eyebrow">Detail</div><h2 class="op-h2">Field Force Register</h2></div></div>
       <div class="op-mount" id="op-reg2-mount"></div>
+    </section>
+
+    <!-- SCREEN 7 · ROI REGISTER -->
+    <section class="op-screen" id="op-screen-6">
+      <div class="op-screenhead"><div><div class="op-eyebrow">Detail</div><h2 class="op-h2">ROI Register</h2></div></div>
+      <div id="op-roi-reg-fab-mount"></div>
+      <div class="op-mount" id="op-roi-trust-mount"></div>
+      <div class="op-mount" id="op-reg3-mount"></div>
     </section>
   </div>
 
@@ -1429,7 +1563,7 @@ const GH_FILES = {
 const GH_FALLBACK = { roi: 'files/roi_register.xlsx' };
 
 const SCHEMA = {
-  product_name: { label:'Product Name', req:true,  al:['name','product name','item','medicine','product'] },
+  product_name: { label:'Product Name', req:true,  al:['product name','product','item','medicine','name'] },  /* 'name' LAST: it loose-matches 'Name of Party' and would steal the customer column */
   bill_no:      { label:'Bill No.',     req:true,  al:['bill no','bill no.','invoice','invoice no','vch no'] },
   date:         { label:'Date',         req:true,  al:['date','bill date','invoice date','trans date'] },
   customer:     { label:'Customer',     req:false, al:['customer','party','customer name','party name','buyer'] },
@@ -1496,12 +1630,15 @@ const ROI_SCHEMA = {
 };
 
 /* ROI colour semantics — a second axis of meaning alongside the deck's time axis.
- *   violet = money out · blue = field-claimed · gold = ERP-audited
+ *   violet = money out · blue = field-reported · gold = verification layer
  *   teal   = target/reference · amber = data quality (deliberately NOT red,
- *            because red already means "bad performance" in this deck).         */
+ *            because red already means "bad performance" in this deck).
+ * `dataq` was called `audited` until 2026-09-08. ERP verifies the PRIMARY leg
+ * (company → party billing) and never sees Secondary sell-out, so nothing here
+ * audits Field ROI. Gold now means "verification", not "the true ROI".        */
 const ROI_COLORS = {
-  spend:   '#a78bff', claimed: '#5b8def', audited: '#f4cf6b',
-  target:  '#3ed8e0', good:    '#22d39a', bad:     '#fc7474', caution: '#ffb547'
+  spend:   '#6742E0', claimed: '#2E6BD4', dataq:   '#B07E1B',
+  target:  '#12808C', good:    '#128A63', bad:     '#D64545', caution: '#C77B12'
 };
 
 /* Single source of truth for every ROI colour band. Change here, changes everywhere. */
@@ -1511,16 +1648,24 @@ const ROI_THRESHOLDS = {
   utilisation: { good:85,  warn:70, over:100 },
   conversion:  { good:90,  warn:60  },
   returnPct:   { good:1.5, warn:5   },   /* lower is better           */
-  lift:        { good:1.5, warn:1.0 }
+  lift:        { good:1.5, warn:1.0 },
+  /* Two-sided band — roiBand()'s ladder does not apply. Read only by pullBand().
+     Healthy 0.85–1.00. The ceiling is 1.00 rather than a softer 1.10/1.50: sell-out
+     cannot exceed sell-in within the window without stock carried over from an
+     earlier month, so anything above it is a carryover or a reporting error, not
+     a triumph. `high` and `far` are equal on purpose — nothing above 1.00 gets a
+     lenient middle band. Below 0.60 = stock-loading: billed into the channel and
+     not sold through.                                                          */
+  pullThrough: { good:0.85, high:1.00, warn:0.60, far:1.00 }
 };
 
 const SKIP = ['total','subtotal','grand total','powered by','*****','sundry','narration'];
 
 /* Therapeutic divisions / strategic brands — mirrors the strategic dashboard */
 const DIVISIONS = {
-  'CARDIOLOGY':       { label:'Cardiology',       brands:['REDNIL'],    specialities:['CARDIOLOGIST','CARDIOLOGY','CARDIO','CARDIAC','INTERVENTIONAL CARDIOLOGIST'], color:'#f04848' },
-  'ORTHOPAEDICS':     { label:'Orthopaedics',     brands:['ECOXIB'],    specialities:['ORTHOPAEDIC','ORTHOPAEDIC SURGEON','ORTHOPEDIC','ORTHOPEDIC SURGEON','ORTHO','ORTHOPAEDICS'], color:'#5b8def' },
-  'GENERAL MEDICINE': { label:'General Medicine', brands:['KOVER ALL'], specialities:['GENERAL PHYSICIAN','GP','MD','PHYSICIAN','PEDIATRICIAN','PAEDIATRICIAN','CONSULTANT PHYSICIAN','FAMILY PHYSICIAN'], color:'#11b886' }
+  'CARDIOLOGY':       { label:'Cardiology',       brands:['REDNIL'],    specialities:['CARDIOLOGIST','CARDIOLOGY','CARDIO','CARDIAC','INTERVENTIONAL CARDIOLOGIST'], color:'#B92E2E' },
+  'ORTHOPAEDICS':     { label:'Orthopaedics',     brands:['ECOXIB'],    specialities:['ORTHOPAEDIC','ORTHOPAEDIC SURGEON','ORTHOPEDIC','ORTHOPEDIC SURGEON','ORTHO','ORTHOPAEDICS'], color:'#2E6BD4' },
+  'GENERAL MEDICINE': { label:'General Medicine', brands:['KOVER ALL'], specialities:['GENERAL PHYSICIAN','GP','MD','PHYSICIAN','PEDIATRICIAN','PAEDIATRICIAN','CONSULTANT PHYSICIAN','FAMILY PHYSICIAN'], color:'#0E7554' }
 };
 const BRAND_TO_DIVISION = {};
 const SPEC_TO_DIVISION = {};
@@ -1592,25 +1737,25 @@ function divisionForProduct(productName) {
 }
 
 const COLORS = {
-  bg:'#070d1c', panel:'#101a36', tx:'#f1f5fc', tx2:'#a8b6d6', tx3:'#5b6b95',
-  acc:'#5b8def', gold:'#f4cf6b', gold2:'#f1b740',
-  green:'#22d39a', green2:'#11b886',
-  red:'#fc7474', red2:'#f04848',
-  amber:'#ffb547', amber2:'#ff9a2a',
-  violet:'#a78bff', violet2:'#8a6cff', teal:'#3ed8e0'
+  bg:'#FFFFFF', panel:'#FFFFFF', tx:'#141A22', tx2:'#4A5568', tx3:'#79839A',
+  acc:'#2E6BD4', gold:'#B07E1B', gold2:'#8F6412',
+  green:'#128A63', green2:'#0E7554',
+  red:'#D64545', red2:'#B92E2E',
+  amber:'#C77B12', amber2:'#A5620A',
+  violet:'#6742E0', violet2:'#5330C4', teal:'#12808C'
 };
-const PALETTE = ['#5b8def','#22d39a','#f4cf6b','#a78bff','#3ed8e0','#ffb547','#fc7474','#7aa3ff','#11b886','#f1b740','#8a6cff','#ff9a2a'];
+const PALETTE = ['#2E6BD4','#128A63','#B07E1B','#6742E0','#12808C','#C77B12','#D64545','#5B8DEF','#0E7554','#8F6412','#5330C4','#A5620A'];
 
 const PL = {
   paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)',
-  font:{ family:'Inter, sans-serif', color:'#a8b6d6', size:12 },
+  font:{ family:'Inter, sans-serif', color:'#4A5568', size:12 },
   margin:{ t:14, r:20, b:48, l:60 }, hovermode:'closest',
-  hoverlabel:{ bgcolor:'#101a36', bordercolor:'#5b8def', font:{family:'Inter',color:'#fff',size:12} }
+  hoverlabel:{ bgcolor:'#FFFFFF', bordercolor:'#2E6BD4', font:{family:'Inter',color:'#141A22',size:12} }
 };
 const AX = {
-  gridcolor:'rgba(255,255,255,0.05)', linecolor:'rgba(255,255,255,0.10)',
+  gridcolor:'rgba(20,26,34,0.08)', linecolor:'rgba(20,26,34,0.18)',
   tickcolor:'transparent', zeroline:false, automargin:true,
-  tickfont:{family:'Inter',size:11,color:'#a8b6d6'}
+  tickfont:{family:'Inter',size:11,color:'#4A5568'}
 };
 const PC = { responsive:true, displayModeBar:false };
 
@@ -1626,11 +1771,15 @@ let ROI = [], FROI = [];                    /* cleaned ROI rows / filter-applied
 let ROI_BY_MSR = new Map(), ROI_BY_ABM = new Map();
 let ROI_JOIN_HEALTH = { matched:0, roiOnly:0, salesOnly:0, pct:0, roiOnlyNames:[], salesOnlyNames:[] };
 let ROI_FAB = { rows:0, cells:0, msrs:new Set(), months:new Set() };
-let VP_MODE = false;                        /* in-memory only — never persisted    */
-const VP_PASSPHRASE = 'resarcio';
+/* VP_MODE / VP_PASSPHRASE removed 2026-09-08 — Adi asked for no gate: every
+   viewer sees full per-rep detail, no passphrase, no masking. This reverses
+   the 2026-08-12 briefing decision (Part G, Q3), which is now noted as
+   superseded in shared/kpi-definitions.md and the briefing. Data Confidence /
+   Reported-vs-Billed itself was removed on 2026-09-08 — pull-through is now
+   the only channel check, based on ERP-billed primary. */
 let ROI_GRAIN_BLOCKED = [];                 /* active filters ROI can't honour     */
 let CURRENT_SLIDE = 1;
-const TOTAL_SLIDES = 14;
+const TOTAL_SLIDES = 15;
 let RENDERED_SLIDES = new Set();
 let CF = {};                       /* cross-filter: { dim, val } */
 let LAST_MODAL_TITLE = '';         /* for PNG export */
@@ -2046,7 +2195,7 @@ function renderRevenueBridge(targetId, curRows, prevRows, opts = {}) {
     decreasing:{ marker:{ color: COLORS.red } },
     increasing:{ marker:{ color: COLORS.green } },
     totals:{ marker:{ color: COLORS.gold } },
-    connector:{ line:{ color:'rgba(255,255,255,.18)', width:1, dash:'dot' } },
+    connector:{ line:{ color:'rgba(20,26,34,.18)', width:1, dash:'dot' } },
     hovertemplate:'<b>%{x}</b><br>%{text}<extra></extra>'
   }], {
     ...PL, showlegend: false,
@@ -2136,8 +2285,8 @@ function renderProductMomentumQuadrant(targetId, curRows, prevRows, opts = {}) {
     xaxis:{ ...AX, range:[0, maxX], tickformat:'~s', title:{ text:'Current FY Net (₹)', font:{ size:11, color:COLORS.tx3 } } },
     yaxis:{ ...AX, range:[-130, 230], ticksuffix:'%', title:{ text:'YoY Growth', font:{ size:11, color:COLORS.tx3 } } },
     shapes:[
-      { type:'line', x0:0, x1:maxX, y0:0, y1:0, line:{ color:'rgba(255,255,255,.22)', width:1, dash:'dash' } },
-      { type:'line', x0:xMed, x1:xMed, y0:-130, y1:230, line:{ color:'rgba(255,255,255,.22)', width:1, dash:'dash' } }
+      { type:'line', x0:0, x1:maxX, y0:0, y1:0, line:{ color:'rgba(20,26,34,.22)', width:1, dash:'dash' } },
+      { type:'line', x0:xMed, x1:xMed, y0:-130, y1:230, line:{ color:'rgba(20,26,34,.22)', width:1, dash:'dash' } }
     ],
     annotations:[
       { x: maxX*.78, y: 180, text:'<b>Stars</b>',     showarrow:false, font:{ size:11, color: COLORS.green } },
@@ -2396,8 +2545,44 @@ function launchDashboard() {
 
 function parseDate(v) {
   if (v === null || v === undefined || v === '') return null;
+  if (v instanceof Date) return isNaN(v.getTime()) ? null : v;
   if (typeof v === 'number') return new Date(Math.round((v - 25569) * 86400000));
-  const d = new Date(v); return isNaN(d) ? null : d;
+  const s = String(v).trim();
+  if (!s) return null;
+  /* Day-first text dates (added 2026-11-13). Indian ERP text exports write
+     DD/MM/YYYY, which `new Date()` reads as MM/DD: '15/04/2026' is rejected
+     outright and '05/04/2026' silently becomes 4 May instead of 5 April. ISO
+     ('2026-04-15') never reaches here because its first group is 4 digits. */
+  const m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2}|\d{4})$/);
+  if (m) {
+    let a = +m[1], b = +m[2], y = +m[3];
+    if (y < 100) y += 2000;
+    let day, mon;
+    if (a > 12)      { day = a; mon = b; }   /* unambiguously day-first */
+    else if (b > 12) { day = b; mon = a; }   /* unambiguously month-first */
+    else             { day = a; mon = b; }   /* ambiguous -> day-first */
+    if (mon >= 1 && mon <= 12 && day >= 1 && day <= 31) {
+      const d2 = new Date(y, mon - 1, day);
+      return isNaN(d2.getTime()) ? null : d2;
+    }
+  }
+  const d = new Date(s); return isNaN(d.getTime()) ? null : d;
+}
+
+/* Expiry on a sold line is text, 'MM/YY' (e.g. '04/26'), not a date. Returns
+   the LAST day of that month, because stock is saleable through month end. */
+function parseExpiryMMYY(v) {
+  if (!v) return null;
+  const s = String(v).trim();
+  if (!s) return null;
+  const m = s.match(/^(\d{1,2})[\/\-.](\d{2}|\d{4})$/);
+  if (m) {
+    let mon = +m[1], y = +m[2];
+    if (y < 100) y += 2000;
+    if (mon < 1 || mon > 12) return null;
+    return new Date(y, mon, 0);
+  }
+  return parseDate(v);
 }
 function fmtD(d) { return d ? d.toISOString().slice(0,10) : ''; }
 function parseMoney(v) {
@@ -2790,13 +2975,47 @@ function crmLift(rows) {
   return perCrm / perNon;
 }
 
-/* ERP net revenue by canonical MSR key, from the MSR-attributed sales rows.
+/* Channel pull-through band. Secondary ÷ Primary, both field-reported.
+ * Healthy is roughly 1: a rep should sell out of the channel about as fast as
+ * they sell into it. Far below 1 means stock is piling up at the party
+ * (stock-loading — Primary flatters the books while nothing reaches a patient);
+ * far above 1 means reported sell-out exceeds sell-in, which is an under-billing
+ * or a mapping error rather than a triumph. */
+function pullBand(v) {
+  const t = ROI_THRESHOLDS.pullThrough;
+  if (v === null || v === undefined || !isFinite(v)) return 'muted';
+  if (v < t.warn || v > t.far) return 'bad';
+  if (v < t.good || v > t.high) return 'warn';
+  return 'good';
+}
+
+/* The two sources do not stay in step. The ROI register is filled in by hand,
+ * month by month; the ERP export just keeps growing. On 2026-09-08 the ERP file
+ * held Apr–Aug while the register still held Apr–May, so every cross-source
+ * figure was weighing five months of billing against two months of field
+ * reporting — a -98% "variance" that said nothing whatsoever about the field.
+ * So every ERP total on this slide is clipped to the register's own fiscal
+ * months before it is compared with anything, and the gap is surfaced rather
+ * than hidden: see T.erpMonthsOutside. */
+function roiPeriodKeys(roiRows) {
+  const keys = new Set();
+  (roiRows || []).forEach(r => { if (r.fy_month_idx) keys.add((r.fy || FY_CUR) + '|' + r.fy_month_idx); });
+  return keys;
+}
+function inRoiPeriod(row, keys) {
+  if (!keys || !keys.size) return true;          /* no window declared → no clipping */
+  return !!row.fy_month_idx && keys.has((row.fy || FY_CUR) + '|' + row.fy_month_idx);
+}
+
+/* ERP net revenue by canonical MSR key, from the MSR-attributed sales rows,
+ * clipped to the ROI register's months (see above).
  * NB: multi-MSR customers have their value split in cleanMSR(), so these are
  * split figures, while the ROI register records whole-MSR numbers. Every
  * cross-source comparison carries that caveat. */
-function erpNetByMsr(msrRows) {
+function erpNetByMsr(msrRows, periodKeys) {
   const m = new Map();
   (msrRows || []).forEach(r => {
+    if (!inRoiPeriod(r, periodKeys)) return;
     const k = msrCanon(r.msr);
     if (!k || k === 'UNASSIGNED') return;
     m.set(k, (m.get(k) || 0) + (r.is_return ? -Math.abs(r.sales_value) : r.sales_value));
@@ -2806,7 +3025,7 @@ function erpNetByMsr(msrRows) {
 
 /* Per-MSR ROI rollup. `msrRows` = ERP MSR-attributed sales for the same window. */
 function roiStats(roiRows, msrRows) {
-  const erp = erpNetByMsr(msrRows);
+  const erp = erpNetByMsr(msrRows, roiPeriodKeys(roiRows));
   const byMsr = new Map();
   (roiRows || []).forEach(r => {
     if (!byMsr.has(r.msrKey)) byMsr.set(r.msrKey, []);
@@ -2822,7 +3041,31 @@ function roiStats(roiRows, msrRows) {
     const docs = s('crm_doctors') + s('noncrm_doctors') + s('rate_doctors');
     const erpNet = erp.has(key) ? erp.get(key) : null;
     const hasErp = list.some(r => r.hasErp) && erpNet !== null;
-    out.push({
+
+    /* Doctor universe by commercial treatment. Three ways a doctor can be
+       handled: CRM inputs (gifts/samples), a special RATE (a price concession
+       instead of inputs), or nothing at all. Revenue per doctor across the
+       three is the closest thing to a controlled read on what each lever buys —
+       NON-CRM doctors receive neither, so they are the natural control group. */
+    const crmSales = s('crm_sales'), nonCrmSales = s('noncrm_sales'), rateSales = s('rate_sales');
+    const crmDoc = s('crm_doctors'), nonCrmDoc = s('noncrm_doctors'), rateDoc = s('rate_doctors');
+
+    /* Month-on-month movement inside the register's own window. Two months of
+       register today, so this is a single step; it generalises unchanged as the
+       register fills, because it always reads the last two months present. */
+    const byIdx = new Map();
+    list.forEach(r => {
+      if (!r.fy_month_idx) return;
+      const b = byIdx.get(r.fy_month_idx) || { net:0, secondary:0, spend:0 };
+      b.net += (r.net_sales || 0); b.secondary += (r.secondary_sales || 0); b.spend += (r.crm_taken || 0);
+      byIdx.set(r.fy_month_idx, b);
+    });
+    const idxs = [...byIdx.keys()].sort((a, b) => a - b);
+    const lastB = idxs.length ? byIdx.get(idxs[idxs.length - 1]) : null;
+    const prevB = idxs.length > 1 ? byIdx.get(idxs[idxs.length - 2]) : null;
+    const roiOf = b => (b && b.spend > 0) ? b.secondary / b.spend : null;
+
+    const rec = {
       msrKey: key, msr: list[0].msr,
       abm: (list[0].abm || 'Unassigned').trim() || 'Unassigned',
       zone: list[0].zone, state: list[0].state, zbm: list[0].zbm,
@@ -2833,12 +3076,22 @@ function roiStats(roiRows, msrRows) {
       spend, alloc, secondary, primary, net, target, docs,
       crmDoctors: s('crm_doctors'), nonCrmDoctors: s('noncrm_doctors'), rateDoctors: s('rate_doctors'),
       salesReturn: s('sales_return'), dueBill: s('due_bill_sales'),
-      /* claimed = field-reported secondary ÷ spend · audited = ERP net ÷ spend */
+      /* Field ROI = field-reported SECONDARY ÷ spend, and it is the only ROI
+         this deck computes. CRM money buys doctor prescriptions, and those
+         surface as Secondary (party → chemist) sell-out. ERP net is the PRIMARY
+         leg (company → party) — a different stage of the channel, so it is used
+         for the variance check and never rendered as a rival ROI. The old
+         `auditedRoi` field was removed on 2026-09-08 for exactly that reason. */
       claimedRoi: spend > 0 ? secondary / spend : null,
-      auditedRoi: (spend > 0 && hasErp) ? erpNet / spend : null,
       erpNet,
-      variance: hasErp ? primary - erpNet : null,
-      variancePct: (hasErp && primary) ? safePct(primary - erpNet, primary) : null,
+      /* Channel pull-through, on the ERP denominator (VP decision 2026-09-08).
+         Of what the company ACTUALLY billed into this rep's parties, how much did
+         those parties report selling onward to chemists. The denominator is the
+         ERP figure, not the register's own Primary column, because ERP is the
+         system of record for the company -> party leg and cannot be padded; the
+         numerator stays field-reported because no system anywhere holds Secondary.
+         Null — never zero — where no ERP revenue maps to the rep. */
+      pullThrough: (hasErp && erpNet > 0) ? secondary / erpNet : null,
       utilisation: alloc > 0 ? safePct(spend, alloc) : null,
       achievement: target > 0 ? safePct(net, target) : null,
       conversion: planned > 0 ? safePct(actual, planned) : null,
@@ -2848,14 +3101,36 @@ function roiStats(roiRows, msrRows) {
       revPerDoctor: docs > 0 ? secondary / docs : null,
       costPerConverted: actual > 0 ? spend / actual : null,
       lift: crmLift(list),
-    });
+      /* Kept for the register column and the return-drag detector; the register's
+         own Primary column no longer feeds any headline metric. */
+      reportedPrimary: primary,
+      /* Revenue per doctor under each commercial treatment */
+      crmSales, nonCrmSales, rateSales,
+      revPerCrmDoc:    crmDoc    > 0 ? crmSales    / crmDoc    : null,
+      revPerNonCrmDoc: nonCrmDoc > 0 ? nonCrmSales / nonCrmDoc : null,
+      revPerRateDoc:   rateDoc   > 0 ? rateSales   / rateDoc   : null,
+      /* Rate lift — the same control-group logic as CRM lift, but for the
+         price-concession lever instead of the inputs lever. */
+      rateLift: (rateDoc > 0 && nonCrmDoc > 0 && nonCrmSales > 0)
+        ? (rateSales / rateDoc) / (nonCrmSales / nonCrmDoc) : null,
+      /* The rupee number a VP carries into a review */
+      targetGap: target > 0 ? Math.max(0, target - net) : 0,
+      /* Movement */
+      netLatest: lastB ? lastB.net : null,
+      netPrior:  prevB ? prevB.net : null,
+      netMom:    (lastB && prevB) ? (lastB.net - prevB.net) : null,
+      netMomPct: (lastB && prevB) ? safeGrowth(lastB.net, prevB.net) : null,
+      roiLatest: roiOf(lastB), roiPrior: roiOf(prevB),
+      monthsTracked: idxs.length,
+    };
+    out.push(rec);
   }
   return out;
 }
 
 /* Same shape, ABM grain. Built from ROI rows so it stays consistent with roiStats. */
 function roiByAbm(roiRows, msrRows) {
-  const erp = erpNetByMsr(msrRows);
+  const erp = erpNetByMsr(msrRows, roiPeriodKeys(roiRows));
   const byAbm = new Map();
   (roiRows || []).forEach(r => {
     const a = (r.abm || 'Unassigned').trim() || 'Unassigned';
@@ -2874,8 +3149,18 @@ function roiByAbm(roiRows, msrRows) {
       abm, msrs: uniq(list.map(r => r.msr)), msrCount: uniq(list.map(r => r.msr)).length,
       spend, alloc: s('crm_allocated'), secondary, primary, net, target,
       claimedRoi: spend > 0 ? secondary / spend : null,
-      auditedRoi: (spend > 0 && anyErp) ? erpNet / spend : null,
       erpNet: anyErp ? erpNet : null,
+      /* Numerator restricted to the reps that actually have ERP coverage —
+         otherwise secondary from uncovered reps sits over an ERP denominator that
+         never included them, and the ratio reads far too high. */
+      pullThrough: (anyErp && erpNet > 0)
+        ? sum(list.filter(r => r.hasErp), r => r.secondary_sales) / erpNet : null,
+      crmSales: s('crm_sales'), nonCrmSales: s('noncrm_sales'), rateSales: s('rate_sales'),
+      crmDoctors: s('crm_doctors'), nonCrmDoctors: s('noncrm_doctors'), rateDoctors: s('rate_doctors'),
+      revPerCrmDoc:    s('crm_doctors')    > 0 ? s('crm_sales')    / s('crm_doctors')    : null,
+      revPerNonCrmDoc: s('noncrm_doctors') > 0 ? s('noncrm_sales') / s('noncrm_doctors') : null,
+      revPerRateDoc:   s('rate_doctors')   > 0 ? s('rate_sales')   / s('rate_doctors')   : null,
+      targetGap: s('sales_target') > 0 ? Math.max(0, s('sales_target') - net) : 0,
       achievement: target > 0 ? safePct(net, target) : null,
       utilisation: s('crm_allocated') > 0 ? safePct(spend, s('crm_allocated')) : null,
       conversion: s('doctors_planned') > 0 ? safePct(s('doctors_actual'), s('doctors_planned')) : null,
@@ -2884,6 +3169,159 @@ function roiByAbm(roiRows, msrRows) {
     });
   }
   return out;
+}
+
+/* ── Peer benchmarking ─────────────────────────────────────────────────
+ * Absolute ROI thresholds (6x good / 3x warn) were only ever proposed, never
+ * confirmed, and a single bar across zones is unfair to compare on: an East-WB
+ * rep and a Telangana rep do not face the same cost base. So every diagnostic
+ * on this slide reads a rep against the MEDIAN OF THEIR PEERS as well as the
+ * absolute band. Median, not mean — one 18x outlier should not move the bar
+ * everyone else is judged against. */
+function med(arr) {
+  const v = (arr || []).filter(x => x != null && isFinite(x)).sort((a, b) => a - b);
+  if (!v.length) return null;
+  const mid = Math.floor(v.length / 2);
+  return v.length % 2 ? v[mid] : (v[mid - 1] + v[mid]) / 2;
+}
+
+/* Peer set = every rep in the register, NOT the filtered set — otherwise
+ * filtering to one rep would compare that rep against themselves. ERP rows are
+ * deliberately not passed: nothing in the chain needs them, and building the
+ * peer set is cheap this way. */
+function roiPeers() { return roiStats(ROI, []); }
+
+function roiPeerMedians(peers) {
+  return {
+    utilisation:  med(peers.map(m => m.utilisation)),
+    conversion:   med(peers.map(m => m.conversion)),
+    revPerDoctor: med(peers.map(m => m.revPerDoctor)),
+    lift:         med(peers.map(m => m.lift)),
+    achievement:  med(peers.map(m => m.achievement)),
+    claimedRoi:   med(peers.map(m => m.claimedRoi)),
+    costPerConverted: med(peers.map(m => m.costPerConverted)),
+    returnPct:    med(peers.map(m => m.returnPct)),
+  };
+}
+
+/* ── The performance chain ─────────────────────────────────────────────
+ * Every rep who misses their number misses it at exactly one link, and the
+ * management response is different for each:
+ *   budget unspent      -> an activity problem
+ *   spent, no converts  -> a targeting or capability problem
+ *   converts, no revenue-> converting low-value prescribers
+ *   revenue, no lift    -> the spend bought what would have happened anyway
+ *   all fine, off target-> a target-setting or territory-potential problem
+ * A single ROI score cannot say which of those it is. This can, and it is the
+ * reason the slide exists. Scope follows the global filter, so filtering to one
+ * rep or one ABM shows THEIR chain against the company's peer medians. */
+function roiChain(T, medians) {
+  const th = ROI_THRESHOLDS;
+  const ratio = (v, m) => (v == null || m == null || !isFinite(v) || !isFinite(m) || m === 0) ? null : v / m;
+  const stages = [
+    { key:'utilisation', label:'Budget used', hint:'CRM taken ÷ allocated',
+      value:T.utilisation, fmt:v => fmtPct(v, 0), band:roiBand('utilisation', T.utilisation),
+      peer:medians.utilisation,
+      diag:'Unspent budget is an activity problem — the money never reached a doctor.' },
+    { key:'conversion', label:'Doctors converted', hint:'actual ÷ planned',
+      value:T.conversion, fmt:v => fmtPct(v, 0), band:roiBand('conversion', T.conversion),
+      peer:medians.conversion,
+      diag:'Spend went out but doctors did not convert — a targeting or capability gap.' },
+    { key:'revPerDoctor', label:'Revenue / doctor', hint:'secondary ÷ doctors',
+      value:T.revPerDoctor, fmt:v => fmtMoney(v), band:'muted', peer:medians.revPerDoctor,
+      diag:'Doctors converted but each one is worth little — low-value prescribers.' },
+    { key:'lift', label:'CRM lift', hint:'CRM ÷ non-CRM rev per doctor',
+      value:T.lift, fmt:v => fmtX(v, 2), band:roiBand('lift', T.lift), peer:medians.lift,
+      diag:'Revenue is there, but CRM doctors are not beating the unspent control group.' },
+    { key:'achievement', label:'Target achievement', hint:'net sales ÷ target',
+      value:T.achievement, fmt:v => fmtPct(v, 0), band:roiBand('achievement', T.achievement),
+      peer:medians.achievement,
+      diag:'The chain holds up but the number is still short — check target or territory potential.' },
+  ];
+  stages.forEach(st => {
+    st.rel = ratio(st.value, st.peer);
+    /* Health drives the weakest-link ring. Utilisation is a two-sided band
+       (overspend is as bad as underspend) so it scores off its band; the rest
+       are higher-is-better and score off their position against the peer
+       median, capped so a runaway leader does not read as "infinitely fine". */
+    if (st.key === 'utilisation') {
+      st.health = st.band === 'good' ? 1 : (st.band === 'warn' ? 0.55 : (st.band === 'bad' ? 0.15 : null));
+    } else {
+      st.health = st.rel == null ? null : clamp(st.rel / 2, 0, 1);
+    }
+  });
+  const scored = stages.filter(st => st.health != null);
+  const weakest = scored.length ? scored.reduce((a, b) => b.health < a.health ? b : a) : null;
+  stages.forEach(st => { st.weakest = !!weakest && st.key === weakest.key; });
+  return { stages, weakest };
+}
+
+/* Revenue per doctor under each commercial treatment, per ABM. NON-CRM is the
+ * control group: it receives neither inputs nor a rate concession, so the two
+ * lifts against it say what each lever actually buys. */
+function doctorEconomics(abmRows) {
+  return (abmRows || [])
+    .filter(a => (a.crmDoctors + a.nonCrmDoctors + a.rateDoctors) > 0)
+    .map(a => ({
+      abm: a.abm,
+      crm: a.revPerCrmDoc, rate: a.revPerRateDoc, nonCrm: a.revPerNonCrmDoc,
+      crmLift: (a.revPerCrmDoc != null && a.revPerNonCrmDoc) ? a.revPerCrmDoc / a.revPerNonCrmDoc : null,
+      rateLift: (a.revPerRateDoc != null && a.revPerNonCrmDoc) ? a.revPerRateDoc / a.revPerNonCrmDoc : null,
+      spend: a.spend, msrCount: a.msrCount,
+    }));
+}
+
+/* Good work, named. A warnings list with no recognition list trains a team to
+ * hide problems; this is the other half, and it names the rep AND the reason so
+ * it can be read out in a review. One entry per rep — a rep who tops several
+ * dimensions is named once, on their strongest. */
+function buildROIRecognition(stats, medians) {
+  const out = [], taken = new Set();
+  const th = ROI_THRESHOLDS;
+  const nm = m => shortName(m.msr.replace(SALUTATION_RE, ''), 24);
+  const push = (m, tone, lbl, title, meta) => {
+    if (!m || taken.has(m.msrKey)) return;
+    taken.add(m.msrKey); out.push({ tone, lbl, title, meta });
+  };
+
+  /* Spend that is genuinely working: lift above the good band and real money behind it */
+  const lifters = stats.filter(m => m.lift != null && m.lift >= th.lift.good && m.spend > 0);
+  const bestLift = sortBy(lifters, m => m.lift)[0];
+  if (bestLift) push(bestLift, 'green', 'CRM working', 'Spend is buying real lift · ' + nm(bestLift),
+    'CRM doctors at <strong>' + fmtX(bestLift.lift, 2) + '</strong> the revenue of unspent doctors · ' +
+    fmtMoney(bestLift.spend) + ' deployed');
+
+  /* Over target, weighted by the rupees above it, not the percentage */
+  const over = stats.filter(m => m.achievement != null && m.achievement >= th.achievement.good)
+                    .map(m => ({ ...m, surplus: m.net - m.target }));
+  const bestOver = sortBy(over, m => m.surplus)[0];
+  if (bestOver) push(bestOver, 'green', 'Over target', 'Beat the number · ' + nm(bestOver),
+    '<strong>' + fmtPct(bestOver.achievement, 0) + '</strong> of target · ' +
+    fmtMoney(bestOver.surplus) + ' above · ' + over.length + ' rep' + (over.length === 1 ? '' : 's') + ' at or over 100%');
+
+  /* Efficiency against peers rather than an absolute bar */
+  const eff = stats.filter(m => m.claimedRoi != null && m.spend > 0 &&
+                                medians.claimedRoi && m.claimedRoi > medians.claimedRoi);
+  const bestEff = sortBy(eff, m => m.claimedRoi)[0];
+  if (bestEff) push(bestEff, 'green', 'Efficient', 'Best return per rupee · ' + nm(bestEff),
+    '<strong>' + fmtX(bestEff.claimedRoi, 2) + '</strong> field ROI vs peer median ' +
+    fmtX(medians.claimedRoi, 2) + ' · ' + fmtMoney(bestEff.spend) + ' spent');
+
+  /* Biggest improver — recognition for direction, not just level */
+  const movers = stats.filter(m => m.netMom != null && m.netMom > 0);
+  const bestMove = sortBy(movers, m => m.netMom)[0];
+  if (bestMove) push(bestMove, 'green', 'Improving', 'Biggest month-on-month gain · ' + nm(bestMove),
+    '<strong>' + fmtMoney(bestMove.netMom) + '</strong> up on last month' +
+    (bestMove.netMomPct != null ? ' · ' + fmtDelta(bestMove.netMomPct) : ''));
+
+  /* Converting what they planned to convert */
+  const conv = stats.filter(m => m.conversion != null && m.conversion >= th.conversion.good);
+  const bestConv = sortBy(conv, m => m.conversion)[0];
+  if (bestConv) push(bestConv, 'green', 'Coverage', 'Hit the doctor plan · ' + nm(bestConv),
+    '<strong>' + fmtPct(bestConv.conversion, 0) + '</strong> of planned conversions' +
+    (bestConv.costPerConverted != null ? ' · ' + fmtMoney(bestConv.costPerConverted) + ' per doctor converted' : ''));
+
+  return out.slice(0, 4);
 }
 
 /* Company rollup for the KPI strip and integrity band. */
@@ -2895,10 +3333,19 @@ function roiTotals(roiRows, msrRows) {
   const planned = s('doctors_planned'), actual = s('doctors_actual');
   /* Only count ERP revenue for reps that actually appear in the ROI set, so the
      two sides of the variance describe the same population. */
-  const erp = erpNetByMsr(msrRows);
+  const period = roiPeriodKeys(roiRows);
+  const erp = erpNetByMsr(msrRows, period);
   const keys = new Set((roiRows || []).filter(r => r.hasErp).map(r => r.msrKey));
   let erpNet = 0; keys.forEach(k => { if (erp.has(k)) erpNet += erp.get(k); });
-  const erpAll = sum(msrRows || [], r => r.is_return ? -Math.abs(r.sales_value) : r.sales_value);
+  /* erpAll is the denominator of "ERP attributed to reps", so it has to be
+     clipped to the same window as erpNet or the coverage % is nonsense. */
+  const erpAll = sum((msrRows || []).filter(r => inRoiPeriod(r, period)),
+                     r => r.is_return ? -Math.abs(r.sales_value) : r.sales_value);
+  /* How far ahead of the register the ERP file has run. Surfaced on the slide:
+     a register that is months behind is a fact the VP needs, not a footnote. */
+  const erpAllMonths = new Set();
+  (msrRows || []).forEach(r => { if (r.fy_month_idx) erpAllMonths.add((r.fy || FY_CUR) + '|' + r.fy_month_idx); });
+  const erpMonthsOutside = [...erpAllMonths].filter(k => !period.has(k)).length;
   const stats = roiStats(roiRows, msrRows);
   return {
     spend, alloc, secondary, primary, net, target, planned, actual,
@@ -2906,11 +3353,18 @@ function roiTotals(roiRows, msrRows) {
     crmDoctors: s('crm_doctors'), nonCrmDoctors: s('noncrm_doctors'),
     salesReturn: s('sales_return'), dueBill: s('due_bill_sales'),
     claimedRoi: spend > 0 ? secondary / spend : null,
-    auditedRoi: spend > 0 ? erpNet / spend : null,
+    pullThrough: (erpNet > 0) ? stats.filter(m => m.hasErp).reduce((a, m) => a + m.secondary, 0) / erpNet : null,
+    revPerDoctor: (s('crm_doctors') + s('noncrm_doctors') + s('rate_doctors')) > 0
+      ? secondary / (s('crm_doctors') + s('noncrm_doctors') + s('rate_doctors')) : null,
+    rateDoctors: s('rate_doctors'), rateSales: s('rate_sales'),
+    crmSales: s('crm_sales'), nonCrmSales: s('noncrm_sales'),
+    revPerCrmDoc:    s('crm_doctors')    > 0 ? s('crm_sales')    / s('crm_doctors')    : null,
+    revPerNonCrmDoc: s('noncrm_doctors') > 0 ? s('noncrm_sales') / s('noncrm_doctors') : null,
+    revPerRateDoc:   s('rate_doctors')   > 0 ? s('rate_sales')   / s('rate_doctors')   : null,
+    rateLift: (s('rate_doctors') > 0 && s('noncrm_doctors') > 0 && s('noncrm_sales') > 0)
+      ? (s('rate_sales') / s('rate_doctors')) / (s('noncrm_sales') / s('noncrm_doctors')) : null,
     erpNet, erpAll,
     erpMappedPct: erpAll ? safePct(erpNet, erpAll) : 0,
-    variance: primary - erpNet,
-    variancePct: primary ? safePct(primary - erpNet, primary) : 0,
     utilisation: alloc > 0 ? safePct(spend, alloc) : null,
     achievement: target > 0 ? safePct(net, target) : null,
     conversion: planned > 0 ? safePct(actual, planned) : null,
@@ -2918,8 +3372,11 @@ function roiTotals(roiRows, msrRows) {
     lift: crmLift(roiRows || []),
     msrCount: stats.length,
     msrsAboveTarget: stats.filter(m => m.achievement != null && m.achievement >= ROI_THRESHOLDS.achievement.warn).length,
+    roiMonths: period.size, erpMonthsOutside,
     noErpCount: stats.filter(m => !m.hasErp).length,
     fabricatedCount: stats.filter(m => m.isFabricated).length,
+    targetGap: stats.reduce((a, m) => a + (m.targetGap || 0), 0),
+    repsBelowTarget: stats.filter(m => m.achievement != null && m.achievement < ROI_THRESHOLDS.achievement.warn).length,
   };
 }
 
@@ -3198,7 +3655,7 @@ function hqExCoverage() {
 /* ════════════════════════════════════════════════════
    NAVIGATION
 ════════════════════════════════════════════════════ */
-const SLIDE_TITLES = ['Cover','Revenue Momentum','Growth Story','Product Portfolio','Customer Base','Territory Map','ABM Team','MSR Performance','Field ROI','Doctor Universe','Risks & Actions','YoY Analysis Center','Sales Register','Field Force Register'];
+const SLIDE_TITLES = ['Cover','Revenue Momentum','Growth Story','Product Portfolio','Customer Base','Territory Map','ABM Team','MSR Performance','Field ROI','Doctor Universe','Risks & Actions','YoY Analysis Center','Sales Register','Field Force Register','ROI Register'];
 
 function buildNavDots() {
   const wrap = el('nav-dots');
@@ -3302,6 +3759,7 @@ function renderSlide(n) {
       case 12: renderYoYCommandCenter(); break;
       case 13: renderSalesRegister(); break;
       case 14: renderFieldRegister(); break;
+      case 15: renderROIRegister(); break;
     }
     RENDERED_SLIDES.add(n);
   } catch (e) {
@@ -3408,7 +3866,7 @@ function renderCover() {
   // megas — 4 big tiles
   const megas = [
     { tone:'blue', label:'Net Revenue', value:fmtMoney(s.net),
-      sub: last ? ('Latest month '+last.label+': <strong style="color:#fff">'+fmtMoney(last.net)+'</strong>') : 'Period total',
+      sub: last ? ('Latest month '+last.label+': <strong style="color:var(--tx);font-weight:800">'+fmtMoney(last.net)+'</strong>') : 'Period total',
       chip: mom != null ? (mom >= 0 ? 'up' : 'down') : 'neutral',
       delta: mom, spark: buckets.map(b => b.net) },
     { tone: (mom == null ? 'gold' : (mom >= 0 ? 'green' : 'red')),
@@ -3418,7 +3876,7 @@ function renderCover() {
       chip: mom != null ? (mom >= 0 ? 'up' : 'down') : 'neutral',
       spark: buckets.map(b => b.net) },
     { tone:'amber', label:'Return Drag', value:fmtPct(s.retPct,1),
-      sub:'Leakage <strong style="color:#fff">'+fmtMoney(s.ret)+'</strong> across '+uniq(FS.filter(r=>r.is_return).map(r=>r.bill_no)).length+' credit notes',
+      sub:'Leakage <strong style="color:var(--tx);font-weight:800">'+fmtMoney(s.ret)+'</strong> across '+uniq(FS.filter(r=>r.is_return).map(r=>r.bill_no)).length+' credit notes',
       chip: s.retPct > 5 ? 'down' : (s.retPct > 2 ? 'neutral' : 'up'),
       spark: buckets.map(b => b.retPct) },
   ];
@@ -3457,8 +3915,8 @@ function renderCover() {
     if (!node) return;
     Plotly.newPlot(node, [{
       x: h.spark.map((_,j)=>j), y: h.spark, type:'scatter', mode:'lines',
-      line:{color:'rgba(255,255,255,.85)', width:2.5, shape:'spline', smoothing:.8},
-      fill:'tozeroy', fillcolor:'rgba(255,255,255,.20)', hoverinfo:'skip'
+      line:{color:'rgba(20,26,34,.85)', width:2.5, shape:'spline', smoothing:.8},
+      fill:'tozeroy', fillcolor:'rgba(20,26,34,.20)', hoverinfo:'skip'
     }], {
       paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)',
       margin:{l:0,r:0,t:0,b:0}, xaxis:{visible:false}, yaxis:{visible:false}, showlegend:false
@@ -3480,7 +3938,7 @@ function renderCover() {
     strip.push({ c:'c4', l:'CRM Spend', v: fmtMoney(RT.spend),
                  s: RT.utilisation != null ? fmtPct(RT.utilisation,0) + ' of budget' : 'field spend' });
     strip.push({ c:'c5', l:'Field ROI', v: fmtX(RT.claimedRoi),
-                 s: 'audited ' + fmtX(RT.auditedRoi) });
+                 s: 'secondary ÷ spend · ' + (RT.msrCount - RT.noErpCount) + '/' + RT.msrCount + ' reps ERP-covered' });
     el('cover-strip').className = 'kpi-row';        /* 7 tiles → default 4-col wrap */
   } else {
     el('cover-strip').className = 'kpi-row five';
@@ -3644,13 +4102,13 @@ function renderMomentumChart() {
   }
   const data = [
     { x: labels, y: prev, name: FY_PREV + ' Net', type:'bar',
-      marker:{ color:'rgba(168,182,214,.40)', line:{ color:'rgba(168,182,214,.65)', width:1 } },
+      marker:{ color:'rgba(20,26,34,.16)', line:{ color:'rgba(20,26,34,.30)', width:1 } },
       hovertemplate:'%{x}<br>' + FY_PREV + ' Net: <b>₹%{y:,.0f}</b><extra></extra>' },
     { x: labels, y: cur, name: FY_CUR + ' Net', type:'bar',
       marker:{ color: COLORS.acc },
       hovertemplate:'%{x}<br>' + FY_CUR + ' Net: <b>₹%{y:,.0f}</b><extra></extra>' },
     { x: labels, y: ret, name:'Returns (cur)', type:'bar',
-      marker:{ color:'rgba(252,116,116,.55)' },
+      marker:{ color:'rgba(214,69,69,.55)' },
       hovertemplate:'%{x}<br>Returns: <b>₹%{y:,.0f}</b><extra></extra>' },
     { x: labels, y: yoy, name:'YoY %', type:'scatter', mode:'lines+markers', yaxis:'y2',
       line:{ color: COLORS.gold, width:3, shape:'spline', smoothing:.6 },
@@ -3663,7 +4121,7 @@ function renderMomentumChart() {
     xaxis:{ ...AX, tickfont:{ size:12, color:COLORS.tx2 } },
     yaxis:{ ...AX, tickformat:'~s', title:{ text:'₹ Net (cur vs prev) / Returns (cur)', font:{ size:11, color:COLORS.tx3 } } },
     yaxis2:{ ...AX, overlaying:'y', side:'right', ticksuffix:'%',
-             title:{ text:'YoY %', font:{ size:11, color:COLORS.tx3 } }, zeroline:true, zerolinecolor:'rgba(255,255,255,.18)' },
+             title:{ text:'YoY %', font:{ size:11, color:COLORS.tx3 } }, zeroline:true, zerolinecolor:'rgba(20,26,34,.18)' },
     margin:{ ...PL.margin, t:42, r:62 }
   }, PC);
 }
@@ -3838,7 +4296,7 @@ function renderProductPortfolio() {
       parents:['', ...tm.map(()=>'All Products')],
       values:[total, ...tm.map(p => p.net)],
       branchvalues:'remainder',
-      marker:{ colors, showscale:false, line:{width:2, color:'#070d1c'} },
+      marker:{ colors, showscale:false, line:{width:2, color:'#FFFFFF'} },
       texttemplate:'<b>%{label}</b><br>%{percentParent:.1%}',
       textfont:{size:11, color:'white'},
       hovertemplate:'<b>%{label}</b><br>₹%{value:,.0f} (%{percentParent:.1%})<extra></extra>',
@@ -3871,7 +4329,7 @@ function renderProductPortfolio() {
         line:{color:COLORS.gold, width:2.5}, marker:{size:5, color:COLORS.gold},
         hovertemplate:'%{x}<br>Cum: <b>%{y:.0f}%</b><extra></extra>' },
       { x, y: x.map(()=>80), type:'scatter', mode:'lines', yaxis:'y2',
-        name:'80% line', line:{color:'rgba(255,255,255,.35)', dash:'dash', width:1.5},
+        name:'80% line', line:{color:'rgba(20,26,34,.35)', dash:'dash', width:1.5},
         hoverinfo:'skip', showlegend:false }
     ], {
       ...PL, showlegend:true, legend:{orientation:'h', y:1.10, x:0, font:{size:11, color:COLORS.tx2}},
@@ -3954,7 +4412,7 @@ function renderProductYoYInner(state) {
     }
     Plotly.newPlot('ch-prod-yoy', [
       { x: months.map(m => m.month), y: months.map(m => m.prev), name: FY_PREV, type:'bar',
-        marker:{ color:'rgba(168,182,214,.34)', line:{ color:'rgba(168,182,214,.65)', width:1 } },
+        marker:{ color:'rgba(168,182,214,.34)', line:{ color:'rgba(20,26,34,.30)', width:1 } },
         hovertemplate:'%{x}<br>' + FY_PREV + ': <b>₹%{y:,.0f}</b><extra></extra>' },
       { x: months.map(m => m.month), y: months.map(m => m.cur), name: FY_CUR, type:'bar',
         marker:{ color: COLORS.acc },
@@ -3987,7 +4445,7 @@ function renderProductYoYInner(state) {
   Plotly.newPlot('ch-prod-yoy', [
     { type:'bar', orientation:'h', name: FY_PREV,
       x: compared.map(p => p.prev), y: compared.map(p => shortName(p.key, 28)), customdata: compared.map(p => p.key),
-      marker:{ color:'rgba(168,182,214,.34)', line:{ color:'rgba(168,182,214,.65)', width:1 } },
+      marker:{ color:'rgba(168,182,214,.34)', line:{ color:'rgba(20,26,34,.30)', width:1 } },
       hovertemplate:'<b>%{customdata}</b><br>' + FY_PREV + ': ₹%{x:,.0f}<extra></extra>' },
     { type:'bar', orientation:'h', name: FY_CUR,
       x: compared.map(p => p.cur), y: compared.map(p => shortName(p.key, 28)), customdata: compared.map(p => p.key),
@@ -4086,7 +4544,7 @@ function renderCustomerBase() {
         line:{color:COLORS.gold, width:2.5}, marker:{size:5, color:COLORS.gold},
         hovertemplate:'%{x}<br>Cum: <b>%{y:.0f}%</b><extra></extra>' },
       { x, y: x.map(()=>80), type:'scatter', mode:'lines', yaxis:'y2',
-        name:'80% line', line:{color:'rgba(255,255,255,.35)', dash:'dash', width:1.5},
+        name:'80% line', line:{color:'rgba(20,26,34,.35)', dash:'dash', width:1.5},
         hoverinfo:'skip', showlegend:false }
     ], {
       ...PL, showlegend:true, legend:{orientation:'h', y:1.10, x:0, font:{size:11, color:COLORS.tx2}},
@@ -4213,7 +4671,7 @@ function renderCustomerYoYChart() {
   Plotly.newPlot('ch-cust-yoy', [
     { type:'bar', orientation:'h', name: FY_PREV,
       x: top.map(c => c.prev), y: top.map(c => shortName(c.label || c.key, 32)), customdata: top.map(c => c.label || c.key),
-      marker:{ color:'rgba(168,182,214,.40)', line:{ color:'rgba(168,182,214,.65)', width:1 } },
+      marker:{ color:'rgba(20,26,34,.16)', line:{ color:'rgba(20,26,34,.30)', width:1 } },
       hovertemplate:'<b>%{customdata}</b><br>' + FY_PREV + ': ₹%{x:,.0f}<extra></extra>' },
     { type:'bar', orientation:'h', name: FY_CUR,
       x: top.map(c => c.cur), y: top.map(c => shortName(c.label || c.key, 32)), customdata: top.map(c => c.label || c.key),
@@ -4284,7 +4742,7 @@ function renderTerritoryMap() {
       labels: sortedStats.map(s => s.name),
       values: sortedStats.map(s => s.net),
       type:'pie', hole:.50,
-      marker:{ colors: PALETTE, line:{color:'#070d1c', width:2} },
+      marker:{ colors: PALETTE, line:{color:'#FFFFFF', width:2} },
       textinfo:'label+percent', textfont:{size:11, color:'#fff'},
       hovertemplate:'<b>%{label}</b><br>Net: %{value:,.0f}<br>%{percent}<extra></extra>',
     }], {
@@ -4304,13 +4762,13 @@ function renderTerritoryMap() {
       text: stats.map(s => s.name), customdata: stats.map(s => [s.custs, s.retPct]),
       mode:'markers+text', textposition:'top center', textfont:{size:10, color:COLORS.tx},
       marker:{ size: stats.map(s => clamp(Math.sqrt(s.custs)*6, 12, 50)),
-               color: colors, line:{color:'#070d1c', width:1.5}, opacity:.85 },
+               color: colors, line:{color:'#FFFFFF', width:1.5}, opacity:.85 },
       hovertemplate:'<b>%{text}</b><br>Net: %{x:,.0f}<br>Growth: %{y:.1f}%<br>Customers: %{customdata[0]}<br>Return: %{customdata[1]:.1f}%<extra></extra>'
     }], {
       ...PL, showlegend:false,
       xaxis:{...AX, tickformat:'~s', title:{text:'Net Revenue', font:{size:12, color:COLORS.tx2}}},
-      yaxis:{...AX, tickformat:'.0f', ticksuffix:'%', title:{text:'MoM Growth %', font:{size:12, color:COLORS.tx2}}, zeroline:true, zerolinecolor:'rgba(255,255,255,0.18)'},
-      shapes:[{type:'line', xref:'paper', x0:0, x1:1, y0:0, y1:0, line:{color:'rgba(255,255,255,0.18)', dash:'dot', width:1}}],
+      yaxis:{...AX, tickformat:'.0f', ticksuffix:'%', title:{text:'MoM Growth %', font:{size:12, color:COLORS.tx2}}, zeroline:true, zerolinecolor:'rgba(20,26,34,0.18)'},
+      shapes:[{type:'line', xref:'paper', x0:0, x1:1, y0:0, y1:0, line:{color:'rgba(20,26,34,0.18)', dash:'dot', width:1}}],
       margin:{...PL.margin, t:14, l:64, b:60}
     }, PC);
   }
@@ -4357,7 +4815,7 @@ function renderRegionYoYChart() {
   Plotly.newPlot('ch-region-yoy', [
     { type:'bar', orientation:'h', name: FY_PREV,
       x: top.map(t => t.prev), y: top.map(t => shortName(t.key, 28)), customdata,
-      marker:{ color:'rgba(168,182,214,.40)', line:{ color:'rgba(168,182,214,.65)', width:1 } },
+      marker:{ color:'rgba(20,26,34,.16)', line:{ color:'rgba(20,26,34,.30)', width:1 } },
       hovertemplate:'<b>%{customdata[0]}</b><br>' + FY_PREV + ': ₹%{x:,.0f}<br>Share Δ: %{customdata[1]:+.1f}pp<br>YoY: %{customdata[2]:.1f}%<extra></extra>' },
     { type:'bar', orientation:'h', name: FY_CUR,
       x: top.map(t => t.cur), y: top.map(t => shortName(t.key, 28)), customdata,
@@ -4452,7 +4910,7 @@ function renderABMTeam() {
     Plotly.newPlot('ch-abm-bars', [
       { type:'bar', orientation:'h', name: abmPriorKey ? monthLabel(abmPriorKey) : 'Prior Month',
         x: abmRevDisp.map(s => s.prior), y: abmRevDisp.map(s => shortName(s.abm, 24)),
-        marker:{ color:'rgba(168,182,214,.40)', line:{ color:'rgba(168,182,214,.65)', width:1 } },
+        marker:{ color:'rgba(20,26,34,.16)', line:{ color:'rgba(20,26,34,.30)', width:1 } },
         text: abmRevDisp.map(s => s.prior > 0 ? fmtMoney(s.prior) : ''),
         textposition:'outside', cliponaxis:false, textfont:{ size:10, color:COLORS.tx2 },
         customdata: abmHoverData,
@@ -4492,7 +4950,7 @@ function renderABMTeam() {
       hovertemplate:'<b>%{y}</b><br>MoM: %{x:.1f}%<extra></extra>'
     }], {
       ...PL, margin:{t:8, r:80, b:30, l:lm},
-      xaxis:{...AX, ticksuffix:'%', zeroline:true, zerolinecolor:'rgba(255,255,255,0.18)'},
+      xaxis:{...AX, ticksuffix:'%', zeroline:true, zerolinecolor:'rgba(20,26,34,0.18)'},
       yaxis:{...AX, ticklen:0},
       showlegend:false
     }, PC);
@@ -4611,7 +5069,7 @@ function renderMSRPerformance() {
                  l:'Target Achievement', v: fmtPct(RT.achievement, 0),
                  s: RT.msrsAboveTarget + ' of ' + RT.msrCount + ' reps at 80%+' };
     strip[5] = { c:'c5', l:'Field ROI', v: fmtX(RT.claimedRoi),
-                 s: 'audited ' + fmtX(RT.auditedRoi) + ' · spend ' + fmtMoney(RT.spend) };
+                 s: 'spend ' + fmtMoney(RT.spend) + ' · ' + (RT.msrCount - RT.noErpCount) + '/' + RT.msrCount + ' reps ERP-covered' };
   }
   el('msr-strip').innerHTML = strip.map(c => `
     <div class="kpi ${c.c}">
@@ -4677,7 +5135,7 @@ function renderMSRPerformance() {
           textfont:{size:11, color:COLORS.tx2},
           hovertemplate:'<b>%{y}</b><br>On-strategy: %{x:.1f}%<extra></extra>' },
         { type:'scatter', x: tArr.map(()=>70), y: tArr.map(t => shortName(t.msr, 22)),
-          mode:'lines', line:{color:'rgba(34,211,154,0.40)', dash:'dot', width:2},
+          mode:'lines', line:{color:'rgba(18,138,99,0.40)', dash:'dot', width:2},
           hoverinfo:'skip', showlegend:false }
       ], {
         ...PL,
@@ -4788,7 +5246,7 @@ function renderABMYoYChart() {
   Plotly.newPlot('ch-abm-yoy', [
     { type:'bar', orientation:'h', name: FY_PREV,
       x: top.map(o => o.prev), y: labels, customdata: top.map(o => o.key),
-      marker:{ color:'rgba(168,182,214,.40)', line:{ color:'rgba(168,182,214,.65)', width:1 } },
+      marker:{ color:'rgba(20,26,34,.16)', line:{ color:'rgba(20,26,34,.30)', width:1 } },
       hovertemplate:'<b>%{customdata}</b><br>' + FY_PREV + ': ₹%{x:,.0f}<extra></extra>' },
     { type:'bar', orientation:'h', name: FY_CUR,
       x: top.map(o => o.cur), y: labels, customdata: top.map(o => o.key),
@@ -4847,7 +5305,7 @@ function renderMSRYoYChart() {
   Plotly.newPlot('ch-msr-yoy', [
     { type:'bar', orientation:'h', name: FY_PREV,
       x: top.map(o => o.prev), y: labels, customdata: top.map(o => o.key),
-      marker:{ color:'rgba(168,182,214,.40)', line:{ color:'rgba(168,182,214,.65)', width:1 } },
+      marker:{ color:'rgba(20,26,34,.16)', line:{ color:'rgba(20,26,34,.30)', width:1 } },
       hovertemplate:'<b>%{customdata}</b><br>' + FY_PREV + ': ₹%{x:,.0f}<extra></extra>' },
     { type:'bar', orientation:'h', name: FY_CUR,
       x: top.map(o => o.cur), y: labels, customdata: top.map(o => o.key),
@@ -4870,13 +5328,14 @@ function renderMSRYoYChart() {
    SLIDE 9 — FIELD ROI & SPEND EFFICIENCY
 ════════════════════════════════════════════════════ */
 
-const ROI_CHART_IDS = ['ch-roi-quad','ch-roi-dumbbell','ch-roi-lift','ch-roi-waterfall'];
+const ROI_CHART_IDS = ['ch-roi-quad','ch-roi-abm','ch-roi-doceco','ch-roi-momentum','ch-roi-trust'];
 
 /* Shared empty-state writer. ROI cards must never silently ignore an active
    filter they can't honour — say so instead of showing unfiltered totals. */
 function roiEmptyAll(msg) {
   ROI_CHART_IDS.forEach(id => { const n = el(id); if (n) n.innerHTML = '<div class="empty">' + msg + '</div>'; });
-  ['roi-strip','roi-integrity','roi-bullets','roi-bullet-legend','roi-tbl-h','roi-tbl-b','roi-fab-banner','roi-vp-toggle']
+  ['roi-strip','roi-chain','roi-chain-note','roi-bullets','roi-bullet-legend',
+   'roi-fab-banner','roi-praise','roi-warn']
     .forEach(id => { const n = el(id); if (n) n.innerHTML = ''; });
 }
 
@@ -4901,24 +5360,40 @@ function renderROISlide() {
 
   const T = roiTotals(rows, FSMSR);
   const stats = roiStats(rows, FSMSR);
+  const abms = roiByAbm(rows, FSMSR);
   const months = uniq(rows.map(r => r.month));
-  el('roi-period').textContent = months.length ? months.join(' + ') : '—';
+  el('roi-period').textContent = (months.length ? months.join(' + ') : '—') +
+    (T.erpMonthsOutside ? ' · ERP ahead by ' + T.erpMonthsOutside + ' mo' : '');
+
+  /* Peers come from the UNFILTERED register, so filtering to one rep compares
+     them against everyone else rather than against themselves. */
+  const medians = roiPeerMedians(roiPeers());
+  const scopeLabel = roiScopeLabel(stats);
 
   renderROIFabBanner();
   renderROIStrip(T);
-  renderROIIntegrity(T);
+  renderROIChain(T, medians, scopeLabel);
   renderROIQuadrant(stats);
-  renderROIDumbbell(stats);
-  renderROILift(stats);
+  renderROIAbmSpread(stats);
+  renderROIDoctorEconomics(abms);
+  renderROIMomentum(stats);
   renderROIBullets(stats);
-  renderROIWaterfall(T);
-  renderROIScorecard(stats, T);
+  renderROIPanels(stats, medians);
+}
+
+/* What the chain is currently describing — the whole company, one ABM's team,
+   or a single rep — so the reader is never guessing whose numbers they see. */
+function roiScopeLabel(stats) {
+  if (stats.length === 1) return stats[0].msr;
+  const abms = uniq(stats.map(m => (m.abm || '').trim()).filter(Boolean));
+  if (abms.length === 1) return abms[0] + "'s team · " + stats.length + ' reps';
+  return 'all ' + stats.length + ' reps';
 }
 
 /* Data-quality banner — driven off the Fabrication_Log sheet, so it retires
    automatically the moment real data replaces the placeholders. */
-function renderROIFabBanner() {
-  const n = el('roi-fab-banner'); if (!n) return;
+function renderROIFabBanner(targetId) {
+  const n = el(targetId || 'roi-fab-banner'); if (!n) return;
   if (!ROI_FAB.rows) { n.innerHTML = ''; return; }
   n.innerHTML = '<div class="dq-banner"><span class="ic">⚠</span><div>' +
     '<strong>Placeholder data.</strong> ' + fmtNum(ROI_FAB.cells) + ' values across ' +
@@ -4928,20 +5403,28 @@ function renderROIFabBanner() {
     '</div></div>';
 }
 
+/* Six tiles, all of them performance. Data Confidence and Reported-vs-Billed
+   variance were removed entirely on 2026-09-08 — they answered "can I trust
+   the paperwork", not "is this rep performing", and never belonged on a
+   performance strip. Channel pull-through now lives on its own card on the
+   ROI Register slide. CRM Utilisation moved into the performance chain, where
+   "budget used" is the first link rather than a standalone score. Target Gap
+   and CRM Lift are the two a VP actually carries into a review: the rupees
+   missing, and whether the spend is buying anything at all. */
 function renderROIStrip(T) {
   const band = (m, v) => { const b = roiBand(m, v); return b === 'good' ? 'c1' : (b === 'warn' ? 'c2' : (b === 'bad' ? 'c3' : 'c0')); };
-  const gapPct = (T.claimedRoi && T.auditedRoi) ? safeGrowth(T.auditedRoi, T.claimedRoi) : null;
   const strip = [
     { c:'c4', l:'CRM Spend', v: fmtMoney(T.spend),
       s: T.utilisation != null ? fmtPct(T.utilisation,0) + ' of ' + fmtMoney(T.alloc) + ' allocated' : 'no budget data' },
-    { c:'c0', l:'Field ROI · Claimed', v: fmtX(T.claimedRoi),
-      s: 'secondary ' + fmtMoney(T.secondary) + ' ÷ spend' },
-    { c:'c5', l:'Field ROI · Audited', v: fmtX(T.auditedRoi),
-      s: gapPct != null ? '<span class="delta ' + deltaClass(gapPct) + '">' + fmtDelta(gapPct) + '</span> vs claimed' : 'no ERP match' },
+    { c:'c0', l:'Field ROI', v: fmtX(T.claimedRoi),
+      s: 'secondary ' + fmtMoney(T.secondary) + ' ÷ spend · field-reported' },
     { c: band('achievement', T.achievement), l:'Target Achievement', v: fmtPct(T.achievement,0),
       s: T.msrsAboveTarget + ' of ' + T.msrCount + ' reps at 80%+' },
-    { c: band('utilisation', T.utilisation), l:'CRM Utilisation', v: fmtPct(T.utilisation,0),
-      s: fmtMoney(T.alloc - T.spend) + ' unspent' },
+    { c: T.targetGap > 0 ? 'c3' : 'c1', l:'Target Gap', v: fmtMoney(T.targetGap),
+      s: T.repsBelowTarget + ' rep' + (T.repsBelowTarget === 1 ? '' : 's') + ' short of the number' },
+    { c: band('lift', T.lift), l:'CRM Lift', v: fmtX(T.lift, 2),
+      s: T.lift == null ? 'no control group in filter'
+         : (T.lift >= 1 ? 'CRM doctors ahead of unspent' : 'CRM doctors behind unspent') },
     { c: band('conversion', T.conversion), l:'Doctor Conversion', v: fmtPct(T.conversion,0),
       s: fmtNum(T.actual) + ' of ' + fmtNum(T.planned) + ' planned' },
   ];
@@ -4953,129 +5436,326 @@ function renderROIStrip(T) {
     </div>`).join('');
 }
 
-/* Company-level integrity band — always visible to everyone. Only the
-   per-rep breakdown in the scorecard is VP-gated. */
-function renderROIIntegrity(T) {
-  const tone = T.variance > 0 ? 'down' : (T.variance < 0 ? 'up' : 'flat');
-  const tiles = [
-    yoyTile('Reported (field)', fmtMoney(T.primary), 'primary sales, ROI register', 'flat'),
-    yoyTile('Billed (ERP)', fmtMoney(T.erpNet), 'net of returns, sales register', 'flat'),
-    yoyTile('Variance', fmtMoney(T.variance) + ' · ' + fmtPct(T.variancePct,1),
-            'reported minus billed', tone),
-    yoyTile('ERP attributed to reps', fmtPct(T.erpMappedPct,0),
-            T.noErpCount ? T.noErpCount + ' reps have no ERP coverage' : 'all revenue mapped',
-            T.erpMappedPct >= 90 ? 'up' : 'down'),
-  ];
-  el('roi-integrity').innerHTML = tiles.join('');
+/* ── The performance chain ─────────────────────────────────────────────
+ * Renders roiChain(). Each stage shows the scope's value, its position against
+ * the peer median, and — on the weakest link — what that particular break
+ * actually means for management. */
+function renderROIChain(T, medians, scopeLabel) {
+  const host = el('roi-chain'); if (!host) return;
+  const chain = roiChain(T, medians);
+  host.innerHTML = chain.stages.map((st, i) => {
+    /* Bar is position against the peer median, with the median pinned at the
+       centre line — so half-full means "exactly typical", not "half bad". */
+    const relPct = st.rel == null ? null : clamp(st.rel / 2 * 100, 2, 100);
+    const barCls = st.band === 'muted'
+      ? (st.rel == null ? '' : (st.rel >= 1 ? 'good' : (st.rel >= 0.6 ? 'warn' : 'bad')))
+      : st.band;
+    return '<div class="chain-stage' + (st.weakest ? ' weak' : '') + '">' +
+      '<div class="chain-lbl"><span class="step">' + (i + 1) + '</span>' + st.label + '</div>' +
+      '<div class="chain-val ' + (st.band === 'muted' ? '' : st.band) + '">' +
+        (st.value == null ? '—' : st.fmt(st.value)) + '</div>' +
+      '<div class="chain-peer">' + st.hint + ' · peer median ' +
+        (st.peer == null ? '—' : st.fmt(st.peer)) +
+        (st.rel != null ? ' · <strong>' + st.rel.toFixed(2) + '×</strong>' : '') + '</div>' +
+      '<div class="chain-bar">' + (relPct == null ? '' :
+        '<i class="' + barCls + '" style="width:' + relPct.toFixed(1) + '%"></i>') +
+        '<span class="mid"></span></div>' +
+      (st.weakest ? '<div class="chain-diag">⚠ Weakest link. ' + st.diag + '</div>' : '') +
+    '</div>';
+  }).join('');
+  const note = el('roi-chain-note');
+  if (note) {
+    note.innerHTML = chain.weakest
+      ? 'Reading <strong>' + esc(scopeLabel) + '</strong>. Bars show each stage against the median rep; the centre tick is the median. ' +
+        'Weakest link: <strong>' + esc(chain.weakest.label) + '</strong>. Filter to an MSR or ABM to see their chain.'
+      : 'Reading <strong>' + esc(scopeLabel) + '</strong>. Not enough data in this filter to locate a weakest link.';
+  }
 }
 
 function renderROIQuadrant(stats) {
-  const pts = stats.filter(m => m.spend > 0 && m.claimedRoi != null);
-  if (!pts.length) { el('ch-roi-quad').innerHTML = '<div class="empty">No spend recorded in this filter.</div>'; return; }
-  const YCAP = 12;
-  const xs = pts.map(p => p.spend);
-  const sorted = xs.slice().sort((a,b)=>a-b);
-  const xMed = sorted[Math.floor(sorted.length/2)] || 0;
-  const maxX = Math.max(...xs, 1) * 1.12;
-  const yDiv = ROI_THRESHOLDS.roi.warn;                 /* business threshold, not zero */
-  const ys = pts.map(p => clamp(p.claimedRoi, 0, YCAP));
-  const clamped = pts.map(p => p.claimedRoi > YCAP);
+  const pts0 = stats.filter(m => m.spend > 0 && m.claimedRoi != null);
+  if (!pts0.length) { el('ch-roi-quad').innerHTML = '<div class="empty">No spend recorded in this filter.</div>'; return; }
+
+  /* Both spend and ROI are heavily right-skewed (spend can span 100x rep-to-rep;
+     ROI multiples span a similar multiplicative range) — on LINEAR axes that
+     crams most reps into one corner. Log axes are the standard fix: they give
+     equal visual weight to "2x vs 4x" and "20x vs 40x", which is exactly how a
+     multiple should be read. A rep with claimedRoi=0 breaks log (no zero on a
+     log axis), so those are floored to Y_FLOOR for POSITION only — the real
+     value (0.00x) is always what's shown in the label and hover. */
+  const Y_FLOOR = 0.15;
+  const pts = pts0.map(p => ({ ...p, yPlot: Math.max(p.claimedRoi, Y_FLOOR), isZero: p.claimedRoi <= 0 }));
+
+  const xs = pts.map(p => p.spend).sort((a,b) => a-b);
+  const xMin = xs[0], xMax = xs[xs.length-1];
+  const xMed = xs[Math.floor(xs.length/2)] || 0;
+  const yDiv = ROI_THRESHOLDS.roi.warn;                 /* business threshold, not the median */
+  const yMaxReal = Math.max(...pts.map(p => p.claimedRoi), yDiv * 1.5);
+
+  const xRange = [Math.log10(Math.max(xMin*0.55, 100)), Math.log10(xMax*1.6)];
+  const yRange = [Math.log10(Y_FLOOR*0.7), Math.log10(yMaxReal*1.35)];
+
+  /* Quadrant counts — printed in the label itself, so the story survives even
+     where dots still overlap at this density. */
+  const counts = { tr:0, tl:0, br:0, bl:0 };
+  pts.forEach(p => {
+    const hiX = p.spend >= xMed, hiY = p.claimedRoi >= yDiv;
+    if (hiX && hiY) counts.tr++; else if (!hiX && hiY) counts.tl++;
+    else if (hiX && !hiY) counts.br++; else counts.bl++;
+  });
+
+  /* Only label the reps worth naming on the chart itself — biggest spenders and
+     the two ROI extremes. Everyone else is still fully present as a dot and
+     readable on hover; this just stops 27 text labels from stacking on top of
+     each other. */
+  const byX = sortBy(pts, p => p.spend), byY = sortBy(pts, p => p.claimedRoi);
+  const labelSet = new Set([...byX.slice(0,4), ...byY.slice(0,3), ...byY.slice(-3)].map(p => p.msrKey));
+
+  const geomMid = (a,b) => Math.sqrt(Math.max(a,1) * Math.max(b,1));
+  const xRight = geomMid(xMed, xMax), xLeft = geomMid(xMin*0.6, xMed);
+  const yTop = yMaxReal*0.7, yBot = Math.sqrt(yDiv * Y_FLOOR);
+
   Plotly.newPlot('ch-roi-quad', [{
-    x: xs, y: ys,
-    text: pts.map(p => shortName(p.msr.replace(SALUTATION_RE,''), 16)),
-    customdata: pts.map(p => [p.msr, p.spend, p.secondary, p.claimedRoi, p.auditedRoi == null ? -1 : p.auditedRoi, p.docs, p.isFabricated ? 'yes' : 'no']),
+    x: pts.map(p => p.spend), y: pts.map(p => p.yPlot),
+    text: pts.map(p => labelSet.has(p.msrKey) ? shortName(p.msr.replace(SALUTATION_RE,''), 16) : ''),
+    customdata: pts.map(p => [p.msr, p.spend, p.secondary, p.claimedRoi,
+                              p.pullThrough != null ? p.pullThrough.toFixed(2) + '×' : '—', p.docs, p.isFabricated ? 'yes' : 'no']),
     mode:'markers+text', textposition:'top center', textfont:{ size:10, color:COLORS.tx2 },
     marker:{
-      size: pts.map(p => clamp(Math.sqrt(Math.abs(p.secondary))/12, 10, 46)),
-      symbol: clamped.map(c => c ? 'triangle-up' : 'circle'),
+      size: pts.map(p => clamp(Math.sqrt(Math.abs(p.secondary))/12, 9, 40)),
+      symbol: pts.map(p => p.isZero ? 'diamond' : 'circle'),
       color: pts.map(p => p.claimedRoi >= ROI_THRESHOLDS.roi.good ? ROI_COLORS.good
-                        : (p.claimedRoi >= yDiv ? ROI_COLORS.audited : ROI_COLORS.bad)),
-      opacity:.85,
+                        : (p.claimedRoi >= yDiv ? ROI_COLORS.dataq : ROI_COLORS.bad)),
+      opacity:.82,
       line:{ color: pts.map(p => p.isFabricated ? ROI_COLORS.caution : COLORS.bg),
-             width: pts.map(p => p.isFabricated ? 2 : 1.5) }
+             width: pts.map(p => p.isFabricated ? 2 : 1.3) }
     },
     hovertemplate:'<b>%{customdata[0]}</b><br>CRM spend: ₹%{customdata[1]:,.0f}<br>Secondary: ₹%{customdata[2]:,.0f}'+
-                  '<br>Claimed ROI: %{customdata[3]:.2f}×<br>Doctors: %{customdata[5]}<br>Placeholder data: %{customdata[6]}<extra></extra>'
+                  '<br>Field ROI: %{customdata[3]:.2f}×<br>Pull-through: %{customdata[4]}'+
+                  '<br>Doctors: %{customdata[5]}<br>Placeholder data: %{customdata[6]}<extra></extra>'
   }], {
     ...PL,
-    xaxis:{ ...AX, range:[0, maxX], tickformat:'~s', title:{ text:'CRM Spend (₹)', font:{ size:11, color:COLORS.tx3 } } },
-    yaxis:{ ...AX, range:[0, YCAP*1.12], ticksuffix:'×', title:{ text:'Field ROI (claimed)', font:{ size:11, color:COLORS.tx3 } } },
+    xaxis:{ ...AX, type:'log', range:xRange, tickformat:'~s', title:{ text:'CRM Spend (₹) · log scale', font:{ size:11, color:COLORS.tx3 } } },
+    yaxis:{ ...AX, type:'log', range:yRange, ticksuffix:'×', title:{ text:'Field ROI · secondary ÷ spend · log scale', font:{ size:11, color:COLORS.tx3 } } },
     shapes:[
-      { type:'line', x0:0, x1:maxX, y0:yDiv, y1:yDiv, line:{ color:'rgba(255,255,255,.22)', width:1, dash:'dash' } },
-      { type:'line', x0:xMed, x1:xMed, y0:0, y1:YCAP*1.12, line:{ color:'rgba(255,255,255,.22)', width:1, dash:'dash' } }
+      { type:'line', x0:xRange[0], x1:xRange[1], xref:'x', y0:yDiv, y1:yDiv, line:{ color:'rgba(20,26,34,.22)', width:1, dash:'dash' } },
+      { type:'line', x0:xMed, x1:xMed, y0:yRange[0], y1:yRange[1], yref:'y', line:{ color:'rgba(20,26,34,.22)', width:1, dash:'dash' } }
     ],
     annotations:[
-      { x: maxX*.80, y: YCAP*1.02, text:'<b>Efficient Scalers</b>',  showarrow:false, font:{ size:11, color: ROI_COLORS.good } },
-      { x: xMed*.34, y: YCAP*1.02, text:'<b>Starved Performers</b>', showarrow:false, font:{ size:11, color: ROI_COLORS.audited } },
-      { x: maxX*.80, y: yDiv*.30,  text:'<b>Cash Burners</b>',       showarrow:false, font:{ size:11, color: ROI_COLORS.bad } },
-      { x: xMed*.34, y: yDiv*.30,  text:'<b>Dead Weight</b>',        showarrow:false, font:{ size:11, color: COLORS.tx2 } }
+      { x: xRight, y: yTop, text:'<b>Efficient Scalers</b> · '+counts.tr,  showarrow:false, font:{ size:11, color: ROI_COLORS.good } },
+      { x: xLeft,  y: yTop, text:'<b>Starved Performers</b> · '+counts.tl, showarrow:false, font:{ size:11, color: ROI_COLORS.dataq } },
+      { x: xRight, y: yBot, text:'<b>Cash Burners</b> · '+counts.br,       showarrow:false, font:{ size:11, color: ROI_COLORS.bad } },
+      { x: xLeft,  y: yBot, text:'<b>Dead Weight</b> · '+counts.bl,        showarrow:false, font:{ size:11, color: COLORS.tx2 } }
     ],
     showlegend:false, margin:{ ...PL.margin, t:20, r:24, b:50, l:64 }
   }, PC);
 }
 
-/* Dumbbell — the gap between the two dots IS the message, so the connector
-   carries the meaning. Bars would bury it. */
-function renderROIDumbbell(stats) {
-  const pts = stats.filter(m => m.claimedRoi != null && m.auditedRoi != null)
-                   .map(m => ({ ...m, gap: m.auditedRoi - m.claimedRoi }))
-                   .sort((a,b) => a.gap - b.gap).slice(-18);
+/* Channel Pull-Through — secondary sales ÷ ERP-billed primary, by rep
+ * (VP decision, 2026-09-08: re-based off ERP, not the register's own Primary
+ * column, because ERP is the system of record for the company→party leg and
+ * cannot be padded). Ceiling at 1.00× — sell-out cannot exceed sell-in inside
+ * the same window without carried-over stock, so anything above it is a
+ * carryover or a reporting error, not a triumph. Below 0.60× is stock-loading:
+ * billed into the channel and not sold through. */
+function renderROIPullThrough(stats) {
+  const node = el('ch-roi-trust'); if (!node) return;
+  const pts = stats.filter(m => m.hasErp && m.erpNet > 0);
+  const noCover = stats.filter(m => !m.hasErp).length;
   if (!pts.length) {
-    el('ch-roi-dumbbell').innerHTML = '<div class="empty">No rep has both a claimed and an ERP-audited ROI in this filter.</div>';
+    node.innerHTML = '<div class="empty">No rep in this filter has ERP-billed primary to check secondary sales against.' +
+      (noCover ? '<br><span style="color:var(--tx2)">' + noCover + ' rep' + (noCover > 1 ? 's' : '') +
+                 ' without ERP coverage — unmeasurable, not underperforming.</span>' : '') + '</div>';
     return;
   }
-  const names = pts.map(p => shortName(p.msr.replace(SALUTATION_RE,''), 20));
-  const connX = [], connY = [];
-  pts.forEach((p,i) => { connX.push(p.claimedRoi, p.auditedRoi, null); connY.push(names[i], names[i], null); });
-  const traces = [
-    { x: connX, y: connY, mode:'lines', type:'scatter', hoverinfo:'skip',
-      line:{ color:'rgba(255,255,255,.20)', width:3 }, showlegend:false },
-    { x: pts.map(p => p.claimedRoi), y: names, mode:'markers', type:'scatter', name:'Claimed',
-      marker:{ size:12, color: ROI_COLORS.claimed, line:{ color:COLORS.bg, width:1.5 } },
-      customdata: pts.map(p => [p.msr, p.secondary, p.spend]),
-      hovertemplate:'<b>%{customdata[0]}</b><br>Claimed ROI: %{x:.2f}×<br>Secondary: ₹%{customdata[1]:,.0f}<extra></extra>' },
-    { x: pts.map(p => p.auditedRoi), y: names, mode:'markers', type:'scatter', name:'Audited',
-      marker:{ size:12, color: ROI_COLORS.audited, line:{ color:COLORS.bg, width:1.5 } },
-      customdata: pts.map(p => [p.msr, p.erpNet, p.spend]),
-      hovertemplate:'<b>%{customdata[0]}</b><br>Audited ROI: %{x:.2f}×<br>ERP net: ₹%{customdata[1]:,.0f}<extra></extra>' }
-  ];
-  Plotly.newPlot('ch-roi-dumbbell', traces, {
+  const T = ROI_THRESHOLDS;
+  const sorted = sortBy(pts, m => m.pullThrough);   /* highest first */
+  const names = sorted.map(m => shortName(m.msr.replace(SALUTATION_RE, ''), 22));
+  const vals = sorted.map(m => m.pullThrough);
+  const colors = sorted.map(m => {
+    const b = pullBand(m.pullThrough);
+    return b === 'good' ? ROI_COLORS.good : (b === 'warn' ? ROI_COLORS.caution : (b === 'bad' ? ROI_COLORS.bad : COLORS.tx3));
+  });
+  /* Company aggregate matches roiTotals()'s own pullThrough exactly: every
+     hasErp rep's secondary over every hasErp rep's ERP net, not just the ones
+     with a positive individual ratio — a rep with heavy returns still counts
+     against the company number even though their own bar can't be drawn. */
+  const allErpReps = stats.filter(m => m.hasErp);
+  const totalSecondary = sum(allErpReps, m => m.secondary), totalErp = sum(allErpReps, m => m.erpNet);
+  const companyPT = totalErp > 0 ? totalSecondary / totalErp : null;
+  const xMax = Math.max(1.3, Math.max(...vals) + 0.15);
+
+  const trace = {
+    type:'bar', orientation:'h', x: vals, y: names,
+    marker:{ color: colors },
+    customdata: sorted.map(m => [m.msr, m.secondary, m.erpNet]),
+    hovertemplate:'<b>%{customdata[0]}</b><br>Secondary: ₹%{customdata[1]:,.0f}<br>ERP-billed primary: ₹%{customdata[2]:,.0f}' +
+                  '<br>Pull-through: %{x:.2f}×<extra></extra>'
+  };
+
+  const lm = Math.max(110, Math.min(190, names.reduce((m,n) => Math.max(m, n.length), 0) * 5.4));
+  Plotly.newPlot('ch-roi-trust', [trace], {
     ...PL,
-    xaxis:{ ...AX, ticksuffix:'×', title:{ text:'ROI multiple', font:{ size:11, color:COLORS.tx3 } } },
-    yaxis:{ ...AX, automargin:true },
-    showlegend:true, legend:{ orientation:'h', y:1.08, x:0, font:{ size:10, color:COLORS.tx2 } },
-    margin:{ ...PL.margin, t:28, r:24, b:44, l:130 }
+    xaxis:{ ...AX, range:[0, xMax], ticksuffix:'×', zeroline:false,
+            title:{ text:'Secondary ÷ ERP-billed primary', font:{ size:11, color:COLORS.tx3 } } },
+    yaxis:{ ...AX, automargin:true, ticklen:0 },
+    shapes:[
+      { type:'rect', x0:T.pullThrough.good, x1:T.pullThrough.high, y0:-0.5, y1:sorted.length - 0.5,
+        fillcolor:'rgba(18,138,99,.07)', line:{ color:'rgba(18,138,99,.32)', width:1 } },
+      { type:'line', x0:T.pullThrough.high, x1:T.pullThrough.high, y0:-0.5, y1:sorted.length - 0.5,
+        line:{ color:'rgba(178,44,44,.55)', width:1.5, dash:'dash' } },
+    ],
+    annotations:[
+      { x:1, y:1.10, xref:'paper', yref:'paper', xanchor:'right', showarrow:false,
+        text:'Company pull-through <b>' + (companyPT != null ? companyPT.toFixed(2) + '×' : '—') + '</b>' +
+             (noCover ? ' · ' + noCover + ' rep' + (noCover > 1 ? 's' : '') + ' with no ERP cover' : ''),
+        font:{ size:11.5, color: COLORS.tx2 } }
+    ],
+    showlegend:false, margin:{ ...PL.margin, t:40, r:26, b:44, l:lm }
   }, PC);
 }
 
-/* Diverging bar anchored at 1.0× — position encodes the message, so it
-   survives greyscale and colour-blind viewing. */
-function renderROILift(stats) {
-  const pts = stats.filter(m => m.lift != null && isFinite(m.lift))
-                   .sort((a,b) => a.lift - b.lift).slice(-20);
+/* ── Team spread by ABM ────────────────────────────────────────────────
+ * A VP manages six ABMs, not twenty-nine MSRs, and the number that matters
+ * about an ABM is not their team total — it is the spread inside it. An ABM
+ * carrying four solid reps and one disaster is a completely different
+ * conversation from one with five mediocre reps, and a team average hides both.
+ * One dot per rep, a diamond at the team median. Dots are coloured by target
+ * achievement, so performance and spread read in the same glance. */
+function renderROIAbmSpread(stats) {
+  const node = el('ch-roi-abm'); if (!node) return;
+  const pts = stats.filter(m => m.claimedRoi != null && m.spend > 0);
+  if (!pts.length) { node.innerHTML = '<div class="empty">No rep in this filter has both spend and secondary sales.</div>'; return; }
+
+  const byAbm = new Map();
+  pts.forEach(m => {
+    const k = (m.abm || 'Unassigned').trim() || 'Unassigned';
+    if (!byAbm.has(k)) byAbm.set(k, []);
+    byAbm.get(k).push(m);
+  });
+  /* Weakest team at the top — a VP reads top-down and should meet the problem
+     first, so order by median ascending against the y axis direction. */
+  const abms = [...byAbm.entries()]
+    .map(([abm, list]) => ({ abm, list, median: med(list.map(m => m.claimedRoi)) }))
+    .sort((a, b) => (a.median || 0) - (b.median || 0));
+
+  const names = abms.map(a => shortName(a.abm, 18) + '  (' + a.list.length + ')');
+  const dotX = [], dotY = [], dotC = [], dotCd = [];
+  abms.forEach((a, i) => a.list.forEach(m => {
+    dotX.push(m.claimedRoi); dotY.push(names[i]);
+    const b = roiBand('achievement', m.achievement);
+    dotC.push(b === 'good' ? ROI_COLORS.good : (b === 'warn' ? ROI_COLORS.caution : (b === 'bad' ? ROI_COLORS.bad : COLORS.tx3)));
+    dotCd.push([m.msr, m.claimedRoi, m.achievement == null ? -1 : m.achievement, m.spend, m.secondary]);
+  }));
+
+  Plotly.newPlot('ch-roi-abm', [
+    { x: dotX, y: dotY, mode:'markers', type:'scatter', name:'MSR',
+      marker:{ size:11, color: dotC, opacity:.8, line:{ color:COLORS.bg, width:1.2 } },
+      customdata: dotCd,
+      hovertemplate:'<b>%{customdata[0]}</b><br>Field ROI: %{customdata[1]:.2f}×' +
+                    '<br>Achievement: %{customdata[2]:.0f}%<br>Spend: ₹%{customdata[3]:,.0f}' +
+                    '<br>Secondary: ₹%{customdata[4]:,.0f}<extra></extra>' },
+    { x: abms.map(a => a.median), y: names, mode:'markers', type:'scatter', name:'Team median',
+      marker:{ size:15, symbol:'diamond', color:'rgba(0,0,0,0)', line:{ color:COLORS.tx, width:2 } },
+      hovertemplate:'<b>%{y}</b><br>Team median: %{x:.2f}×<extra></extra>' }
+  ], {
+    ...PL,
+    xaxis:{ ...AX, ticksuffix:'×', title:{ text:'Field ROI per rep · secondary ÷ CRM spend', font:{ size:11, color:COLORS.tx3 } } },
+    yaxis:{ ...AX, automargin:true },
+    showlegend:true, legend:{ orientation:'h', y:1.1, x:0, font:{ size:10, color:COLORS.tx2 } },
+    margin:{ ...PL.margin, t:30, r:24, b:48, l:150 }
+  }, PC);
+}
+
+/* ── What each lever buys ──────────────────────────────────────────────
+ * Three commercial treatments sit in the register: doctors given CRM inputs,
+ * doctors given a special RATE (a price concession instead of inputs), and
+ * doctors given neither. That last group receives nothing, which makes it a
+ * natural control group inside your own data — the closest thing to a causal
+ * read available without running an experiment. If revenue per doctor is flat
+ * across all three, both levers are buying what would have happened anyway. */
+function renderROIDoctorEconomics(abmRows) {
+  const node = el('ch-roi-doceco'); if (!node) return;
+  const rows = doctorEconomics(abmRows)
+    .filter(r => r.crm != null || r.rate != null || r.nonCrm != null)
+    .sort((a, b) => (b.crm || 0) - (a.crm || 0));
+  if (!rows.length) { node.innerHTML = '<div class="empty">No doctor counts recorded in this filter.</div>'; return; }
+
+  const names = rows.map(r => shortName(r.abm, 16));
+  const series = [
+    { key:'crm',    name:'CRM inputs',   color: ROI_COLORS.spend },
+    { key:'rate',   name:'Special rate', color: ROI_COLORS.dataq },
+    { key:'nonCrm', name:'Nothing (control)', color: COLORS.tx3 },
+  ];
+  const traces = series.map(sr => ({
+    x: names, y: rows.map(r => r[sr.key]), type:'bar', name: sr.name,
+    marker:{ color: sr.color, opacity: sr.key === 'nonCrm' ? .55 : .88 },
+    customdata: rows.map(r => [r.msrCount, r.crmLift == null ? -1 : r.crmLift, r.rateLift == null ? -1 : r.rateLift]),
+    hovertemplate:'<b>%{x}</b> · ' + sr.name + '<br>₹%{y:,.0f} per doctor' +
+                  '<br>Reps: %{customdata[0]}<br>CRM lift: %{customdata[1]:.2f}× · Rate lift: %{customdata[2]:.2f}×<extra></extra>'
+  }));
+  Plotly.newPlot('ch-roi-doceco', traces, {
+    ...PL, barmode:'group', bargap:.28, bargroupgap:.08,
+    xaxis:{ ...AX, automargin:true },
+    yaxis:{ ...AX, tickprefix:'₹', tickformat:'~s',
+            title:{ text:'Revenue per doctor', font:{ size:11, color:COLORS.tx3 } } },
+    showlegend:true, legend:{ orientation:'h', y:1.12, x:0, font:{ size:10, color:COLORS.tx2 } },
+    margin:{ ...PL.margin, t:32, r:20, b:56, l:66 }
+  }, PC);
+}
+
+/* ── Movement ──────────────────────────────────────────────────────────
+ * Everything else on this slide is a period aggregate, and an aggregate cannot
+ * show a collapse: a rep who fell off a cliff in the latest month and a rep who
+ * was flat across both average out to the same place. Direction is most of what
+ * management is, so the last two months present in the register are differenced
+ * per rep and the biggest movers in each direction are named. */
+function renderROIMomentum(stats) {
+  const node = el('ch-roi-momentum'); if (!node) return;
+  const pts = stats.filter(m => m.netMom != null && m.monthsTracked > 1);
   if (!pts.length) {
-    el('ch-roi-lift').innerHTML = '<div class="empty">CRM lift needs both CRM and non-CRM doctor counts and sales.</div>';
+    node.innerHTML = '<div class="empty">Only one month of ROI register in this filter — no movement to show yet.' +
+      '<br><span style="color:var(--tx2)">This fills in as the register is maintained month on month.</span></div>';
     return;
   }
-  const names = pts.map(p => shortName(p.msr.replace(SALUTATION_RE,''), 20));
-  Plotly.newPlot('ch-roi-lift', [{
-    x: pts.map(p => p.lift - 1), y: names, type:'bar', orientation:'h',
-    base: 1,
-    marker:{ color: pts.map(p => p.lift >= ROI_THRESHOLDS.lift.good ? ROI_COLORS.good
-                              : (p.lift >= ROI_THRESHOLDS.lift.warn ? ROI_COLORS.caution : ROI_COLORS.bad)) },
-    customdata: pts.map(p => [p.msr, p.lift, p.crmDoctors, p.nonCrmDoctors]),
-    hovertemplate:'<b>%{customdata[0]}</b><br>Lift: %{customdata[1]:.2f}×<br>'+
-                  'CRM doctors: %{customdata[2]} · non-CRM: %{customdata[3]}<extra></extra>'
+  const sorted = sortBy(pts, m => m.netMom);           /* descending */
+  const top = sorted.slice(0, 8);
+  const bottom = sorted.slice(-8).filter(m => !top.includes(m));
+  const show = bottom.concat(top).sort((a, b) => a.netMom - b.netMom);
+
+  const names = show.map(m => shortName(m.msr.replace(SALUTATION_RE, ''), 20));
+  Plotly.newPlot('ch-roi-momentum', [{
+    x: show.map(m => m.netMom), y: names, type:'bar', orientation:'h',
+    marker:{ color: show.map(m => m.netMom >= 0 ? ROI_COLORS.good : ROI_COLORS.bad), opacity:.85 },
+    customdata: show.map(m => [m.msr, m.netPrior, m.netLatest, m.netMomPct == null ? 0 : m.netMomPct]),
+    hovertemplate:'<b>%{customdata[0]}</b><br>Prior month: ₹%{customdata[1]:,.0f}' +
+                  '<br>Latest month: ₹%{customdata[2]:,.0f}<br>Change: ₹%{x:,.0f} (%{customdata[3]:.0f}%)<extra></extra>'
   }], {
     ...PL,
-    xaxis:{ ...AX, ticksuffix:'×', title:{ text:'Lift vs unspent control group', font:{ size:11, color:COLORS.tx3 } } },
+    xaxis:{ ...AX, tickprefix:'₹', tickformat:'~s', zeroline:true, zerolinecolor:'rgba(20,26,34,.28)', zerolinewidth:1,
+            title:{ text:'Change in net sales vs prior month', font:{ size:11, color:COLORS.tx3 } } },
     yaxis:{ ...AX, automargin:true },
-    shapes:[{ type:'line', x0:1, x1:1, y0:-0.5, y1:pts.length-0.5,
-              line:{ color: ROI_COLORS.target, width:2 } }],
-    annotations:[{ x:1, y:pts.length-0.5, yanchor:'bottom', text:'break-even 1.0×',
-                   showarrow:false, font:{ size:10, color: ROI_COLORS.target } }],
-    showlegend:false, margin:{ ...PL.margin, t:24, r:24, b:46, l:130 }
+    showlegend:false, margin:{ ...PL.margin, t:16, r:24, b:48, l:140 }
   }, PC);
+}
+
+/* Recognition and warnings, side by side. The warnings engine already existed
+ * but rendered only on the Risks slide, where a VP reading the field-force tab
+ * would never meet it. Both now sit under the analysis that produced them. */
+function renderROIPanels(stats, medians) {
+  const praise = el('roi-praise'), warn = el('roi-warn');
+  const card = a => '<div class="action ' + a.tone + '"><div class="lbl">' + a.lbl + '</div>' +
+                    '<h3>' + a.title + '</h3><div class="meta">' + a.meta + '</div></div>';
+  if (praise) {
+    const good = buildROIRecognition(stats, medians);
+    praise.innerHTML = good.length ? good.map(card).join('')
+      : '<div class="empty">Nothing clears the recognition bar in this filter yet.</div>';
+  }
+  if (warn) {
+    const bad = buildROIActionsAll().slice(0, 6);
+    warn.innerHTML = bad.length ? bad.map(card).join('')
+      : '<div class="empty">No warnings surface from the current filter.</div>';
+  }
 }
 
 /* Bullet rows reuse the pyramid component's DNA — same track height, same
@@ -5090,110 +5770,196 @@ function renderROIBullets(stats) {
     const band = roiBand('achievement', a);
     const fillPct = clamp(Math.min(a, 100) / CAP * 100, 0, 100);
     const overPct = a > 100 ? clamp((Math.min(a, CAP) - 100) / CAP * 100, 0, 100) : 0;
-    const markPct = 100 / CAP * 100;
+    const mark80Pct = 80 / CAP * 100, mark100Pct = 100 / CAP * 100;
     return '<div class="bullet-row">' +
       '<div class="bname" title="' + esc(p.msr) + '">' + esc(shortName(p.msr.replace(SALUTATION_RE,''), 22)) + '</div>' +
       '<div class="bflag">' + (p.isFabricated ? '⚠' : '') + '</div>' +
       '<div class="bullet-track">' +
         '<div class="bullet-fill ' + (band === 'muted' ? 'muted' : band) + '" style="width:' + fillPct.toFixed(1) + '%"></div>' +
         (overPct ? '<div class="bullet-over" style="width:' + overPct.toFixed(1) + '%"></div>' : '') +
-        '<div class="bullet-marker" style="left:' + markPct.toFixed(1) + '%"></div>' +
+        '<div class="bullet-marker marker-80" style="left:' + mark80Pct.toFixed(1) + '%" title="80%"></div>' +
+        '<div class="bullet-marker" style="left:' + mark100Pct.toFixed(1) + '%" title="100% · target"></div>' +
       '</div>' +
       '<div class="bullet-val">' + fmtPct(a, 0) + '</div>' +
     '</div>';
   }).join('');
   el('roi-bullet-legend').innerHTML =
-    '<span><span class="swatch" style="background:var(--green2)"></span>≥100%</span>' +
-    '<span><span class="swatch" style="background:var(--amber2)"></span>80–100%</span>' +
-    '<span><span class="swatch" style="background:var(--red2)"></span>&lt;80%</span>' +
-    '<span><span class="swatch" style="background:var(--teal)"></span>target</span>' +
+    '<span><span class="swatch" style="background:var(--green2)"></span>≥100% (green)</span>' +
+    '<span><span class="swatch" style="background:var(--amber2)"></span>80–100% (yellow)</span>' +
+    '<span><span class="swatch" style="background:var(--red2)"></span>&lt;80% (red)</span>' +
+    '<span><span class="swatch" style="background:var(--tx)"></span>80% / 100% divider</span>' +
     (ROI_FAB.rows ? '<span style="color:var(--amber)">⚠ placeholder data</span>' : '');
 }
 
-/* A true waterfall: these five steps genuinely sum. Budget utilisation is a
-   separate quantity and is shown in the KPI strip, not bolted on here. */
-function renderROIWaterfall(T) {
-  const realised = T.net - T.dueBill;
-  Plotly.newPlot('ch-roi-waterfall', [{
-    type:'waterfall', orientation:'v',
-    measure:['absolute','relative','total','relative','total'],
-    x:['Primary','Returns','Net','Due Bills','Realised'],
-    y:[T.primary, -Math.abs(T.salesReturn), 0, -Math.abs(T.dueBill), 0],
-    text:[fmtMoney(T.primary), '−' + fmtMoney(Math.abs(T.salesReturn)), fmtMoney(T.net),
-          '−' + fmtMoney(Math.abs(T.dueBill)), fmtMoney(realised)],
-    textposition:'outside', textfont:{ size:10, color:COLORS.tx2 },
-    connector:{ line:{ color:'rgba(255,255,255,.18)' } },
-    increasing:{ marker:{ color: ROI_COLORS.good } },
-    decreasing:{ marker:{ color: ROI_COLORS.bad } },
-    totals:{ marker:{ color: ROI_COLORS.claimed } },
-    hovertemplate:'%{x}: ₹%{y:,.0f}<extra></extra>'
-  }], {
-    ...PL,
-    xaxis:{ ...AX }, yaxis:{ ...AX, tickformat:'~s', title:{ text:'₹', font:{ size:11, color:COLORS.tx3 } } },
-    showlegend:false, margin:{ ...PL.margin, t:24, r:20, b:44, l:64 }
-  }, PC);
+/* ═════════════ ROI REGISTER (slide 15) — one row per MSR ═════════════
+   Moved out of Slide 9 (was "ROI Scorecard") so it lives with the other two
+   registers instead of crowding the analysis slide. Same search/sort/
+   paginate/export pattern as Field Force Register, sourced from the same
+   filtered roiStats() rollup the rest of the ROI slide uses, so the register
+   always narrows in step with the global filter bar. */
+let ROI_REG_STATE = { page:1, pageSize:50, sortCol:'spend', sortDir:'desc', search:'' };
+
+function getROIRegRowsRaw() {
+  if (!ROI.length) return [];
+  return roiStats(FROI, FSMSR);
 }
 
-function renderROIScorecard(stats, T) {
+function applyROIRegFilter(rows) {
+  const q = (el('roi-reg-search') && el('roi-reg-search').value || '').trim().toLowerCase();
+  let filtered = q
+    ? rows.filter(r => (r.msr + ' ' + r.abm + ' ' + (r.zone||'') + ' ' + (r.state||'')).toLowerCase().includes(q))
+    : rows;
+  const { sortCol, sortDir } = ROI_REG_STATE;
+  filtered = filtered.slice().sort((a, b) => {
+    let av = a[sortCol], bv = b[sortCol];
+    if (typeof av === 'number' || av == null) { av = av == null ? -Infinity : av; bv = bv == null ? -Infinity : bv; return sortDir === 'asc' ? av - bv : bv - av; }
+    av = String(av || ''); bv = String(bv || '');
+    return sortDir === 'asc' ? av.localeCompare(bv) : bv.localeCompare(av);
+  });
+  return filtered;
+}
+
+const ROI_REG_COLS = [
+  { key:'msr',         label:'MSR',          cls:'wrap strong' },
+  { key:'abm',         label:'ABM',          cls:'wrap' },
+  { key:'zone',        label:'Zone',         cls:'' },
+  { key:'state',       label:'State',        cls:'' },
+  { key:'months',      label:'Months',       cls:'num' },
+  { key:'spend',       label:'CRM Spend',    cls:'num money' },
+  { key:'alloc',       label:'CRM Allocated',cls:'num money' },
+  { key:'utilisation', label:'Util %',       cls:'num' },
+  { key:'secondary',   label:'Secondary',    cls:'num money' },
+  { key:'net',         label:'Net Sales',    cls:'num money' },
+  { key:'target',      label:'Target',       cls:'num money' },
+  { key:'achievement', label:'Achv %',       cls:'num' },
+  { key:'claimedRoi',  label:'Field ROI',    cls:'num' },
+  { key:'pullThrough', label:'Pull-through', cls:'num' },
+  { key:'lift',        label:'Lift',         cls:'num' },
+  { key:'conversion',  label:'Conv %',       cls:'num' },
+  { key:'flags',       label:'Flags',        cls:'' },
+];
+
+function renderROIRegister() {
+  if (!ROI.length) {
+    el('roi-reg-b').innerHTML = '<tr><td class="empty" colspan="' + ROI_REG_COLS.length + '">ROI register not loaded — add the ROI Register file to unlock this view.</td></tr>';
+    el('roi-reg-h').innerHTML = ''; el('roi-reg-vp-toggle').innerHTML = ''; el('roi-reg-fab-banner').innerHTML = '';
+    el('roi-reg-period').textContent = '—'; el('roi-reg-pageinfo').textContent = '—';
+    return;
+  }
+  if (ROI_GRAIN_BLOCKED.length) {
+    const f = ROI_GRAIN_BLOCKED.join(' / ');
+    el('roi-reg-b').innerHTML = '<tr><td class="empty" colspan="' + ROI_REG_COLS.length + '">ROI data is recorded per MSR per month — it can\'t honour the <strong>' + esc(f) + '</strong> filter. Clear it to see the register.</td></tr>';
+    el('roi-reg-h').innerHTML = '';
+    el('roi-reg-period').textContent = f + ' filter active'; el('roi-reg-pageinfo').textContent = '—';
+    return;
+  }
+
+  renderROIFabBanner('roi-reg-fab-banner');
+  el('roi-reg-vp-toggle').innerHTML = '';   /* no VP gate — nothing to toggle */
+  renderROIPullThrough(roiStats(FROI, FSMSR));    /* pull-through detail lives beside the drill-down */
+
+  const rawRows = getROIRegRowsRaw();
+  const filtered = applyROIRegFilter(rawRows);
+  const pageSize = +(el('roi-reg-page-size') && el('roi-reg-page-size').value) || 50;
+  ROI_REG_STATE.pageSize = pageSize;
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  ROI_REG_STATE.page = Math.min(ROI_REG_STATE.page, totalPages);
+  const start = (ROI_REG_STATE.page - 1) * pageSize;
+  const page = filtered.slice(start, start + pageSize);
+
+  el('roi-reg-period').textContent = rawRows.length + ' reps · ' + filtered.length + ' filtered';
+  el('roi-reg-note').textContent = filtered.length + ' rows shown (filtered from ' + rawRows.length + ' total)';
+  el('roi-reg-pageinfo').textContent = 'Page ' + ROI_REG_STATE.page + ' / ' + totalPages + ' · rows ' + (start+1) + '–' + Math.min(start+pageSize, filtered.length);
+
+  const mkSort = c => {
+    const active = ROI_REG_STATE.sortCol === c.key;
+    const dir = active ? (ROI_REG_STATE.sortDir === 'asc' ? 'sorted-asc' : 'sorted-desc') : '';
+    return '<th class="' + (c.cls.includes('num') ? 'num ' : '') + dir + '" onclick="roiRegSort(\'' + c.key + '\')">' + c.label + '</th>';
+  };
+  el('roi-reg-h').innerHTML = '<tr>' + ROI_REG_COLS.map(mkSort).join('') + '</tr>';
+
+  if (!page.length) {
+    el('roi-reg-b').innerHTML = '<tr><td class="empty" colspan="' + ROI_REG_COLS.length + '">No rows match the current filter.</td></tr>';
+    return;
+  }
   const cls = (m, v) => { const b = roiBand(m, v); return b === 'good' ? 'good' : (b === 'warn' ? 'warn' : (b === 'bad' ? 'bad' : 'muted')); };
-  const rows = stats.slice().sort((a,b) => b.spend - a.spend);
-  const gated = !VP_MODE;
-  el('roi-vp-toggle').innerHTML = '<span class="vp-chip' + (VP_MODE ? ' on' : '') + '" onclick="toggleVP()">' +
-    (VP_MODE ? '🔓 VP view on' : '🔒 VP view') + '</span>';
-  el('roi-tbl-h').innerHTML = '<tr>' +
-    '<th>MSR</th><th>ABM</th><th class="num">CRM Spend</th><th class="num">Claimed ROI</th>' +
-    '<th class="num">Audited ROI</th><th class="num">Achv %</th><th class="num">Util %</th>' +
-    '<th class="num">Conv %</th><th class="num">Lift</th><th class="num">Variance</th><th>Flags</th></tr>';
-  el('roi-tbl-b').innerHTML = rows.map(m => {
-    /* When gated we emit a mask, not a blurred real value — a CSS blur still
-       ships the number in the DOM and in every export. */
-    const varCell = !m.hasErp ? '<span class="badge muted">no ERP</span>'
-      : (gated ? '<span class="vp-locked-blur">₹ ••••••</span>'
-               : '<span class="' + (m.variancePct > 10 ? 'bad' : (m.variancePct < -10 ? 'warn' : '')) + '">' +
-                 fmtMoney(m.variance) + ' · ' + fmtPct(m.variancePct,0) + '</span>');
+  el('roi-reg-b').innerHTML = page.map(m => {
     const flags = [];
     if (m.isFabricated) flags.push('<span class="badge warn">sample</span>');
     if (!m.hasErp) flags.push('<span class="badge muted">no ERP</span>');
     if (m.utilisation != null && m.utilisation > ROI_THRESHOLDS.utilisation.over) flags.push('<span class="badge bad">overspend</span>');
     return '<tr>' +
-      '<td class="strong">' + esc(m.msr) + '</td>' +
-      '<td>' + esc(shortName(m.abm, 20)) + '</td>' +
+      '<td class="wrap strong">' + esc(m.msr) + '</td>' +
+      '<td class="wrap">' + esc(shortName(m.abm, 20)) + '</td>' +
+      '<td>' + esc(m.zone || '—') + '</td>' +
+      '<td>' + esc(m.state || '—') + '</td>' +
+      '<td class="num">' + fmtNum(m.months) + '</td>' +
       '<td class="num money">' + fmtMoney(m.spend) + '</td>' +
-      '<td class="num ' + cls('roi', m.claimedRoi) + '">' + fmtX(m.claimedRoi, 2) + '</td>' +
-      '<td class="num ' + cls('roi', m.auditedRoi) + '">' + fmtX(m.auditedRoi, 2) + '</td>' +
-      '<td class="num ' + cls('achievement', m.achievement) + '">' + fmtPct(m.achievement,0) + '</td>' +
+      '<td class="num money">' + fmtMoney(m.alloc) + '</td>' +
       '<td class="num ' + cls('utilisation', m.utilisation) + '">' + fmtPct(m.utilisation,0) + '</td>' +
-      '<td class="num ' + cls('conversion', m.conversion) + '">' + fmtPct(m.conversion,0) + '</td>' +
+      '<td class="num money">' + fmtMoney(m.secondary) + '</td>' +
+      '<td class="num money">' + fmtMoney(m.net) + '</td>' +
+      '<td class="num money">' + fmtMoney(m.target) + '</td>' +
+      '<td class="num ' + cls('achievement', m.achievement) + '">' + fmtPct(m.achievement,0) + '</td>' +
+      '<td class="num ' + cls('roi', m.claimedRoi) + '">' + fmtX(m.claimedRoi, 2) + '</td>' +
+      '<td class="num ' + pullBand(m.pullThrough) + '">' + fmtX(m.pullThrough, 2) + '</td>' +
       '<td class="num ' + cls('lift', m.lift) + '">' + fmtX(m.lift, 2) + '</td>' +
-      '<td class="num">' + varCell + '</td>' +
+      '<td class="num ' + cls('conversion', m.conversion) + '">' + fmtPct(m.conversion,0) + '</td>' +
       '<td>' + (flags.join(' ') || '') + '</td>' +
     '</tr>';
   }).join('');
 }
 
-function toggleVP() {
-  if (VP_MODE) { VP_MODE = false; renderSlide(9); return; }
-  const p = window.prompt('VP passphrase — unlocks per-rep reported-vs-billed variance');
-  if (p === null) return;
-  if (p.trim().toLowerCase() === VP_PASSPHRASE) {
-    VP_MODE = true;
-    RENDERED_SLIDES.delete(9);
-    renderSlide(9);
-  } else {
-    alert('Incorrect passphrase.');
-  }
+function roiRegSort(col) {
+  if (ROI_REG_STATE.sortCol === col) ROI_REG_STATE.sortDir = ROI_REG_STATE.sortDir === 'asc' ? 'desc' : 'asc';
+  else { ROI_REG_STATE.sortCol = col; ROI_REG_STATE.sortDir = col === 'msr' ? 'asc' : 'desc'; }
+  renderROIRegister();
+}
+function onROIRegChange() { ROI_REG_STATE.page = 1; renderROIRegister(); }
+function roiRegPage(dir) { ROI_REG_STATE.page += dir; renderROIRegister(); }
+
+function roiRegRowForExport(m) {
+  return {
+    MSR: m.msr, ABM: m.abm, Zone: m.zone || '', State: m.state || '', Months: m.months,
+    CRM_Spend: m.spend, CRM_Allocated: m.alloc, Utilisation_Pct: m.utilisation,
+    Secondary_Sales: m.secondary, Net_Sales: m.net, Sales_Target: m.target,
+    Achievement_Pct: m.achievement, Field_ROI: m.claimedRoi,
+    Pull_Through: m.pullThrough, ERP_Primary: m.erpNet,
+    Lift: m.lift, Conversion_Pct: m.conversion,
+    Fabricated: m.isFabricated ? 'Y' : '', Has_ERP: m.hasErp ? 'Y' : '',
+  };
+}
+function exportROIRegisterAll() {
+  const rows = applyROIRegFilter(getROIRegRowsRaw());
+  if (!rows.length) { alert('No rows to export.'); return; }
+  const ws = XLSX.utils.json_to_sheet(rows.map(roiRegRowForExport));
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'ROI Register');
+  XLSX.writeFile(wb, 'pharmaboard_roi_register_' + new Date().toISOString().slice(0,10) + '.xlsx');
+}
+function exportROIRegisterCSV() {
+  const rows = applyROIRegFilter(getROIRegRowsRaw());
+  if (!rows.length) { alert('No rows to export.'); return; }
+  const out = rows.map(roiRegRowForExport);
+  const keys = Object.keys(out[0]);
+  const escCsv = v => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s; };
+  const csv = [keys.join(',')].concat(out.map(r => keys.map(k => escCsv(r[k])).join(','))).join('\n');
+  const blob = new Blob([csv], { type:'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'pharmaboard_roi_register_' + new Date().toISOString().slice(0,10) + '.csv';
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 
 /* Clicking a rep on any ROI chart drives the global MSR filter, so an ROI
    insight reshapes the whole deck. */
 function wireROICrossFilters() {
-  ['ch-roi-quad','ch-roi-dumbbell','ch-roi-lift'].forEach(id => {
+  [['ch-roi-quad', 0], ['ch-roi-trust', 0], ['ch-roi-abm', 0], ['ch-roi-momentum', 0]]
+    .forEach(([id, cdIdx]) => {   /* index of the full MSR name in each chart's customdata */
     const node = document.getElementById(id);
     if (!node || !node.on) return;
     node.on('plotly_click', d => {
       if (!d.points || !d.points.length) return;
       const p = d.points[0];
-      const full = (p.customdata && p.customdata[0]) || null;
+      const full = (p.customdata && p.customdata[cdIdx]) || null;
       if (!full) return;
       const sel = el('f-msr');
       if (!sel || sel.disabled) return;
@@ -5323,7 +6089,7 @@ function renderDoctorUniverse() {
       Plotly.newPlot('ch-hq-ex', [
         { type:'bar', name:'Mapped Doctors',
           x: labels, y: mappedSeries,
-          marker:{color:'rgba(91,141,239,0.25)', line:{color:COLORS.acc, width:1.5}},
+          marker:{color:'rgba(46,107,212,0.25)', line:{color:COLORS.acc, width:1.5}},
           text: mappedSeries.map(v => fmtNum(v)), textposition:'outside', textfont:{size:12, color:COLORS.tx2},
           cliponaxis:false,
           hovertemplate:'<b>%{x}</b><br>Mapped: %{y}<extra></extra>' },
@@ -5406,7 +6172,7 @@ function renderRisksActions() {
       xaxis:{...AX, tickangle:-30},
       yaxis:{...AX, ticksuffix:'%', title:{text:'Return %', font:{size:11, color:COLORS.tx3}}},
       shapes:[{type:'line', x0:0, x1:Math.max(1, x.length-1),
-               y0:1.5, y1:1.5, line:{color:'rgba(34,211,154,0.5)', width:1.5, dash:'dot'}}],
+               y0:1.5, y1:1.5, line:{color:'rgba(18,138,99,0.5)', width:1.5, dash:'dot'}}],
       annotations:[{xref:'paper', yref:'y', x:1, y:1.5, text:'Target ≤ 1.5%', xanchor:'right', yanchor:'bottom', showarrow:false, font:{size:10, color:COLORS.green}}],
       showlegend:false
     }, PC);
@@ -5423,8 +6189,8 @@ function renderRisksActions() {
     const values = [...top5.map(c => c.v), otherSum];
     Plotly.newPlot('ch-conc', [{
       labels, values, type:'pie', hole:.55,
-      marker:{ colors: [COLORS.red, COLORS.amber, COLORS.gold, COLORS.acc, COLORS.violet, 'rgba(255,255,255,0.15)'],
-               line:{color:'#070d1c', width:2} },
+      marker:{ colors: [COLORS.red, COLORS.amber, COLORS.gold, COLORS.acc, COLORS.violet, 'rgba(20,26,34,0.15)'],
+               line:{color:'#FFFFFF', width:2} },
       textinfo:'label+percent', textfont:{size:11, color:'#fff'},
       hovertemplate:'<b>%{label}</b><br>Net: %{value:,.0f}<br>%{percent}<extra></extra>'
     }], {
@@ -5583,8 +6349,21 @@ function buildActions() {
 /* ROI-driven actions live in their own builder, appended AFTER buildActions().
    Deliberately not merged into buildActions(): that list is capped at 8 and the
    one-pager buckets it by label, so merging would silently push existing
-   revenue actions off both surfaces. This way nothing is displaced. */
-function buildROIActions() {
+   revenue actions off both surfaces. This way nothing is displaced.
+
+   buildROIActions() keeps its original contract — top 3 by rupee impact — because
+   slide 11 and the one-pager consume it and neither is in scope here.
+   buildROIActionsAll() is what the Needs Attention panel on the field-force slide
+   reads: the full list, ranked rep-level first. Ranking by rupees alone buried
+   every named rep under the company aggregates (total CRM spend and total
+   variance are always the two biggest numbers in the list), which is backwards
+   for a VP trying to work out who to talk to on Monday. */
+/* Re-sorted by impact alone so slide 11 and the one-pager keep exactly the
+   cards they had before the rep-first ranking was introduced — those two
+   surfaces are outside this brief and should not shift under it. */
+function buildROIActions() { return sortBy(buildROIActionsAll(), x => x.impact || 0).slice(0, 3); }
+
+function buildROIActionsAll() {
   const out = [];
   {
     if (!FROI.length || ROI_GRAIN_BLOCKED.length) return out;
@@ -5596,10 +6375,27 @@ function buildROIActions() {
     const worstBurn = sortBy(burners, m => m.spend)[0];
     if (worstBurn) {
       out.push({
-        tone:'red', lbl:'Reallocate', impact: worstBurn.spend,
+        tone:'red', lbl:'Reallocate', scope:'rep', impact: worstBurn.spend,
         title:'CRM spend not returning · ' + shortName(worstBurn.msr.replace(SALUTATION_RE,''), 24),
         meta: fmtMoney(worstBurn.spend) + ' spent at <strong>' + fmtX(worstBurn.claimedRoi,2) +
               '</strong> ROI · ' + burners.length + ' reps below ' + ROI_THRESHOLDS.roi.warn + '×'
+      });
+    }
+
+    /* Stock-loading — a rep can look fine on rupees billed while almost nothing
+       sells through to a chemist. Pull-through (secondary ÷ ERP-billed primary)
+       is what catches it. */
+    const loaders = rs.filter(m => m.spend > 0 && m.pullThrough != null &&
+                                   m.pullThrough < ROI_THRESHOLDS.pullThrough.warn);
+    const worstLoad = sortBy(loaders, m => m.erpNet)[0];
+    if (worstLoad) {
+      out.push({
+        tone:'gold', lbl:'Verify', scope:'rep', impact: Math.max(0, worstLoad.erpNet - worstLoad.secondary),
+        title:'Sell-in without sell-out · ' + shortName(worstLoad.msr.replace(SALUTATION_RE,''), 24),
+        meta:'Pull-through <strong>' + fmtX(worstLoad.pullThrough,2) + '</strong> · ' +
+             fmtMoney(worstLoad.erpNet) + ' billed in (ERP) vs ' + fmtMoney(worstLoad.secondary) +
+             ' reported out · ' + loaders.length + ' rep' + (loaders.length === 1 ? '' : 's') +
+             ' below ' + ROI_THRESHOLDS.pullThrough.warn.toFixed(2) + '×'
       });
     }
 
@@ -5609,10 +6405,56 @@ function buildROIActions() {
     const overBurners = rs.filter(m => m.utilisation != null && m.utilisation > ROI_THRESHOLDS.utilisation.over);
     if (RT.utilisation != null && RT.utilisation > expectedBurn * 1.25) {
       out.push({
-        tone:'amber', lbl:'Budget', impact: RT.spend,
+        tone:'amber', lbl:'Budget', scope:'company', impact: RT.spend,
         title:'CRM budget burning ahead of pace',
         meta:'<strong>' + fmtPct(RT.utilisation,0) + '</strong> of allocation used in ' + monthsElapsed +
              ' month' + (monthsElapsed>1?'s':'') + ' · ' + overBurners.length + ' reps over 100%'
+      });
+    }
+
+    /* Return drag — returns eating a rep's own primary. A rep can look fine on
+       gross and be under water after credit notes; the register carried this as
+       a column nobody reads. Weighted by the rupees returned, not the rate, so
+       a big rep with a 6% problem outranks a tiny rep with a 40% one. */
+    const draggers = rs.filter(m => m.returnPct != null && m.returnPct > ROI_THRESHOLDS.returnPct.warn && m.salesReturn > 0);
+    const worstDrag = sortBy(draggers, m => m.salesReturn)[0];
+    if (worstDrag) {
+      out.push({
+        tone:'red', lbl:'Returns', scope:'rep', impact: worstDrag.salesReturn,
+        title:'Returns eating the number · ' + shortName(worstDrag.msr.replace(SALUTATION_RE,''), 24),
+        meta:'<strong>' + fmtMoney(worstDrag.salesReturn) + '</strong> returned · ' +
+             fmtPct(worstDrag.returnPct, 0) + ' of primary vs a ' + ROI_THRESHOLDS.returnPct.good +
+             '% norm · ' + draggers.length + ' rep' + (draggers.length === 1 ? '' : 's') + ' above ' +
+             ROI_THRESHOLDS.returnPct.warn + '%'
+      });
+    }
+
+    /* Money billed but not collected — a leakage the ROI ratio hides entirely,
+       because secondary sales count whether or not the bill was ever paid. */
+    const leakers = rs.filter(m => m.dueBillPct != null && m.dueBillPct > 10 && m.dueBill > 0);
+    const worstLeak = sortBy(leakers, m => m.dueBill)[0];
+    if (worstLeak) {
+      out.push({
+        tone:'amber', lbl:'Collections', scope:'rep', impact: worstLeak.dueBill,
+        title:'Billed, not collected · ' + shortName(worstLeak.msr.replace(SALUTATION_RE,''), 24),
+        meta:'<strong>' + fmtMoney(worstLeak.dueBill) + '</strong> outstanding · ' +
+             fmtPct(worstLeak.dueBillPct, 0) + ' of primary · ' + leakers.length +
+             ' rep' + (leakers.length === 1 ? '' : 's') + ' over 10%'
+      });
+    }
+
+    /* Sharpest month-on-month fall — the blunder an aggregate view cannot show,
+       because a rep who collapsed in the latest month and a rep who was flat
+       both months average out to the same place. */
+    const fallers = rs.filter(m => m.netMom != null && m.netMom < 0 && m.netPrior > 0);
+    const worstFall = sortBy(fallers, m => -m.netMom)[0];
+    if (worstFall) {
+      out.push({
+        tone:'red', lbl:'Momentum', scope:'rep', impact: Math.abs(worstFall.netMom),
+        title:'Fell hardest last month · ' + shortName(worstFall.msr.replace(SALUTATION_RE,''), 24),
+        meta:'<strong>' + fmtMoney(Math.abs(worstFall.netMom)) + '</strong> down on the prior month' +
+             (worstFall.netMomPct != null ? ' · ' + fmtDelta(worstFall.netMomPct) : '') +
+             ' · ' + fallers.length + ' rep' + (fallers.length === 1 ? '' : 's') + ' declining'
       });
     }
 
@@ -5622,7 +6464,7 @@ function buildROIActions() {
     const worstUnder = sortBy(under, m => m.shortfall)[0];
     if (worstUnder && worstUnder.shortfall > 0) {
       out.push({
-        tone:'red', lbl:'Recover', impact: worstUnder.shortfall,
+        tone:'red', lbl:'Recover', scope:'rep', impact: worstUnder.shortfall,
         title:'Target shortfall · ' + shortName(worstUnder.msr.replace(SALUTATION_RE,''), 24),
         meta:'<strong>' + fmtMoney(worstUnder.shortfall) + '</strong> below target · at ' +
              fmtPct(worstUnder.achievement,0) + ' · ' + under.length + ' reps under ' + ROI_THRESHOLDS.achievement.warn + '%'
@@ -5632,24 +6474,18 @@ function buildROIActions() {
     /* CRM lift below break-even — the spend is not beating the control group */
     if (RT.lift != null && RT.lift < ROI_THRESHOLDS.lift.warn) {
       out.push({
-        tone:'violet', lbl:'Investigate', impact: RT.spend * 0.5,
+        tone:'violet', lbl:'Investigate', scope:'company', impact: RT.spend * 0.5,
         title:'CRM doctors are not out-performing unspent doctors',
         meta:'Company lift <strong>' + fmtX(RT.lift,2) + '</strong> · below the 1.0× break-even, ' +
              'so ' + fmtMoney(RT.spend) + ' of CRM spend shows no measurable edge'
       });
     }
 
-    /* Reported vs billed gap */
-    if (Math.abs(RT.variancePct) > 10) {
-      out.push({
-        tone:'gold', lbl:'Data Integrity', impact: Math.abs(RT.variance),
-        title:'Field reporting is ' + (RT.variance > 0 ? 'ahead of' : 'behind') + ' ERP billing',
-        meta:'<strong>' + fmtMoney(Math.abs(RT.variance)) + '</strong> gap · ' + fmtPct(Math.abs(RT.variancePct),1) +
-             ' of reported primary sales'
-      });
-    }
   }
-  return sortBy(out, x => x.impact || 0).slice(0, 3);
+  /* Named reps first, each group by rupees at stake. */
+  const rep = sortBy(out.filter(a => a.scope === 'rep'), x => x.impact || 0);
+  const co  = sortBy(out.filter(a => a.scope !== 'rep'), x => x.impact || 0);
+  return rep.concat(co);
 }
 
 function renderDoctorYoYBand() {
@@ -5810,7 +6646,7 @@ function renderYoYAnalysisCenterContent(state) {
       hovertemplate:'<b>%{customdata}</b><br>YoY delta: %{x:,.0f}<extra></extra>'
     }], {
       ...PL, showlegend:false,
-      xaxis:{ ...AX, tickformat:'~s', zeroline:true, zerolinecolor:'rgba(255,255,255,.22)' },
+      xaxis:{ ...AX, tickformat:'~s', zeroline:true, zerolinecolor:'rgba(20,26,34,.22)' },
       yaxis:{ ...AX, automargin:true, ticklen:0 },
       margin:{ ...PL.margin, t:14, r:84, b:42, l:lm }
     }, PC);
@@ -5860,7 +6696,7 @@ function renderVelocityRadar(targetId, prod) {
     marker:{
       size: radar.map(p => clamp(Math.sqrt(Math.abs(p.delta)) / 35, 10, 42)),
       color: radar.map(p => p.delta >= 0 ? COLORS.green : COLORS.red),
-      opacity:.82, line:{ color:'#070d1c', width:1.5 }
+      opacity:.82, line:{ color:'#FFFFFF', width:1.5 }
     },
     textfont:{ size:10, color: COLORS.tx },
     hovertemplate:'<b>%{customdata}</b><br>' + FY_PREV + ': ₹%{x:,.0f}<br>' + FY_CUR + ': ₹%{y:,.0f}<extra></extra>'
@@ -5868,7 +6704,7 @@ function renderVelocityRadar(targetId, prod) {
     ...PL, showlegend:false,
     xaxis:{ ...AX, range:[0, maxAxis], tickformat:'~s', title:{ text: FY_PREV + ' Net', font:{ size:12, color: COLORS.tx2 } } },
     yaxis:{ ...AX, range:[0, maxAxis], tickformat:'~s', title:{ text: FY_CUR + ' Net', font:{ size:12, color: COLORS.tx2 } } },
-    shapes:[{ type:'line', x0:0, y0:0, x1: maxAxis, y1: maxAxis, line:{ color:'rgba(244,207,107,.45)', width:1.5, dash:'dash' } }],
+    shapes:[{ type:'line', x0:0, y0:0, x1: maxAxis, y1: maxAxis, line:{ color:'rgba(176,126,27,.45)', width:1.5, dash:'dash' } }],
     annotations:[
       { x: maxAxis*.72, y: maxAxis*.88, text:'gaining ground', showarrow:false, font:{ size:11, color: COLORS.green } },
       { x: maxAxis*.82, y: maxAxis*.58, text:'losing ground',  showarrow:false, font:{ size:11, color: COLORS.red } }
@@ -6346,10 +7182,10 @@ function resetAll() {
   CURRENT_SLIDE = 1;
   ['fi-sales','fi-previous_sales','fi-msr','fi-doc'].forEach(id => { const x = el(id); if (x) x.value = ''; });
   ['slot-sales','slot-previous_sales','slot-msr','slot-doc'].forEach(id => { const x = el(id); if (x) x.classList.remove('done'); });
-  el('lbl-sales').innerHTML = 'Current-Year Sales Register <span style="color:var(--red);font-weight:800">(required)</span>';
-  el('lbl-previous_sales').innerHTML = 'Previous-Year Sales Register <span style="color:var(--gold);font-weight:800">(YoY)</span>';
+  el('lbl-sales').innerHTML = 'Current-Year Sales Register <span style="color:var(--red2);font-weight:800">(required)</span>';
+  el('lbl-previous_sales').innerHTML = 'Previous-Year Sales Register <span style="color:var(--gold2);font-weight:800">(YoY)</span>';
   el('lbl-msr').innerHTML   = 'Customer-to-MSR Mapping <span style="color:var(--tx3);font-weight:600">(recommended)</span>';
-  el('lbl-doc').innerHTML   = 'Doctor Master <span style="color:var(--gold);font-weight:700">(unlocks Field Force)</span>';
+  el('lbl-doc').innerHTML   = 'Doctor Master <span style="color:var(--gold2);font-weight:700">(unlocks Field Force)</span>';
   if (el('register-scope')) el('register-scope').value = 'current';
   goChoice();
 }
@@ -6655,7 +7491,14 @@ function applyF() {
   if (fspec) ROI_GRAIN_BLOCKED.push('Speciality');
   if (ftier) ROI_GRAIN_BLOCKED.push('Tier');
   if (CF.dim === 'product' || CF.dim === 'customer') ROI_GRAIN_BLOCKED.push(titleCase(CF.dim));
+  /* Fiscal-year gate (added 2026-11-13). The register may hold more than one
+     FY. Ungated, every cross-source ratio weighs several years of field
+     reporting against one year of ERP billing. Only engages when the register
+     actually spans multiple FYs, so a single-FY register behaves as before. */
+  const roiFYs = new Set(ROI.map(r => r.fy).filter(Boolean));
+  const roiFYGate = roiFYs.size > 1 ? FY_CUR : null;
   FROI = ROI.filter(r => {
+    if (roiFYGate && r.fy && r.fy !== roiFYGate) return false;
     if (monthGate && !monthGate.has(r.fy_month_idx)) return false;
     if (fmsr && r.msr !== fmsr) return false;
     if (fabm && (r.abm || '').trim() !== fabm) return false;
@@ -6806,6 +7649,14 @@ goChoice();
     var mount=elx(mountId); if(!mount) return null;
     mount.appendChild(card); return card;
   }
+  /* Move any element by its own id (not necessarily inside a .card) — used for
+     the ROI strip/integrity-band/banner, which are bare divs on Slide 9, and for
+     the two ROI cards that have no ch-* chart id to hook moveCard() off of. */
+  function moveById(id, mountId){
+    var n=elx(id); if(!n) return null;
+    var mount=elx(mountId); if(!mount) return null;
+    mount.appendChild(n); return n;
+  }
 
   /* toggle groups → which chart id maps to each switch value */
   var TOG={
@@ -6870,7 +7721,7 @@ goChoice();
     Plotly.newPlot(divId, [
       { type:'bar', orientation:'h', name: FY_PREV,
         x: top.map(function(o){return o.prev;}), y: labels, customdata: top.map(function(o){return o.k;}),
-        marker:{ color:'rgba(168,182,214,.40)', line:{ color:'rgba(168,182,214,.65)', width:1 } },
+        marker:{ color:'rgba(20,26,34,.16)', line:{ color:'rgba(20,26,34,.30)', width:1 } },
         hovertemplate:'<b>%{customdata}</b><br>'+FY_PREV+': ₹%{x:,.0f}<extra></extra>' },
       { type:'bar', orientation:'h', name: FY_CUR,
         x: top.map(function(o){return o.cur;}), y: labels, customdata: top.map(function(o){return [o.k,o.cnt];}),
@@ -6902,7 +7753,7 @@ goChoice();
 
   window.opGo=function(i){
     OP_TAB=i;
-    for(var t=0;t<5;t++){ var sc=elx('op-screen-'+t); if(sc) sc.classList.toggle('active', t===i); }
+    for(var t=0;t<7;t++){ var sc=elx('op-screen-'+t); if(sc) sc.classList.toggle('active', t===i); }
     document.querySelectorAll('.op-tab').forEach(function(b){ b.classList.toggle('active', +b.dataset.tab===i); });
     setTimeout(function(){
       var sc=elx('op-screen-'+i); if(!sc) return;
@@ -6914,7 +7765,7 @@ goChoice();
   };
 
   /* repurpose arrow buttons + keyboard nav (they call navSlide) to move between tabs */
-  window.navSlide=function(delta){ var max=window.matchMedia('(max-width:640px)').matches?2:4; var n=OP_TAB+delta; if(n<0)n=0; if(n>max)n=max; window.opGo(n); };
+  window.navSlide=function(delta){ var max=window.matchMedia('(max-width:640px)').matches?3:6; var n=OP_TAB+delta; if(n<0)n=0; if(n>max)n=max; window.opGo(n); };
   window.goToSlide=function(n){};                      /* nav dots disabled in one-pager */
 
   function renderKPIs(){
@@ -6934,7 +7785,7 @@ goChoice();
       {tone:'blue', lbl:'Net Revenue', val:fmtMoney(s.net),
        chip: yoy!=null?(yoy>=0?'up':'down'):'neutral',
        chipTxt: yoy!=null?((yoy>=0?'▲ +':'▼ ')+yoy.toFixed(1)+'% YoY'):'',
-       sub: last?('Latest month '+last.label+': <b style="color:#fff">'+fmtMoney(last.net)+'</b>'):'Period total'},
+       sub: last?('Latest month '+last.label+': <b style="color:var(--tx);font-weight:800">'+fmtMoney(last.net)+'</b>'):'Period total'},
       {tone: mom==null?'gold':(mom>=0?'green':'red'), lbl:'MoM Growth',
        val: mom==null?'—':((mom>=0?'+':'')+mom.toFixed(1)+'%'),
        chip: mom!=null?(mom>=0?'up':'down'):'neutral',
@@ -6943,13 +7794,13 @@ goChoice();
       {tone:'amber', lbl:'Return Drag', val:fmtPct(s.retPct,1),
        chip: s.retPct>2?'down':'up',
        chipTxt: s.retPct>1.5?'▲ above 1.5% target':'on target',
-       sub:'Leakage <b style="color:#fff">'+fmtMoney(s.ret)+'</b> · R / Gross'},
+       sub:'Leakage <b style="color:var(--tx);font-weight:800">'+fmtMoney(s.ret)+'</b> · R / Gross'},
       {tone:'violet', lbl:'Active Customers', val:fmtNum(s.custs),
        chipTxt:'',
-       sub: topC?('Top: <b style="color:#fff">'+esc(shortName(topC.k,18))+'</b> · '+fmtMoney(topC.v)):(s.prods+' SKUs')},
+       sub: topC?('Top: <b style="color:var(--tx);font-weight:800">'+esc(shortName(topC.k,18))+'</b> · '+fmtMoney(topC.v)):(s.prods+' SKUs')},
       {tone:'gold', lbl:'Top Product', val: topP?esc(shortName(topP.name,15)):'—',
        chipTxt:'',
-       sub: topP?('<b style="color:#fff">'+fmtMoney(topP.net)+'</b> · '+safePct(topP.net,totNet).toFixed(0)+'% of net'):''}
+       sub: topP?('<b style="color:var(--tx);font-weight:800">'+fmtMoney(topP.net)+'</b> · '+safePct(topP.net,totNet).toFixed(0)+'% of net'):''}
     ];
     elx('op-kpis').innerHTML=cards.map(function(c){
       return '<div class="op-kpi '+c.tone+'"><div class="lbl">'+c.lbl+'</div>'+
@@ -6978,14 +7829,32 @@ goChoice();
       var list=acts.filter(function(a){return wanted.indexOf(a.lbl)>=0;});
       var c=elx('op-act-'+scr); if(c) c.innerHTML=list.map(card).join('');
     });
+    /* Field ROI tab gets its own action set (buildROIActions), not a label
+       filter of buildActions() — the ROI actions live in a separate builder. */
+    if(typeof buildROIActions==='function'){
+      var roiActs=[]; try{roiActs=buildROIActions();}catch(e){roiActs=[];}
+      var c3=elx('op-act-3'); if(c3) c3.innerHTML=roiActs.map(card).join('');
+    }
   }
 
-  window.opRefresh=function(){ renderKPIs(); renderActions(); renderReturns(); };
+  /* Copies live text from Slide 9's period badge (which stays inside the hidden
+     deck — only its content cards get moved) into the one-pager's own badge. */
+  function refreshOPRoiPeriod(){
+    var src=elx('roi-period'), dst=elx('op-roi-period');
+    if(src&&dst) dst.textContent=src.textContent;
+  }
+
+  window.opRefresh=function(){ renderKPIs(); renderActions(); renderReturns(); refreshOPRoiPeriod(); };
 
   function opBuild(){
     if(OP_BUILT) return;
     if(typeof FS==='undefined'||!FS){ setTimeout(opBuild,400); return; }
-    [2,4,5,6,7,8,9,12,13].forEach(function(n){ try{ if(typeof renderSlide==='function') renderSlide(n); }catch(e){} });
+    /* Slide numbers below are POST-renumber (Field ROI inserted as slide 9;
+       Doctor Universe/Risks/YoY/Registers all shifted +1). Keep this list in
+       lockstep with SLIDE_TITLES / the renderSlide() switch — a stale list here
+       doesn't crash anything (prerenderRemainingSlides() eventually catches up
+       in the background), it just delays that one-pager screen's first paint. */
+    [2,4,5,6,7,8,9,10,13,14,15].forEach(function(n){ try{ if(typeof renderSlide==='function') renderSlide(n); }catch(e){} });
 
     moveCard('ch-momentum','op-hero-mount');
     moveCard('ch-topprod','op-prod-mount');
@@ -6999,8 +7868,29 @@ goChoice();
     moveCard('ch-abm-bars','op-abm-mount');
     moveCard('ch-abm-yoy','op-abm-mount');
     moveCard('ch-hq-ex','op-doc-mount');
+
+    /* Field ROI tab — moves Slide 9's content wholesale into the new op-screen-3. */
+    moveById('roi-fab-banner','op-roi-fab-mount');
+    moveById('roi-strip','op-roi-strip-mount');
+    moveById('roi-chain','op-roi-chain-mount');
+    moveById('roi-chain-note','op-roi-chain-mount');
+    moveCard('ch-roi-quad','op-roi-quad-mount');
+    moveCard('ch-roi-abm','op-roi-pair-mount');
+    moveCard('ch-roi-doceco','op-roi-pair-mount');
+    moveCard('ch-roi-momentum','op-roi-pair2-mount');
+    moveById('card-roi-bullets','op-roi-pair2-mount');
+    moveById('card-roi-praise','op-roi-pair3-mount');
+    moveById('card-roi-warn','op-roi-pair3-mount');
+    refreshOPRoiPeriod();
+
     var reg=elx('register-grid'); if(reg){var rc=reg.closest('.card'); if(rc&&elx('op-reg1-mount'))elx('op-reg1-mount').appendChild(rc);}
     var ff=elx('ff-grid'); if(ff){var fc=ff.closest('.card'); if(fc&&elx('op-reg2-mount'))elx('op-reg2-mount').appendChild(fc);}
+    moveById('roi-reg-fab-banner','op-roi-reg-fab-mount');
+    /* The Channel Pull-Through chart followed the register off slide 9. It must
+       be moved here too — a card left behind on a .slide is invisible in the
+       one-pager, which is the production view (the 2026-08-12 bug). */
+    moveCard('ch-roi-trust','op-roi-trust-mount');
+    var rr=elx('roi-reg-grid'); if(rr){var rrc=rr.closest('.card'); if(rrc&&elx('op-reg3-mount'))elx('op-reg3-mount').appendChild(rrc);}
 
     ['deck','nav-dots'].forEach(function(id){var n=elx(id); if(n)n.style.display='none';});
     var an=document.querySelector('.arrow-nav'); if(an)an.style.display='none';
