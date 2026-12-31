@@ -1,6 +1,6 @@
-# Ratio Word Problems — Full Lecture
+# Ratio Word Problems
 
-**Section:** Word Problems · **Bank code:** WRD-RAT · **GRE frequency:** Medium-High · **Class length:** ~60 min
+**Section:** Word Problems · **Bank code:** WRD-RAT · **GRE frequency:** Medium-High
 
 > **Thesis of the whole lesson:** write every quantity as a multiple of k, then ask **what stayed the same**. The invariant is what turns a confusing story into a single equation.
 
@@ -8,39 +8,33 @@
 
 ## How to use this capsule
 
-Read straight through, it is a lecture script with timings. Sections are numbered in teaching order, and each opens with a time budget.
+Work through the sections in order. Each opens with a question or short prompt; pause to solve it before reading the explanation.
 
-Three kinds of block appear throughout:
-
-- **Teaching note** — what to say, what to ask, where to pause. Written for the teacher, but students self-studying should read them too: they name the mistake before you make it.
-- **Board** — the one line worth writing on the whiteboard.
-- **Answers** are hidden inside collapsible blocks so you can attempt first.
-
-**Running time:** hook 3 · core & diagnosis 7 · machinery 13 · worked examples 15 · practice 4 · traps & tricks 7 · challenge 9 · close 2.
+Study cues flag the tempting wrong turn and give you a way to check your reasoning. Takeaway lines condense the rule. Answers are hidden in collapsible blocks so you can attempt each question first.
 
 ---
 
-## 0. The Hook — the mechanics are easy, the stories are not *(3 min)*
+## 0. The Hook — the mechanics are easy, the stories are not
 
-You already know how ratios work — that was *Arithmetic 03*. This class is about the sentence that comes **after** the ratio, because that sentence is where the GRE hides the question.
+You already know how ratios work — that was *Arithmetic 03*. This note focuses on the sentence that comes **after** the ratio, because that sentence is where the GRE hides the question.
 
 | The story says | The trap it sets |
 |---|---|
-| "10 more girls join" | Students change both parts of the ratio |
-| "8 red balls are replaced by 8 blue" | Students change the total, which did not move |
-| "coins in the ratio 3 : 5 : 7" | Students treat a count ratio as a value ratio |
-| "each saves $600" | Students look for one equation when there are two |
-| "16 pumps instead of 12" | Students use direct proportion where it is inverse |
+| "10 more girls join" | Only the girls' count changes; the boys' count stays fixed |
+| "8 red balls are replaced by 8 blue" | The total stays fixed while the two counts change |
+| "coins in the ratio 3 : 5 : 7" | A count ratio must be converted to values before comparing value shares |
+| "each saves $600" | Two independent ratios mean two equations |
+| "16 pumps instead of 12" | More pumps means less time for the same job: inverse proportion |
 
 Every row is the same failure: reading the ratio correctly and then modelling the *change* wrongly.
 
-> **Teaching note.** Open with a question that takes ten seconds and splits the room. *"Red and blue marbles are in the ratio 2 : 3. I add 10 red marbles. What is the new ratio?"* Somebody will confidently say 12 : 13, or 4 : 3. The honest answer is **you cannot tell** — you do not know how many marbles there were. That is the lesson: a ratio plus a change is not another ratio, it is an *equation waiting for k*.
+> **Study cue.** Try this quick check: *"Red and blue marbles are in the ratio 2 : 3. I add 10 red marbles. What is the new ratio?"* You cannot tell without knowing how many marbles there were to start. A ratio plus a change is not another ratio; it is an *equation waiting for k*.
 
-> **Board.** Write ak, bk. Then ask: what stayed the same?
+> **Takeaway.** Write ak, bk. Then ask: what stayed the same?
 
 ---
 
-## 1. Core Idea — name k, then find the invariant *(4 min)*
+## 1. Core Idea — name k, then find the invariant
 
 ```
 a : b   means the quantities are   ak   and   bk   for some positive k
@@ -61,11 +55,11 @@ In almost every ratio story, exactly one thing is invariant, and it hands you th
 
 Pin the invariant and the second equation writes itself.
 
-> **Teaching note.** Say the two-step method out loud and make them copy it: *name k, then name the invariant.* Then test the second step alone, with no arithmetic. *"Boys and girls are 5 : 4 and 10 girls join — what did not change?"* The boys. *"Red and blue are 7 : 3 and 8 red are swapped for 8 blue — what did not change?"* The total. Students who can answer that question have already solved the problem.
+> **Study cue.** Write the two-step method: *name k, then name the invariant.* Test the second step alone, with no arithmetic. *"Boys and girls are 5 : 4 and 10 girls join — what did not change?"* The boys. *"Red and blue are 7 : 3 and 8 red are swapped for 8 blue — what did not change?"* The total. If you can answer that, you have the setup.
 
 ---
 
-## 2. Diagnose First — the five story types *(3 min)*
+## 2. Diagnose First — the five story types
 
 | # | Type | Sounds like | Opening move |
 |---|---|---|---|
@@ -75,13 +69,13 @@ Pin the invariant and the second equation writes itself.
 | 4 | **Chain two ratios** | "students : teachers and teachers : admin" | Match the shared term via its LCM |
 | 5 | **Two ratios, two unknowns** | "incomes 4 : 3, expenditures 3 : 2, each saves $600" | Two variables — k for one ratio, a different letter for the other |
 
-Type 5 is the one students have never been shown. **Two independent ratios need two independent multipliers**, and using k for both is the single most expensive error in this capsule.
+Type 5 is the one you have never been shown. **Two independent ratios need two independent multipliers**, and using k for both is the single most expensive error in this capsule.
 
-> **Teaching note.** Sorting drill, thirty seconds, type number only. *"Divide 91 sweets in the ratio 4 : 3"* → 1. *"After 6 boys leave, the ratio becomes 1 : 2"* → 3. *"Incomes are 5 : 4 and expenses are 3 : 2"* → 5. *"A : B = 3 : 4 and B : C = 8 : 9"* → 4. *"B receives ₹800 more than A"* → 2. Then ask what makes Type 5 different from Type 4 — in a chain the ratios *share* a quantity; here they describe two *different* quantities, so they cannot share a multiplier.
+> **Study cue.** Classify each stem in thirty seconds, type number only: *"Divide 91 sweets in the ratio 4 : 3"* → 1. *"After 6 boys leave, the ratio becomes 1 : 2"* → 3. *"Incomes are 5 : 4 and expenses are 3 : 2"* → 5. *"A : B = 3 : 4 and B : C = 8 : 9"* → 4. *"B receives ₹800 more than A"* → 2. Type 5 differs from Type 4 because the ratios describe two *different* quantities; they cannot share a multiplier.
 
 ---
 
-## 3. Sharing a Total, and the Difference Shortcut *(4 min)*
+## 3. Sharing a Total, and the Difference Shortcut
 
 **Type 1 — share a total.** If T is split in the ratio `a : b : c`:
 
@@ -91,7 +85,7 @@ total parts = a + b + c        one part = T / (a + b + c)
 
 Then each share is its number of parts times that value. A free error-check: on the GRE, T almost always divides cleanly by the sum of the parts. If it does not, re-read.
 
-**Type 2 — a difference is given.** This is faster than students expect. If the shares are 2k, 3k and 5k and *"C gets $600 more than A"*, then:
+**Type 2 — a difference is given.** This is faster than you expect. If the shares are 2k, 3k and 5k and *"C gets $600 more than A"*, then:
 
 ```
 5k - 2k = 600   ->   3k = 600   ->   k = 200
@@ -101,11 +95,11 @@ Then each share is its number of parts times that value. A free error-check: on 
 
 **The part-to-whole reminder.** With shares 2 : 3 : 5, A gets 2/10 of the money, not 2/3 and not 2/5. The denominator is always the **sum of all the parts**.
 
-> **Teaching note.** Give the same problem twice, once each way, to show that Type 2 is not a special case but a shortcut. *"A : B : C = 2 : 3 : 5 and the total is $2,000"* → one part is 200. *"…and C gets $600 more than A"* → 3k = 600, so one part is 200. Identical k, arrived at from opposite ends. Students who see that stop fearing the version that withholds the total.
+> **Study cue.** Solve the same ratio two ways to see that Type 2 is a shortcut, not a special case. *"A : B : C = 2 : 3 : 5 and the total is $2,000"* → one part is 200. *"…and C gets $600 more than A"* → 3k = 600, so one part is 200. The same k comes from opposite ends; the version without a total is still manageable.
 
 ---
 
-## 4. When the Ratio Changes — the invariant in action *(5 min)*
+## 4. When the Ratio Changes — the invariant in action
 
 This is the heart of the topic. Three change-patterns cover nearly everything.
 
@@ -119,7 +113,7 @@ boys : girls = 5 : 4,  then 10 girls join
       4k + 10
 ```
 
-Writing `(5k + 10)/(4k + 10)` here is the classic error — nobody added any boys.
+Writing `(5k + 10)/(4k + 10)` here is the wrong model: nobody added any boys.
 
 **Pattern B — an exchange.** The total is invariant; one side loses exactly what the other gains.
 
@@ -143,13 +137,13 @@ two numbers are 3 : 5, then 9 is subtracted from each
 
 In every pattern the method after the setup is identical: **cross-multiply, solve for k, then answer the question actually asked.**
 
-> **Teaching note.** Put all three fraction setups on the board side by side, with the words above them, and leave them up for the rest of the lesson. Then read a new problem aloud and ask only *"which pattern?"* — not the answer. The setups differ by a few characters, and choosing among three visible options is far easier for a struggling student than generating one from scratch.
+> **Study cue.** Keep the three fraction setups side by side, with the matching story phrase above each. For a new problem, identify *which pattern* applies before solving. The setups differ by only a few characters, so compare the exact quantities that change.
 
-> **Board.** Change only what the story changed. Then cross-multiply.
+> **Takeaway.** Change only what the story changed. Then cross-multiply.
 
 ---
 
-## 5. Chaining, Inverse Proportion, and Two-Ratio Problems *(4 min)*
+## 5. Chaining, Inverse Proportion, and Two-Ratio Problems
 
 **Chaining (Type 4).** To link `A : B` with `B : C`, scale each until the shared term matches — use the LCM of the two B-values.
 
@@ -177,11 +171,11 @@ savings = income - expenditure
 
 Two savings statements then give two equations in x and y. **Using k for both ratios silently asserts that income and expenditure scale together**, which the problem never said.
 
-> **Teaching note.** Make the two-letter point physically. Write `4k : 3k` and `3k : 2k` on the board and ask what that would mean — that A's income and A's expenditure are locked to the same scale, so a person who earns twice as much must also spend twice as much. Nothing in the problem says that. Erase one k and replace it with y. That single substitution is the whole of Type 5.
+> **Study cue.** Write `4k : 3k` and `3k : 2k`. That would lock A's income and expenditure to the same scale, implying that someone who earns twice as much also spends twice as much. The problem never says that. Use a different multiplier, y, for the second ratio. That is the key move in Type 5.
 
 ---
 
-## 6. Worked Examples *(15 min)*
+## 6. Worked Examples
 
 ### Example 1 — a difference is given *(Type 2)*
 
@@ -201,7 +195,7 @@ Two savings statements then give two equations in x and y. **Using k for both ra
 Total = 10k = $2,000
 ```
 
-> **Teaching note.** Ask for the answer before you compute step 3 and someone will say 200. That is k, not the total — and "answered the wrong quantity" is the most common way to lose a question you actually solved. Circle the word "total" in the question before starting.
+> **Study cue.** Before step 3, predict the answer. The tempting 200 is k, not the total. Circle the word "total" in the question before starting, then check that your final answer is the quantity requested.
 
 ---
 
@@ -223,7 +217,7 @@ Total = 10k = $2,000
 
 **Check:** 25 boys, 20 girls. After 10 join: 25 : 30 = 5 : 6. ✓
 
-*Sanity note:* had k come out fractional, we would have a non-whole number of students — a reliable signal of a misread setup.
+*Sanity note:* had k come out fractional, we would have a non-whole number of you — a reliable signal of a misread setup.
 
 ---
 
@@ -245,7 +239,7 @@ Total = 10k = $2,000
 
 **Check:** red 56 → 48, blue 24 → 32, and 48 : 32 = 3 : 2. ✓
 
-> **Teaching note.** Contrast this directly with Example 2 by asking one question: *"did the total change?"* In Example 2 it did — ten students walked in. Here it did not — the jar holds the same number of balls throughout. Same topic, opposite invariant, and the difference is a single word in the problem: *replaced*.
+> **Study cue.** Compare this with Example 2: *"did the total change?"* In Example 2 it did — ten students joined. Here it did not — the jar holds the same number of balls throughout. The invariant changes with one word in the problem: *replaced*.
 
 ---
 
@@ -267,7 +261,7 @@ students : teachers = 20 : 1,  teachers = 60   ->   students = 20 x 60 = 1,200
 
 **Answer: 1,200 students.**
 
-> **Teaching note.** Show the alternative route too — building the full chain `students : teachers : admin = 80 : 4 : 3` and then scaling by 15 — and let the class judge which is faster here. Walking the chain from the known value wins when only one number is given; building the full chain wins when the question asks for a total or several shares. Both are correct; the choice is about what the question wants.
+> **Study cue.** Compare the alternative route — building the full chain `students : teachers : admin = 80 : 4 : 3` and then scaling by 15 — with the step-by-step route. Walking the chain from the known value wins when only one number is given; building the full chain wins when the question asks for a total or several shares. Both are correct; choose based on what the question asks.
 
 ---
 
@@ -290,7 +284,7 @@ students : teachers = 20 : 1,  teachers = 60   ->   students = 20 x 60 = 1,200
 
 **Answer: 6 days.**
 
-> **Teaching note.** Before computing, ask the class to predict whether the answer beats 5 days or not. More pumps pushes it down, fewer hours pushes it up, so the two effects fight and prediction alone is not enough — which is exactly why the pump-hours method is worth having. Note also that 480 is the "size of the job" in the same sense as the LCM units from *Work & Rate*; it is the same idea in different clothing.
+> **Study cue.** Before computing, predict whether the answer is more or less than 5 days. More pumps reduce the time; fewer hours per day increase it. The effects compete, so prediction alone is not enough. The 480 pump-hours is the job size, like the LCM units in *Work & Rate*.
 
 ---
 
@@ -321,11 +315,11 @@ Then 4(600) − 3y = 600, so 3y = 1800 and y = 600.
 
 **Check:** incomes 2400 and 1800; expenditures 1800 and 1200; savings 600 and 600. ✓
 
-> **Teaching note.** This is the hardest routine problem in the capsule and it is worth the four minutes. Before solving, ask *"how many unknowns are there?"* Most will say one. Two — and the tell is that income and expenditure are separate quantities with separate ratios. Then point out the payoff: two unknowns need two equations, and the problem obligingly gave two savings statements. The structure of the question was telling you the method all along.
+> **Study cue.** Before solving, count the unknowns. There are two: income and expenditure use separate ratios. Two unknowns need two equations, and the problem gives two savings statements. The structure points to the method.
 
 ---
 
-## 7. Practice Pause *(4 min)*
+## 7. Practice Pause
 
 Three minutes, no calculator. Name k first, then the invariant.
 
@@ -344,27 +338,27 @@ Three minutes, no calculator. Name k first, then the invariant.
 
 </details>
 
-> **Teaching note.** Q2 is the difference shortcut from section 3 — watch for students who build the total first and take twice as long. Q3 catches anyone who writes 3 : 4 : 9 by ignoring the mismatch in B. Before revealing, ask one student for the *invariant* in Q2 (the difference) rather than the answer.
+> **Study cue.** Q2 uses the difference shortcut from section 3. Building the total first takes longer. Q3 catches the 3 : 4 : 9 error, which ignores the mismatch in B. Before checking answers, name the invariant in Q2: the difference.
 
 ---
 
-## 8. The Traps *(4 min)*
+## 8. The Traps
 
 | # | Trap | ✗ Wrong | ✓ Right |
 |---|---|---|---|
 | 1 | Changing both parts when only one moved | 10 girls join → (5k+10)/(4k+10) | 5k/(4k+10) |
 | 2 | Treating ratio numbers as counts | "5 : 4" means 5 boys | 5k boys, k unknown |
-| 3 | Part-to-part read as part-to-whole | boys : girls = 5 : 4 → boys are 5/4 of the class | boys are 5/9 of the class |
+| 3 | Part-to-part read as part-to-whole | boys : girls = 5 : 4 → boys are 5/4 of the total | boys are 5/9 of the total |
 | 4 | Chaining without matching the shared term | 3 : 4 and 8 : 9 → 3 : 4 : 9 | scale to 6 : 8 : 9 |
 | 5 | One multiplier for two independent ratios | incomes 4k : 3k, expenses 3k : 2k | 4x : 3x and 3y : 2y |
 | 6 | Direct proportion where it is inverse | 16 pumps take longer than 12 | pump-hours fixed, so fewer days |
 | 7 | A count ratio used as a value ratio | coins 3 : 5 : 7 → value ratio 3 : 5 : 7 | multiply each count by its denomination |
 
-> **Teaching note.** For each trap, ask *why the wrong side is tempting* rather than just reading it out. Trap 1 tempts because the ratio has two numbers and it feels unbalanced to touch only one. Trap 5 tempts because k has worked all lesson. Trap 7 tempts because the numbers are sitting right there in the order you need them. Naming the temptation is what stops it recurring under time pressure.
+> **Study cue.** For each trap, name *why the wrong side is tempting*. Trap 1 feels unbalanced because the ratio has two numbers and the change affects only one. Trap 5 tempts you to reuse k from the first ratio. Trap 7 puts numbers in the order you need, even though the shared term does not match. Naming the temptation helps you catch it under time pressure.
 
 ---
 
-## 9. Speed Tricks and Habits *(3 min)*
+## 9. Speed Tricks and Habits
 
 **Tricks:**
 
@@ -378,13 +372,13 @@ Three minutes, no calculator. Name k first, then the invariant.
 
 | Habit | Why |
 |---|---|
-| Ask "what stayed the same?" before writing equation two | It is the fastest route to the setup, and it is the step students skip |
+| Ask "what stayed the same?" before writing equation two | It is the fastest route to the setup, and it is the step you skip |
 | Count the unknowns before solving | One ratio needs k; two independent ratios need x and y |
 | Sanity-check that counts come out whole | A fractional k for people or objects means a misread setup |
 
 ---
 
-## 10. Challenge Set — 165+ *(9 min)*
+## 10. Challenge Set — 165+
 
 ### Challenge 1 — counts versus values
 
@@ -408,7 +402,7 @@ Two-rupee coins = 5k = **50**.
 
 </details>
 
-> **Teaching note.** The trap answer comes from setting 3k + 5k + 7k = 480, giving k = 32 and 160 two-rupee coins. Ask the class what 15k = 480 would actually be counting — the *number* of coins, not their worth. This count-versus-value distinction reappears in Data Interpretation whenever a table gives quantities and prices separately.
+> **Study cue.** The trap answer comes from setting 3k + 5k + 7k = 480, giving k = 32 and 160 two-rupee coins. Ask yourself what 15k = 480 would actually be counting — the *number* of coins, not their worth. This count-versus-value distinction reappears in Data Interpretation whenever a table gives quantities and prices separately.
 
 ---
 
@@ -433,7 +427,7 @@ Milk = (2/3)(60) = 40 L, water = (1/3)(60) = 20 L. **Only water is added, so the
 
 </details>
 
-> **Teaching note.** Students often expect a small answer and are surprised that you must add more water than the tank originally held. Make the reason explicit: going from 2 : 1 to 1 : 2 means water must move from *half* the milk to *twice* the milk — a fourfold increase, from 20 to 80. This is the same "track the invariant" logic as the Mixtures capsule, which is worth naming out loud.
+> **Study cue.** The answer is larger than the tank's original water volume. Going from 2 : 1 to 1 : 2 means water must move from *half* the milk to *twice* the milk — a fourfold increase, from 20 to 80. This is the same "track the invariant" logic used in *Mixtures*.
 
 ---
 
@@ -462,7 +456,7 @@ The numbers are 33 and 55, so the larger is **55**.
 
 </details>
 
-> **Teaching note.** Note that the new ratio 12 : 23 is deliberately ugly — it cannot be simplified, so students cannot guess their way in. Point out the useful consequence: because subtracting the same amount from both drags the ratio *away* from 1, and 3/5 = 0.6 while 12/23 ≈ 0.52, the direction is consistent. A quick decimal check like that catches a sign error before you commit to the algebra.
+> **Study cue.** The new ratio 12 : 23 is deliberately unsimplifiable, so it cannot be guessed from a familiar ratio. Subtracting the same amount from both parts moves a ratio below 1 *away* from 1. Here 3/5 = 0.6 and 12/23 ≈ 0.52, so the direction checks out before the algebra.
 
 ---
 
@@ -496,11 +490,11 @@ water = V/6 - 2 + 12 = V/6 + 10
 
 </details>
 
-> **Teaching note.** This is the hardest problem in the capsule and the one worth the most. The error to watch for is subtracting all 12 litres from the milk. Ask before solving: *"if I scoop a cup out of a well-stirred jug, what is in the cup?"* Some of each, in exactly the jug's ratio. That physical picture is the entire insight, and it is the same one that drives the repeated-replacement formula in *Mixtures*.
+> **Study cue.** Do not subtract all 12 litres from the milk. A cup scooped from a well-stirred jug contains some of each component, in the jug's current ratio. That is the key idea behind the repeated-replacement formula in *Mixtures*.
 
 ---
 
-## 11. Exit Ticket *(2 min)*
+## 11. Exit Ticket
 
 No calculator.
 
@@ -522,11 +516,11 @@ No calculator.
 
 </details>
 
-> **Teaching note.** Q2 and Q4 are the diagnostic ones. Q2 catches anyone still chaining without matching the shared term — and note this version needs *both* ratios scaled, which is a step harder than the practice question. Q4 catches anyone reaching for direct proportion; if a student answers more than 15 days, the inverse idea has not landed.
+> **Study cue.** Q2 and Q4 are the diagnostic ones. Q2 needs both ratios scaled to match the shared term, one step beyond the earlier practice question. Q4 catches direct proportion: because the number of pumps and hours per day both change, check the pump-hours invariant before solving.
 
 ---
 
-## 12. Close *(2 min)*
+## 12. Close
 
 ### Three sentences to take away
 

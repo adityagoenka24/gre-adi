@@ -115,6 +115,6 @@ Change = 8/16 = **50% increase**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > One display gives the share, the other gives the total — multiply. Never add percent changes; multiply the multipliers.

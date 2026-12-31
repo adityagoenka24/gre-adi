@@ -118,6 +118,6 @@ Mean = 48/15 = **3.2**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > The tail pulls the mean. Normal curve: 68 - 95 - 99.7, split symmetrically about the mean.

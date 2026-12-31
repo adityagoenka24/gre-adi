@@ -126,6 +126,6 @@ Average = 300/6 = **50 km/h**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > D = S x T, one row per traveller. Average speed = total distance / total time, never the average of speeds.

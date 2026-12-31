@@ -113,6 +113,6 @@ Coefficients: 8.4/2.1 = 4. Exponents: -3 - 2 = -5.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Separate the digits from the size. Compare exponents first; renormalise so 1 <= a < 10.

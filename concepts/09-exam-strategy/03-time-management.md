@@ -114,6 +114,6 @@ Answer all three, even randomly. There is **no penalty for a wrong answer** on t
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Every question is worth the same. Two passes, 30-second triage, never leave a blank, and always read the last line.

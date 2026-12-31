@@ -112,6 +112,6 @@ Then y = 3(3) - 4 = 5.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Slope plus one point gives the line. Use y - y1 = m(x - x1) and rearrange to whatever form is asked.

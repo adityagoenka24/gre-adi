@@ -116,6 +116,6 @@ Time = 20/3 = **6 hours 40 minutes**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Add rates, never times. Average speed = total distance over total time — always.

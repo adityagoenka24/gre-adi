@@ -106,6 +106,6 @@ Area = (1/2)(10)(12) = **60**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Equal sides face equal angles, both ways. Drop the altitude — it bisects the base and creates a right triangle.

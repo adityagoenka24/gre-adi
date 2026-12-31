@@ -116,6 +116,6 @@ Count = 42 - 15 + 1 = **28**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Prime factorise, then add 1 to every exponent and multiply. Factors are finite; multiples are infinite.

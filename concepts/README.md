@@ -10,7 +10,7 @@ Each capsule is a self-contained handout in the same 7-part format, so students 
 4. **GRE Traps** — the specific mistakes students make
 5. **Speed Tricks** — shortcuts that save exam time
 6. **Self-Check** — 3 questions with collapsible answers
-7. **One-Line Summary for the Board** — what to write on the whiteboard
+7. **One-Line Summary** — what to write on the whiteboard
 
 Math is written in plain text (e.g. `(a+b)^2 = a^2 + 2ab + b^2`) so the notes read correctly anywhere — printed, in Notion, over WhatsApp, or in any markdown viewer.
 

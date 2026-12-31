@@ -122,6 +122,6 @@ m^2 = 36 -> **m = 6 or m = -6**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Set it to zero, then factor. Sum of roots = -b/a, product = c/a. Never lose the negative root.

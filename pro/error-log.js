@@ -414,7 +414,7 @@
         el.classList.add('gel-sticky');
         el.classList.toggle('gel-clear', open);
         el.innerHTML = '<span>' + esc(self.waived && !p.complete
-            ? '✓ ' + (self.clearedBy === 'waived' ? 'Our coaching team has cleared this log.' : 'This log is already cleared.') + ' Press “' + self.label() + '” below.'
+            ? '✓ ' + (self.clearedBy === 'waived' ? 'GRE Quant Pro support has cleared this log.' : 'This log is already cleared.') + ' Press “' + self.label() + '” below.'
             : (p.complete
                 ? '✓ All mistakes logged. Press “' + self.label() + '” below.'
                 : '⚑ Log why you missed each question to unlock your analysis (' + p.done + ' of ' + p.total + ' logged).')) + '</span>' +
@@ -549,7 +549,7 @@
       bar.classList.toggle('gel-ready', open);
       var msg = bar.querySelector('.gel-proceed-msg'), btn = bar.querySelector('.gel-proceed-btn');
       if (msg) msg.textContent = self.waived && !p.complete
-        ? (self.clearedBy === 'waived' ? 'Our coaching team has cleared this log' : 'This log is already cleared') + ', so your analysis is ready. The mistake-pattern analytics need a finished log, so they are skipped for this attempt.'
+        ? (self.clearedBy === 'waived' ? 'GRE Quant Pro support has cleared this log' : 'This log is already cleared') + ', so your analysis is ready. The mistake-pattern analytics need a finished log, so they are skipped for this attempt.'
         : (p.complete
             ? 'All mistakes logged. Your full analysis is ready.'
             : 'Log the ' + left + ' remaining ' + (left === 1 ? 'mistake' : 'mistakes') + ' above to unlock your full analysis.');
@@ -864,7 +864,7 @@
           '</div>' + (it.stem ? '<div class="gel-item-stem">' + esc(it.stem) + '</div>' : '') + rv.html(it.q_index) + '</div>';
       });
     });
-    html += '<div class="gel-modal-foot">Cannot complete this? <a href="mailto:goenka.aditya.kol@gmail.com?subject=Error%20log%20help">Email our coaching team</a> and we will clear it for you.</div></div>';
+    html += '<div class="gel-modal-foot">Cannot complete this? <a href="mailto:datamisexperts@gmail.com?subject=Error%20log%20help">Email GRE Quant Pro support</a> and we will clear it for you.</div></div>';
     modal.innerHTML = html;
     document.body.appendChild(modal);
 

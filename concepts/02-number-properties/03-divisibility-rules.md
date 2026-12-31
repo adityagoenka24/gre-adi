@@ -114,6 +114,6 @@ The factor 6 is explicit, so **yes**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Digit sum for 3 and 9; last two digits for 4; last three for 8. Split composite divisors into COPRIME factors.

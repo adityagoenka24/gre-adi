@@ -108,6 +108,6 @@ Area = **24**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > x first, y second. Quadrants run anticlockwise from top right. Across the x-axis, x stays.

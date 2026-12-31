@@ -114,6 +114,6 @@ B: perimeter 40 means side 10, area 100.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Quadrilateral angles sum to 360. Square diagonal = s sqrt(2), and square area = d squared over 2.

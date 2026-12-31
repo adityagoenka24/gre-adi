@@ -1,6 +1,6 @@
 /**
  * GRE Pro Auth Worker
- * our coaching team — goenka.aditya.kol@gmail.com
+ * GRE Quant Pro support — goenka.aditya.kol@gmail.com
  *
  * KV Namespace: GRE_AUTH (bind as GRE_AUTH in Cloudflare dashboard)
  *
@@ -264,6 +264,23 @@ export default {
 // surfaces instead of the full app. See the KV key structure note at the
 // top of this file.
 const ALL_FEATURES = ['practice', 'sectional', 'mocks'];
+const ACCESS_TERM_MONTHS = 12;
+
+// Paid access starts at the latest successful purchase timestamp. A later
+// add-on payment merges feature access and restarts the 12-month term for the
+// combined plan. The day is clamped for month ends (for example, Jan 31 → Jan
+// 31 next year, or Feb 28 when the target month has no 31st).
+function studentAccessExpiryMs(student) {
+  const startMs = Date.parse(student && (student.paidAt || student.addedAt) || '');
+  if (!Number.isFinite(startMs)) return null; // legacy/manual records without a date
+  const d = new Date(startMs);
+  const monthIndex = d.getUTCMonth() + ACCESS_TERM_MONTHS;
+  const targetYear = d.getUTCFullYear() + Math.floor(monthIndex / 12);
+  const targetMonth = monthIndex % 12;
+  const lastDay = new Date(Date.UTC(targetYear, targetMonth + 1, 0)).getUTCDate();
+  return Date.UTC(targetYear, targetMonth, Math.min(d.getUTCDate(), lastDay),
+    d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds(), d.getUTCMilliseconds());
+}
 
 // Amount (in paise) → feature access that payment grants. Each key is the
 // fixed price of one static Razorpay Payment Link used on pricing.html —
@@ -573,24 +590,29 @@ async function handleValidate(request, env) {
     return jsonResponse({ status: 'unknown_email' });
   }
 
+  const accessExpiresAt = studentAccessExpiryMs(student);
+  if (accessExpiresAt !== null && Date.now() >= accessExpiresAt) {
+    return jsonResponse({ status: 'access_expired', access_expires_at: new Date(accessExpiresAt).toISOString() });
+  }
+
   const access = resolveAccess(student);
   const { fingerprints = [] } = student;
 
   // No fingerprint registered yet → new device, allow registration
   if (fingerprints.length === 0) {
-    return jsonResponse({ status: 'ok', needsRegister: true, access, name: student.name || '', progress_token: await issueProgressToken(env, email) });
+    return jsonResponse({ status: 'ok', needsRegister: true, access, name: student.name || '', access_started_at: student.paidAt || student.addedAt || null, access_expires_at: accessExpiresAt ? new Date(accessExpiresAt).toISOString() : null, progress_token: await issueProgressToken(env, email, accessExpiresAt) });
   }
 
   // Fingerprint matches one of their registered devices → let them in
   if (fingerprints.includes(fingerprint)) {
-    return jsonResponse({ status: 'ok', needsRegister: false, access, name: student.name || '', progress_token: await issueProgressToken(env, email) });
+    return jsonResponse({ status: 'ok', needsRegister: false, access, name: student.name || '', access_started_at: student.paidAt || student.addedAt || null, access_expires_at: accessExpiresAt ? new Date(accessExpiresAt).toISOString() : null, progress_token: await issueProgressToken(env, email, accessExpiresAt) });
   }
 
   // Fingerprint doesn't match — check if they're under device limit
   const maxDevices = parseInt(env.MAX_DEVICES || '2');
   if (fingerprints.length < maxDevices) {
     // Under limit → allow, but register this new device
-    return jsonResponse({ status: 'ok', needsRegister: true, access, name: student.name || '', progress_token: await issueProgressToken(env, email) });
+    return jsonResponse({ status: 'ok', needsRegister: true, access, name: student.name || '', access_started_at: student.paidAt || student.addedAt || null, access_expires_at: accessExpiresAt ? new Date(accessExpiresAt).toISOString() : null, progress_token: await issueProgressToken(env, email, accessExpiresAt) });
   }
 
   // Over device limit, fingerprint mismatch → block
@@ -1943,12 +1965,16 @@ function timingSafeEqual(a, b) {
 }
 
 // token = base64url({ e: email, x: expiry }) + "." + hmac
-async function issueProgressToken(env, email) {
+async function issueProgressToken(env, email, accessExpiresAt = null) {
   const secret = progressSecret(env);
   if (!secret) return '';
+  const tokenExpiresAt = accessExpiresAt === null
+    ? Math.floor(Date.now() / 1000) + PROGRESS_TOKEN_TTL_SECONDS
+    : Math.min(Math.floor(Date.now() / 1000) + PROGRESS_TOKEN_TTL_SECONDS, Math.floor(accessExpiresAt / 1000));
   const payload = b64urlFromBytes(new TextEncoder().encode(JSON.stringify({
     e: String(email || '').toLowerCase().trim(),
-    x: Math.floor(Date.now() / 1000) + PROGRESS_TOKEN_TTL_SECONDS,
+    x: tokenExpiresAt,
+    p: accessExpiresAt === null ? null : Math.floor(accessExpiresAt / 1000),
   })));
   return payload + '.' + (await hmacHex(secret, payload));
 }
@@ -1965,6 +1991,7 @@ async function verifyProgressToken(env, token) {
     const claims = JSON.parse(new TextDecoder().decode(bytesFromB64url(payload)));
     if (!claims || !claims.e) return '';
     if (!Number.isFinite(claims.x) || claims.x < Math.floor(Date.now() / 1000)) return '';
+    if (Number.isFinite(claims.p) && claims.p < Math.floor(Date.now() / 1000)) return '';
     return String(claims.e).toLowerCase().trim();
   } catch {
     return '';

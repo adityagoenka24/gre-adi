@@ -112,6 +112,6 @@ Result = **(y - x)/(y + x)**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > (a+b)^2 has a middle term. You can cancel factors, never terms. Factor before you expand.

@@ -1,21 +1,21 @@
 # GRE Quant Logger — Free Version
 
-**our coaching team** · goenka.aditya.kol@gmail.com
+**GRE Quant Pro · Aditya Goenka** · datamisexperts@gmail.com
 
-A free GRE Quant practice tool with access to 2 subtopics, Easy + Medium difficulty, and up to 10 questions per session.
+A free GRE Quant practice tool with 629 Easy/Medium questions across 24 subtopics and up to 20 questions per session.
 
 🔗 **Live app:** https://grequantpro.com/gre_practice_logger_free.html  
 💰 **Upgrade to Pro:** https://grequantpro.com/#plans
 
 ## What's Included (Free)
-- Practice from Bank: Percentages + Fractions & Decimals
+- Practice from the free bank: 24 subtopics across 8 topics
 - Easy and Medium difficulty only
-- Up to 10 questions per session
+- Up to 20 questions per session
 - Practice Mode with instant feedback
 - Manual Session Logger
 
 ## Upgrade to Pro (₹999 one-time)
-- All 88 subtopics across 9 topics
+- All 95 subtopics across 8 topics
 - All 4 difficulty levels including Hard + Extreme Hard
 - Unlimited questions per session
 - Exam Mode with full timed analysis
@@ -23,7 +23,7 @@ A free GRE Quant practice tool with access to 2 subtopics, Easy + Medium difficu
 
 ## File Structure
 ```
-gre-free/
+site root
 ├── gre_practice_logger_free.html   ← Main app
 ├── pricing.html                    ← Sales page
 └── bank/

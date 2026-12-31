@@ -1,26 +1,20 @@
-# Percentages — Full Lecture
+# Percentages
 
-**Section:** Arithmetic · **Bank code:** ARI-PCT · **GRE frequency:** Very High · **Class length:** ~75 min
+**Section:** Arithmetic · **Bank code:** ARI-PCT · **GRE frequency:** Very High
 
-> **Thesis of the whole lesson:** every percent question is really the question *per cent of **what***? Errors in this topic are almost never arithmetic — they are always about choosing the wrong base.
+> **Thesis of the whole lesson:** every percent question is really the question *per cent of what?* Errors in this topic are almost never arithmetic — they are always about choosing the wrong base.
 
 ---
 
 ## How to use this capsule
 
-Read straight through, it is a lecture script with timings. Sections are numbered in teaching order, and each opens with a time budget.
+Work through the sections in order. Each opens with a question or short prompt; pause to solve it before reading the explanation.
 
-Three kinds of block appear throughout:
-
-- **Teaching note** — what to say, what to ask, where to pause. Written for the teacher, but students self-studying should read them too: they name the mistake before you make it.
-- **Board** — the one line worth writing on the whiteboard.
-- **Answers** are hidden inside collapsible blocks so you can attempt first.
-
-**Running time:** hook 3 · foundation 11 · multiplier 17 · worked examples 20 · practice 5 · traps & tricks 11 · challenge 15 · close 5.
+Study cues flag the tempting wrong turn and give you a way to check your reasoning. Takeaway lines condense the rule. Answers are hidden in collapsible blocks so you can attempt each question first.
 
 ---
 
-## 0. The Hook — why this topic first *(3 min)*
+## 0. The Hook — why this topic first
 
 Percentages are not one topic. They are the plumbing running underneath half of GRE Quant, so an error here does not cost you one question — it leaks into several.
 
@@ -30,13 +24,13 @@ Percentages are not one topic. They are the plumbing running underneath half of 
 | Data Interpretation | Every DI set asks for percent of total or percent change |
 | Statistics | Weighted averages and percentiles are percent questions in disguise |
 
-> **Teaching note.** Open by asking the room two questions. *"How many of you think percentages are easy?"* — most hands go up. *"How many of you have got a percent question wrong on a mock?"* — most hands stay up. That gap is the entire class. Then promise them one tool, the multiplier, that closes most of it.
+> **Study cue.** Check your intuition with two questions: *"Do percentages feel easy?"* and *"Have I still missed one on a mock?"* Knowing the multiplier closes much of the gap between confidence and accuracy.
 
-> **Board.** Every percent question is really: *per cent of **what**?*
+> **Takeaway.** Every percent question is really: *per cent of what?*
 
 ---
 
-## 1. Core Idea — percent means "per hundred" *(6 min)*
+## 1. Core Idea — percent means "per hundred"
 
 The word is literally *per cent* — per hundred. A percent is a fraction whose denominator has already been fixed at 100.
 
@@ -48,13 +42,13 @@ Picture a 10 × 10 grid of 100 squares. Shade 35 of them and 35% is shaded. Noth
 
 **Why it matters.** A denominator of 100 is a *choice of base*. Change what the 100 refers to and the same percent means something completely different.
 
-> **Teaching note.** Draw the grid and physically shade squares — it sticks. Then ask: *"If I shade 35 squares out of 100, what percent is shaded?"* (35% — easy.) Immediately follow with: *"And if I shade 35 squares out of 200?"* (17.5%.) That second question is the whole lesson in one move: same 35, different base, different answer. Do not move on until the room feels the difference.
+> **Study cue.** Draw the grid and physically shade squares — it sticks. Then ask: *"If I shade 35 squares out of 100, what percent is shaded?"* (35% — easy.) Immediately follow with: *"And if I shade 35 squares out of 200?"* (17.5%.) That second question is the whole lesson in one move: same 35, different base, different answer. Do not move on until the difference is clear.
 
 ---
 
-## 2. Diagnose First — the four question types *(5 min)*
+## 2. Diagnose First — the four question types
 
-Before writing anything, decide which of these four you are looking at. Students who classify first almost never pick the wrong base.
+Before writing anything, decide which of these four you are looking at. Anyone who classifies first almost never picks the wrong base.
 
 | # | Type | Sounds like | Method |
 |---|---|---|---|
@@ -65,11 +59,11 @@ Before writing anything, decide which of these four you are looking at. Students
 
 Types 1–3 are a single calculation. **Type 4 hides the trap**, because it is the only one where you must decide which number goes on the bottom.
 
-> **Teaching note.** Run a 30-second drill: call out questions in random order and have the class shout the *type number*, not the answer. *"A shirt costs $40 after a 20% discount, what was the original?"* → Type 2. *"Sales went from 200 to 260"* → Type 4. *"What is 30% of 90?"* → Type 1. Classification is the skill being trained here, not arithmetic.
+> **Study cue.** Take thirty seconds to classify these stems, without solving: *"A shirt costs $40 after a 20% discount, what was the original?"* → Type 2. *"Sales went from 200 to 260"* → Type 4. *"What is 30% of 90?"* → Type 1. Classification is the skill being trained here, not arithmetic.
 
 ---
 
-## 3. Conversions — one number, three costumes *(6 min)*
+## 3. Conversions — one number, three costumes
 
 Fraction, decimal and percent are the same value dressed differently.
 
@@ -93,11 +87,11 @@ Fraction, decimal and percent are the same value dressed differently.
 | 1/4 = 25% | 1/3 = 33⅓% | 3/8 = 37.5% |
 | 5/8 = 62.5% | 2/3 = 66⅔% | 3/4 = 75% |
 
-> **Teaching note.** Drill both directions for two minutes. Call *"three-eighths"* → class shouts *"37.5"*. Call *"62.5 percent"* → class shouts *"five-eighths"*. The thirds and sixths matter most — they are the ones that turn up in DI answer choices, where dividing by 3 beats multiplying by 0.333.
+> **Study cue.** Test both directions: 3/8 = 37.5%, and 62.5% = 5/8. The thirds and sixths matter most in Data Interpretation answer choices, where dividing by 3 beats multiplying by 0.333.
 
 ---
 
-## 4. The Multiplier Method — the core tool *(10 min)*
+## 4. The Multiplier Method — the core tool
 
 Instead of computing a change and then adding it on, convert the percent into a **single number you multiply by**. The addition step — where the errors live — disappears.
 
@@ -121,19 +115,19 @@ down x%  ->  × (1 - x/100)
 100  --×1.25-->  125  --×0.80-->  100
 ```
 
-| What students do | What actually happens |
+| What you do | What actually happens |
 |---|---|
 | +25% − 20% = +5% | 1.25 × 0.80 = 1.00, i.e. **no change at all** |
 
 **The payoff:** reversing a change means **dividing** by the multiplier, never subtracting the same percent back. That one habit solves every "find the original price" question.
 
-> **Teaching note.** This is the highest-value slide of the lesson — slow down. Walk the chain on the board: 100 → 125 → 100. Then ask *why* the 20% fall exactly wipes out the 25% rise: because 20% of 125 is 25, and 25% of 100 is also 25. Same absolute amount, different bases. Fire a rapid round afterwards: *"up 35%?"* → 1.35. *"down 12%?"* → 0.88. *"up 200%?"* → 3.00 — that last one catches people, because a 200% increase **triples** the value.
+> **Study cue.** Keep the multiplier chain in view: 100 → 125 → 100. The 20% fall wipes out the 25% rise because 20% of 125 is 25, while 25% of 100 is also 25. The absolute change matches, but the bases differ. Quick check: up 35% → 1.35; down 12% → 0.88; up 200% → 3.00, which triples the value.
 
-> **Board.** Turn every percent into a multiplier, then multiply.
+> **Takeaway.** Turn every percent into a multiplier, then multiply.
 
 ---
 
-## 5. Percent Change and the Base Rule *(7 min)*
+## 5. Percent Change and the Base Rule
 
 ```
 Percent change = (New − Old) / Old × 100
@@ -157,15 +151,15 @@ Because the base changes, a fall and its recovery are never the same percent:
 | 25% | 33⅓% |
 | 50% | 100% |
 
-> **Teaching note.** Ask directly: *"A stock falls 20%. How much must it rise to get back to where it started?"* Someone will say 20%. Let the wrong answer sit in the air for a beat, then work it: 100 → 80, and 20/80 = 25%. This is the moment the base rule becomes real. Do not rush the silence.
+> **Study cue.** Try this check: *"A stock falls 20%. How much must it rise to get back to where it started?"* A 20% rise is the tempting guess. Track 100 → 80; the recovery is 20/80 = 25%. The new base is smaller, so the recovery percentage must be larger.
 
-> **Board.** Percent change always divides by the ORIGINAL.
+> **Takeaway.** Percent change always divides by the ORIGINAL.
 
 ---
 
-## 6. Worked Examples *(20 min)*
+## 6. Worked Examples
 
-Work each one on the board. State the method out loud *before* touching arithmetic.
+Work each one in your notes. State the method out loud *before* touching arithmetic.
 
 ### Example 1 — successive changes *(Type 4)*
 
@@ -177,7 +171,7 @@ Work each one on the board. State the method out loud *before* touching arithmet
 
 **Step 3 — read it back.** A net multiplier of 1.00 means **no change: 0%.**
 
-> **Teaching note.** Before revealing step 2, take a show of hands on +5%, 0%, and "something else". +5% will dominate — write the tally on the board, then disprove it. Correcting a prediction the class committed to out loud is far stickier than correcting one they never made.
+> **Study cue.** Before revealing step 2, predict +5%, 0%, or "something else." +5% will be tempting; write down your prediction, then check it. Correcting a prediction you made yourself is more memorable than correcting one you never considered.
 
 **The insight worth keeping:** a rise of 1/n followed by a fall of 1/(n+1) always cancels exactly.
 
@@ -208,7 +202,7 @@ Original = 170 / 0.85 = 17000 / 85 = $200
 
 **The trap answer is $144.50** — taking 15% off $170. Wrong base: the discount was applied to the *original*, not to the sale price.
 
-> **Teaching note.** Ask for the wrong approach *first*, before you solve it. Someone will offer "take 15% off 170". Compute it (144.50), write it up, and then ask what is wrong with it. Naming the temptation is what stops it recurring.
+> **Study cue.** Predict the tempting wrong approach before solving: take 15% off 170, which gives 144.50. The 15% discount applies to the original price, not the sale price. Naming the temptation helps you avoid repeating it.
 
 ---
 
@@ -226,7 +220,7 @@ Original = 170 / 0.85 = 17000 / 85 = $200
 
 So A is 40% more than B, while B is only about **28.6% less than A**. Same gap, different denominators.
 
-**Language decoder — worth copying to the board and leaving up:**
+**Language decoder — keep this distinction in mind:**
 
 | Phrase | Means |
 |---|---|
@@ -234,7 +228,7 @@ So A is 40% more than B, while B is only about **28.6% less than A**. Same gap, 
 | "40% of B" | 0.40 × B |
 | "40% less than B" | 0.60 × B |
 
-> **Teaching note.** Before computing, ask the class to predict whether the answer will be more or less than 40%. It must be less, because the base got bigger. Prediction first, arithmetic second — that habit alone kills most trap answers. Note also that "more than" and "of" differ by a factor of three and a half here; students who skim the preposition lose the question before they start.
+> **Study cue.** Before computing, predict whether the answer will be more or less than 40%. It must be less, because the base got bigger. Prediction first, arithmetic second — that habit alone kills most trap answers. Also notice that "more than" and "of" differ by a factor of three and a half here; skimming the preposition can lose you the question before you start.
 
 ---
 
@@ -250,7 +244,7 @@ Why not 0%? The 30% rise is taken on 100; the 30% fall is taken on 130 — a big
 
 **Shortcut:** up x% then down x% always loses, and the loss is exactly **x²/100 percent**. Here 900/100 = 9%.
 
-> **Teaching note.** Put this directly against Example 1. There, +25/−20 cancelled. Here, +30/−30 does not. Students assume matching percents cancel — they never do. Test the shortcut live: up 10% then down 10% should lose 100/100 = 1%. Check: 1.1 × 0.9 = 0.99. ✓
+> **Study cue.** Compare this with Example 1. There, +25/−20 cancelled. Here, +30/−30 does not. Matching percents do not cancel: up 10% then down 10% loses 1%. Check: 1.1 × 0.9 = 0.99. ✓
 
 ---
 
@@ -263,12 +257,12 @@ Why not 0%? The 30% rise is taken on 100; the 30% fall is taken on 130 — a big
 **Step 2 — apply the second percent to the right base.** Sporty girls = 0.25 × 120 = 30.
 
 ```
-30/200 = 15% of the class — not 25%, and not 85%
+30/200 = 15% of the total — not 25%, and not 85%
 ```
 
 Or, with multipliers in one line: 0.60 × 0.25 = 0.15.
 
-> **Teaching note.** The 25% was of the *girls*, not of the class. That is the entire question. Follow up: *"What percent of the class are girls who do NOT play a sport?"* → 0.60 × 0.75 = 45%.
+> **Study cue.** The 25% was of the *girls*, not of the total. That is the entire question. Follow up: *"What percent of the total are girls who do NOT play a sport?"* → 0.60 × 0.75 = 45%.
 
 ---
 
@@ -283,11 +277,11 @@ Or, with multipliers in one line: 0.60 × 0.25 = 0.15.
 
 Both are right — they measure different things. **On the GRE, "percent increase" always means the relative change (40%).** "Percentage points" means the raw gap.
 
-> **Teaching note.** This distinction is everywhere in Data Interpretation. Give a second case: market share going from 2% to 3% is one percentage point but a 50% increase. Headlines exploit the ambiguity deliberately; the GRE tests whether students notice it.
+> **Study cue.** This distinction is everywhere in Data Interpretation. Give a second case: market share going from 2% to 3% is one percentage point but a 50% increase. Headlines exploit the ambiguity deliberately; the GRE tests whether you notice it.
 
 ---
 
-## 7. Practice Pause *(5 min)*
+## 7. Practice Pause
 
 Three minutes on the clock, no calculator. **Classify each one first** — which of the four types is it?
 
@@ -306,11 +300,11 @@ Three minutes on the clock, no calculator. **Classify each one first** — which
 
 </details>
 
-> **Teaching note.** Actually stay quiet for the three minutes and walk the room. Q1 catches anyone still adding percents; Q3 catches anyone adding 40% back (which gives 134.4). Before revealing answers, ask three different students for their **method**, not their number.
+> **Study cue.** Work through the set quietly. Q1 catches anyone still adding percents; Q3 catches anyone adding 40% back (which gives 134.4). Before revealing answers, compare three different methods, not just the numbers.
 
 ---
 
-## 8. The Six Traps *(6 min)*
+## 8. The Six Traps
 
 | # | Trap | ✗ Wrong | ✓ Right |
 |---|---|---|---|
@@ -321,11 +315,11 @@ Three minutes on the clock, no calculator. **Classify each one first** — which
 | 5 | Percent of a percent | 20% of 30% = 50% or 10% | 0.20 × 0.30 = 6% |
 | 6 | Equal fall and rise assumed to cancel | down 20% then up 20% → back to start | 0.80 × 1.20 = 0.96, still 4% down |
 
-> **Teaching note.** Do not just read these out. For each, ask *why the wrong side is tempting*. Trap 1 tempts because 60 is the number in front of you. Trap 2 because the percents match. Trap 3 because students skim prepositions under time pressure. Naming the temptation is what prevents the error. For trap 6, point out that order does not matter — 0.8 × 1.2 and 1.2 × 0.8 both give 0.96 — so a discount then a tax equals a tax then a discount. Students waste time recomputing this.
+> **Study cue.** For each trap, ask *why the wrong side is tempting*. Trap 1 tempts because 60 is the number in front of you. Trap 2 because the percents match. Trap 3 because you may skim prepositions under time pressure. Naming the temptation helps prevent the error. For trap 6, order does not matter — 0.8 × 1.2 and 1.2 × 0.8 both give 0.96 — so a discount then a tax equals a tax then a discount. You do not need to recompute it twice.
 
 ---
 
-## 9. Speed Tricks and Habits *(5 min)*
+## 9. Speed Tricks and Habits
 
 **Tricks:**
 
@@ -343,13 +337,13 @@ Three minutes on the clock, no calculator. **Classify each one first** — which
 | Read the answer spread first | Choices of 20/25/30 mean estimate. Choices of 24/25/26 mean compute exactly. |
 | Write the multiplier chain, not the steps | One line — 1.40 × 0.80 × 0.90 — instead of three calculations with three chances to slip. |
 
-> **Teaching note.** Demonstrate "pick 100" live on a question with no numbers in it: *"A price rises 20% then falls 10%. By what percent has it changed?"* Set it to 100 and it is a five-second question (1.2 × 0.9 = 1.08, so +8%). Prove the swap trick rather than asserting it: x% of y = xy/100 = y% of x.
+> **Study cue.** Demonstrate "pick 100" live on a question with no numbers in it: *"A price rises 20% then falls 10%. By what percent has it changed?"* Set it to 100 and it is a five-second question (1.2 × 0.9 = 1.08, so +8%). Prove the swap trick rather than asserting it: x% of y = xy/100 = y% of x.
 
 ---
 
-## 10. Challenge Set — 165+ *(15 min)*
+## 10. Challenge Set — 165+
 
-Four problems at the difficulty where marks are actually won. Give the class four minutes each before solving.
+Four problems at the difficulty where marks are actually won. Give each four minutes before solving.
 
 ### Challenge 1 — markup with successive discounts
 
@@ -372,7 +366,7 @@ The punchline: a 40% markup survived two discounts by only 0.8%.
 
 </details>
 
-> **Teaching note.** Most students compute the marked price first and get lost in intermediate numbers. Steer them to write the whole chain before substituting anything. Watch for anyone adding the discounts to 30% — that builds the wrong chain. Afterwards ask: what single discount equals 20% then 10%? 1 − 0.72 = **28%**, not 30%.
+> **Study cue.** Most you compute the marked price first and get lost in intermediate numbers. Steer them to write the whole chain before substituting anything. Watch for anyone adding the discounts to 30% — that builds the wrong chain. Afterwards ask: what single discount equals 20% then 10%? 1 − 0.72 = **28%**, not 30%.
 
 ---
 
@@ -400,7 +394,7 @@ Adults 6,000 and non-adults 4,000. **Check:** 45% of 6,000 = 2,700 and 20% of 4,
 
 </details>
 
-> **Teaching note.** Warn them off the classic error before they start: averaging 45% and 20% to 32.5%, which would give P ≈ 10,769. That is only valid if the two groups are the same size, and they are 60/40. Always close a weighted problem by checking the parts sum back to the given total. Extension: what percent of owners are adults? 2700/3500 = 77.1%.
+> **Study cue.** Avoid the tempting shortcut: averaging 45% and 20% to 32.5% would give P ≈ 10,769. That shortcut only works if both groups are the same size; here they are 60/40. Check that the weighted parts sum back to the given total. Extension: what percent of owners are adults? 2700/3500 = 77.1%.
 
 ---
 
@@ -424,7 +418,7 @@ Adults 6,000 and non-adults 4,000. **Check:** 45% of 6,000 = 2,700 and 20% of 4,
 
 </details>
 
-> **Teaching note.** Students guess 15% or 35% here. The lesson: when multipliers chain, the individual percents have no simple additive relationship. Show the "pick 100" route as well — start at 100, go to 125, and ask what takes 125 down to 90 — so the students who fear algebra can see both paths land in the same place.
+> **Study cue.** A tempting guess here is 15% or 35%. When multipliers chain, the individual percents have no simple additive relationship. You can also use the "pick 100" route: start at 100, go to 125, then find what takes 125 down to 90. Both methods land in the same place.
 
 ---
 
@@ -443,11 +437,11 @@ Adults 6,000 and non-adults 4,000. **Check:** 45% of 6,000 = 2,700 and 20% of 4,
 
 </details>
 
-> **Teaching note.** Say this out loud: a bigger percent rise paired with a smaller percent fall does **not** guarantee a gain — 20% up and 20% down still loses. It is the multipliers that decide, never the percents. Extension for a strong class: what quantity fall exactly cancels a 20% price rise? 1.20 × m = 1 → m = 0.8333, a **16⅔% fall** — the 1/n and 1/(n+1) rule from Example 1 returning.
+> **Study cue.** A bigger percent rise paired with a smaller percent fall does **not** guarantee a gain — 20% up and 20% down still loses. Multipliers decide, not the percents. Challenge: what fall exactly cancels a 20% price rise? 1.20 × m = 1 → m = 0.8333, a **16⅔% fall** — the 1/n and 1/(n+1) rule from Example 1.
 
 ---
 
-## 11. Exit Ticket *(3 min)*
+## 11. Exit Ticket
 
 No calculator, no paper working — these should be mental by now.
 
@@ -469,11 +463,11 @@ No calculator, no paper working — these should be mental by now.
 
 </details>
 
-> **Teaching note.** Have them write answers on a slip and hand it in on the way out — it tells you in thirty seconds who needs Percentages again before you move to Fractions & Decimals. Q1 and Q2 should be universal; **Q3 and Q4 are the diagnostic ones**. If someone says 20% on Q3, walk it on the board: 100 → 90 → 81.
+> **Study cue.** Write down your answers before checking them. Q1 and Q2 should be straightforward; **Q3 and Q4 are the diagnostic ones**. If you got 20% on Q3, trace the values: 100 → 90 → 81.
 
 ---
 
-## 12. Close *(2 min)*
+## 12. Close
 
 ### Three sentences to take away
 

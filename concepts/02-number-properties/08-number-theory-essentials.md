@@ -132,6 +132,6 @@ Take k = 0.25: k^2 = 0.0625, sqrt(k) = 0.5, 1/k = 4.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > "Number" is not "integer". Test fractions, zero and negatives on every must-be-true question.

@@ -124,6 +124,6 @@ Order: **5/8 < 7/11 < 2/3**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Stay in fractions. Cross-multiply to compare. Reduce before you judge a denominator.

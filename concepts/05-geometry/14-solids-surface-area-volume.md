@@ -60,7 +60,7 @@ Surface area = 2 pi(9) + 2 pi(3)(10) = 18 pi + 60 pi = **78 pi**.
 
 s^3 = 216 -> s = 6.
 
-Surface area = 6(36) = **216**. (A coincidence at s = 6 — worth pointing out to students so they don't over-generalise.)
+Surface area = 6(36) = **216**. This is a coincidence at s = 6, not a general relationship.
 
 Space diagonal = 6 sqrt(3), about **10.39**.
 
@@ -116,6 +116,6 @@ Volume scales as r^3, so the factor is 3^3 = **27**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Prism or cylinder: base area x height. Cone or pyramid: one third of that. Volume scales as k cubed.

@@ -122,6 +122,6 @@ Then check the constants: 7/15 is not equal to 1/2, so the lines are genuinely p
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Ask what is wanted before you solve. Symmetric systems: add for the sum, subtract for the difference.

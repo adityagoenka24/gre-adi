@@ -114,6 +114,6 @@ At least one woman = 84 - 10 = **74**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Combination = selection without order. C(n,r) = C(n, n-r). Handshakes are always n(n-1)/2.

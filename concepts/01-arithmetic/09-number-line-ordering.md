@@ -119,6 +119,6 @@ Distance = |11 - (-7)| = **18**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Right is greater. For negatives, closer to zero wins. Always test 0, 1, and a negative.

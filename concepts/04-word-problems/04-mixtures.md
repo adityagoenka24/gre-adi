@@ -1,6 +1,6 @@
-# Mixture Problems — Full Lecture
+# Mixture Problems
 
-**Section:** Word Problems · **Bank code:** WRD-MIX · **GRE frequency:** Medium-High · **Class length:** ~60 min
+**Section:** Word Problems · **Bank code:** WRD-MIX · **GRE frequency:** Medium-High
 
 > **Thesis of the whole lesson:** **track the pure component, never the mixture.** Percentages move around confusingly; litres of acid do not. Write down the amount of the pure thing first, and every mixture question becomes a one-line equation.
 
@@ -8,19 +8,13 @@
 
 ## How to use this capsule
 
-Read straight through, it is a lecture script with timings. Sections are numbered in teaching order, and each opens with a time budget.
+Work through the sections in order. Each opens with a question or short prompt; pause to solve it before reading the explanation.
 
-Three kinds of block appear throughout:
-
-- **Teaching note** — what to say, what to ask, where to pause. Written for the teacher, but students self-studying should read them too: they name the mistake before you make it.
-- **Board** — the one line worth writing on the whiteboard.
-- **Answers** are hidden inside collapsible blocks so you can attempt first.
-
-**Running time:** hook 3 · core & diagnosis 7 · machinery 9 · worked examples 15 · practice 4 · traps & tricks 8 · challenge 10 · close 4.
+Study cues flag the tempting wrong turn and give you a way to check your reasoning. Takeaway lines condense the rule. Answers are hidden in collapsible blocks so you can attempt each question first.
 
 ---
 
-## 0. The Hook — why this topic matters *(3 min)*
+## 0. The Hook — why this topic matters
 
 Mixtures look like a chemistry topic. They are actually the **weighted average** topic, and that makes them worth more than their question count suggests.
 
@@ -34,13 +28,13 @@ Mixtures look like a chemistry topic. They are actually the **weighted average**
 
 Alligation — the ten-second method you will learn in section 4 — works in every one of those settings, not just with liquids.
 
-> **Teaching note.** Open with a deliberately trivial-sounding question that half the room gets wrong. *"I mix 10 litres of a 60% solution with 30 litres of a 20% solution. What is the concentration?"* Take a show of hands on 40% (the plain average). It will be popular. Do not correct it yet — just write "40%?" on the board and say you will come back to it. The answer is 30%, and the reason is that the weak solution outweighs the strong one three to one.
+> **Study cue.** Start by asking yourself a deliberately trivial-sounding question that many people get wrong. *"I mix 10 litres of a 60% solution with 30 litres of a 20% solution. What is the concentration?"* Consider 40% (the plain average). It will be popular. Before checking the solution, note "40%?" in your notes and say you will come back to it. The answer is 30%, and the reason is that the weak solution outweighs the strong one three to one.
 
-> **Board.** Concentration × volume = the amount of the pure thing. Write that number first, every time.
+> **Takeaway.** Concentration × volume = the amount of the pure thing. Write that number first, every time.
 
 ---
 
-## 1. Core Idea — the pure component is the invariant *(4 min)*
+## 1. Core Idea — the pure component is the invariant
 
 If you have 40 litres of a 25% acid solution, the useful fact is not "25%". It is:
 
@@ -60,11 +54,11 @@ Now watch what different operations do to that 10:
 
 Every mixture question is one of those five rows, or a sequence of them. Once you know which row you are on, the equation is immediate — and in three of the five rows one of the two columns does not move at all, which is what makes the problem solvable.
 
-> **Teaching note.** Draw a beaker on the board with a shaded band at the bottom labelled "10 L acid" and clear liquid above it labelled "30 L water". Then physically add water above the band: the shaded band does not move. Then add acid: the band grows. That picture, once drawn, is worth more than the whole formula table. Ask before each operation: *"Does the shaded band change?"*
+> **Study cue.** Draw a beaker in your notes with a shaded band at the bottom labelled "10 L acid" and clear liquid above it labelled "30 L water". Then physically add water above the band: the shaded band does not move. Then add acid: the band grows. That picture, once drawn, is worth more than the whole formula table. Ask before each operation: *"Does the shaded band change?"*
 
 ---
 
-## 2. Diagnose First — the five question types *(3 min)*
+## 2. Diagnose First — the five question types
 
 | # | Type | Sounds like | Method |
 |---|---|---|---|
@@ -74,13 +68,13 @@ Every mixture question is one of those five rows, or a sequence of them. Once yo
 | 4 | **Remove and replace** | "8 L are drawn off and replaced with water" | remaining = initial × (1 − f)^n |
 | 5 | **Price / value blend** | "tea at $80 mixed with tea at $120" | identical to type 1 or 3, with price as the "concentration" |
 
-Type 5 is the one students fail to recognise. A price per kilogram behaves exactly like a concentration: it is a *per-unit* quantity being weighted by *quantity*.
+Type 5 is the one you fail to recognise. A price per kilogram behaves exactly like a concentration: it is a *per-unit* quantity being weighted by *quantity*.
 
-> **Teaching note.** Run the classification drill for a minute. *"How much pure alcohol must be added?"* → type 2, and note that the answer will be *added to both* numerator and denominator. *"In what ratio?"* → type 3, alligation, and the answer is a ratio with no volumes in it at all. *"Drawn off and replaced"* → type 4. The keyword-to-method map here is unusually reliable, which makes it worth drilling explicitly.
+> **Study cue.** Run classification drill for a minute. *"How much pure alcohol must be added?"* → type 2, and note that the answer will be *added to both* numerator and denominator. *"In what ratio?"* → type 3, alligation, and the answer is a ratio with no volumes in it at all. *"Drawn off and replaced"* → type 4. The keyword-to-method map here is unusually reliable, which makes it worth drilling explicitly.
 
 ---
 
-## 3. The Master Equation and the Four Operations *(5 min)*
+## 3. The Master Equation and the Four Operations
 
 | Concept | Formula |
 |---|---|
@@ -113,13 +107,13 @@ after n rounds:   remaining solute = initial x (1 - f)^n
 
 Note carefully what is *not* true: removing 8 litres from a 40-litre tank does not remove 8 litres of solute. It removes 8/40 = 1/5 of whatever solute is present.
 
-> **Teaching note.** Write the master equation once and then show the class that every formula in the table is a special case of it. Students who memorise five formulas will pick the wrong one under pressure; students who hold one equation and set c = 0 or c = 1 will not. Test it live: *"What is c for pure water?"* Zero. *"For pure acid?"* One. *"For a 40% solution?"* 0.4. Three seconds, and type 2 stops being a separate topic.
+> **Study cue.** Write the master equation once and then notice that every formula in the table is a special case of it. Memorising five formulas makes it easier to choose the wrong one under pressure. Keep one equation and set c = 0 or c = 1 instead. Test it live: *"What is c for pure water?"* Zero. *"For pure acid?"* One. *"For a 40% solution?"* 0.4. Three seconds, and type 2 stops being a separate topic.
 
-> **Board.** Water is 0%. Pure solute is 100%. One equation covers everything.
+> **Takeaway.** Water is 0%. Pure solute is 100%. One equation covers everything.
 
 ---
 
-## 4. Alligation — the ten-second method *(4 min)*
+## 4. Alligation — the ten-second method
 
 To mix two things with values `a` and `b` (with a < b) to get a mean value `m`:
 
@@ -154,13 +148,13 @@ The visual layout, if you like it:
 
 Notice the arms cross: the distance measured on the 50 side becomes the quantity of the 20.
 
-> **Teaching note.** Do not let them memorise the crossing without the sanity check — the crossing is exactly what students get backwards under pressure, and the check ("more of the one nearer the target") is instant and unforgettable. Then broaden it: alligation works for prices, for average marks, for average speeds where the *times* are equal, for anything that is a weighted average. Mention that it is also how you solve "two groups, one overall percentage" questions in Statistics.
+> **Study cue.** Do not let them memorise the crossing without the sanity check — the crossing is exactly what you get backwards under pressure, and the check ("more of the one nearer the target") is instant and unforgettable. Then broaden it: alligation works for prices, for average marks, for average speeds where the *times* are equal, for anything that is a weighted average. Mention that it is also how you solve "two groups, one overall percentage" questions in Statistics.
 
 ---
 
-## 5. Worked Examples *(15 min)*
+## 5. Worked Examples
 
-Work each one on the board. **Write the pure-component amount before anything else.**
+Work each one in your notes. **Write the pure-component amount before anything else.**
 
 ### Example 1 — adding water *(type 2)*
 
@@ -186,7 +180,7 @@ acid = 0.25 x 40 = 10 litres, fixed
 
 **Check:** 10 litres of acid in 50 litres total = 20%. ✓
 
-> **Teaching note.** Ask for a prediction before solving: *"Will we need more than 10 litres of water or less?"* Reasoning it out is quick — to go from 25% to 20% the total must grow by the ratio 25/20 = 1.25, so 40 becomes 50, so 10 litres. That reasoning route is faster than the algebra and worth showing after the algebra, not before. The trap answer is 8 (from "5% of 40 × ...", a meaningless move that nevertheless appears).
+> **Study cue.** Ask for a prediction before solving: *"Will we need more than 10 litres of water or less?"* Reasoning it out is quick — to go from 25% to 20% the total must grow by the ratio 25/20 = 1.25, so 40 becomes 50, so 10 litres. That reasoning route is faster than the algebra and worth showing after the algebra, not before. The trap answer is 8 (from "5% of 40 × ...", a meaningless move that nevertheless appears).
 
 ---
 
@@ -216,7 +210,7 @@ total = 30 + 20 = 50 litres
 
 **Sanity check:** 25% lies between 15% and 40%, and closer to 15% because there is more of the weak solution. ✓
 
-> **Teaching note.** The trap answer is 27.5%, the plain average of 15 and 40, and it is only correct when the volumes are equal. Ask the room, before solving, whether the answer should be above or below 27.5% — below, because the weak solution is the larger batch. That single prediction eliminates the trap.
+> **Study cue.** The trap answer is 27.5%, the plain average of 15 and 40, and it is only correct when the volumes are equal. Ask yourself, before solving, whether the answer should be above or below 27.5% — below, because the weak solution is the larger batch. That single prediction eliminates the trap.
 
 ---
 
@@ -242,7 +236,7 @@ total = 30 + 20 = 50 litres
 
 **Sanity check:** 95 is nearer to 80 than to 120, so there must be more of the cheap tea. 5 against 3 — correct.
 
-> **Teaching note.** Have someone state the sanity check *before* you cross the arms. Then ask what the ratio would be for a $110 blend: distances 10 and 30, so 10 : 30 = 1 : 3, mostly expensive tea. Doing a second one immediately, with the answer flipping to the other side, is what fixes the direction in their heads.
+> **Study cue.** State the sanity check *before* you cross the arms. Then ask what the ratio would be for a $110 blend: distances 10 and 30, so 10 : 30 = 1 : 3, mostly expensive tea. Doing a second one immediately, with the answer flipping to the other side, is what fixes the direction in their heads.
 
 ---
 
@@ -273,7 +267,7 @@ alcohol = 0.20 x 15 = 3 litres
 
 **Check:** 3 + 9 = 12 litres of alcohol in 15 + 9 = 24 litres total, and 12/24 = **50%**. ✓
 
-> **Teaching note.** This is the single most instructive contrast in the topic — put it directly against Example 1. There, x went into the denominator only. Here it goes into both. Ask the class to say, out loud, why: because water contains no alcohol and pure alcohol contains nothing but. Then note the wrong answer 4.5, which comes from treating the added alcohol as if it were another solution and forgetting the denominator. Ask also whether 9 litres feels large — it should, because doubling a concentration from 20% to 50% is a big move.
+> **Study cue.** This is the single most instructive contrast in the topic — put it directly against Example 1. There, x went into the denominator only. Here it goes into both. Ask yourself to say, out loud, why: because water contains no alcohol and pure alcohol contains nothing but. Then note the wrong answer 4.5, which comes from treating the added alcohol as if it were another solution and forgetting the denominator. Ask also whether 9 litres feels large — it should, because doubling a concentration from 20% to 50% is a big move.
 
 ---
 
@@ -304,11 +298,11 @@ Round 2: the vessel is now 32/40 = 80% milk,
 
 **25.6 litres of milk** (and 14.4 litres of water). ✓
 
-> **Teaching note.** The near-universal error is 40 − 16 = 24, from assuming both rounds remove 8 litres of milk. Walk round 2 explicitly and ask: *"When we scoop out 8 litres the second time, is it pure milk?"* No — it is a mixture, so it takes water out too, and less milk is lost. That is exactly why the answer is above 24, not below it. Point out that the formula and the step-by-step give the same number, and that on test day the formula wins, but only if they understand what it is doing.
+> **Study cue.** The near-universal error is 40 − 16 = 24, from assuming both rounds remove 8 litres of milk. Walk round 2 explicitly and ask: *"When we scoop out 8 litres the second time, is it pure milk?"* No — it is a mixture, so it takes water out too, and less milk is lost. That is exactly why the answer is above 24, not below it. Point out that the formula and the step-by-step give the same number, and that on test day the formula wins, but only if they understand what it is doing.
 
 ---
 
-## 6. Practice Pause *(4 min)*
+## 6. Practice Pause
 
 Three minutes on the clock, no calculator. **Write the pure-component amount first on every one.**
 
@@ -327,11 +321,11 @@ Three minutes on the clock, no calculator. **Write the pure-component amount fir
 
 </details>
 
-> **Teaching note.** This is where you cash in the hook — Q1 is the question you wrote "40%?" on the board for at the start. Cross it out now and write 30%. Q3 is the diagnostic: anyone answering 3 : 1 has inverted the alligation and did not run the sanity check. Before revealing answers, ask which of the three solutions has the larger share in Q3, and make them justify it in words.
+> **Study cue.** This is where you cash in the hook — Q1 is the question you wrote "40%?" in your notes for at the start. Cross it out now and write 30%. Q3 is the diagnostic: anyone answering 3 : 1 has inverted the alligation and did not run the sanity check. Before revealing answers, ask which of the three solutions has the larger share in Q3, and justify it in words.
 
 ---
 
-## 7. The Six Traps *(5 min)*
+## 7. The Six Traps
 
 | # | Trap | ✗ Wrong | ✓ Right |
 |---|---|---|---|
@@ -342,11 +336,11 @@ Three minutes on the clock, no calculator. **Write the pure-component amount fir
 | 5 | Percent used as a whole number | 25 × 40 = 1000 litres of acid | 0.25 × 40 = 10 litres |
 | 6 | Removal treated as removing pure solute | second scoop removes 8 L of milk | it removes 8 × (current milk fraction) |
 
-> **Teaching note.** Ask *why the wrong side is tempting* for each. Trap 1 because averaging two numbers is the reflex. Trap 2 because the 40 is written down in front of them and the x feels like it belongs somewhere else. Trap 3 because the added substance feels like an ingredient rather than part of the total. Trap 4 because the crossing is arbitrary-looking and half the class will guess. Trap 6 because the first scoop *was* pure and nothing announces that the second one is not. For traps 4 and 6 the defence is the same: state in one sentence what the answer should look like before computing.
+> **Study cue.** Ask *why the wrong side is tempting* for each. Trap 1 because averaging two numbers is the reflex. Trap 2 because the 40 is written down in front of them and the x feels like it belongs somewhere else. Trap 3 because the added substance feels like an ingredient rather than part of the total. Trap 4 because the crossing is arbitrary-looking and many people guess. Trap 6 because the first scoop *was* pure and nothing announces that the second one is not. For traps 4 and 6 the defence is the same: state in one sentence what the answer should look like before computing.
 
 ---
 
-## 8. Speed Tricks and Habits *(3 min)*
+## 8. Speed Tricks and Habits
 
 **Tricks:**
 
@@ -365,11 +359,11 @@ Three minutes on the clock, no calculator. **Write the pure-component amount fir
 | State whether the answer is above or below the midpoint before computing | Kills the plain-average trap on every type-1 question |
 | Check that the final amount of pure component still balances | c1V1 + c2V2 must equal c_f × V_total; this catches almost every arithmetic slip |
 
-> **Teaching note.** Demonstrate the "set the total to 100" trick on a question with no volumes: *"A solution is 30% acid. What fraction of it must be replaced by pure acid to make it 50%?"* Take 100 litres: 30 acid. Remove x litres of mixture (taking 0.3x acid) and add x litres of pure acid → (30 − 0.3x + x)/100 = 0.5 → 0.7x = 20 → x = 200/7 ≈ 28.6 litres, so about 2/7 of it. Doing it live shows the trick and revises type 4 at the same time.
+> **Study cue.** Demonstrate the "set the total to 100" trick on a question with no volumes: *"A solution is 30% acid. What fraction of it must be replaced by pure acid to make it 50%?"* Take 100 litres: 30 acid. Remove x litres of mixture (taking 0.3x acid) and add x litres of pure acid → (30 − 0.3x + x)/100 = 0.5 → 0.7x = 20 → x = 200/7 ≈ 28.6 litres, so about 2/7 of it. Doing it live shows the trick and revises type 4 at the same time.
 
 ---
 
-## 9. Challenge Set — 165+ *(10 min)*
+## 9. Challenge Set — 165+
 
 Three problems where the setup is the difficulty. Three minutes each before you solve.
 
@@ -410,7 +404,7 @@ water needed = 60/4 = 15 litres
 
 </details>
 
-> **Teaching note.** The whole difficulty is choosing what to track. Students who track the milk have to handle both the removal *and* the addition, and the algebra doubles. Ask explicitly: *"Which quantity does the added liquid not touch?"* The water. That question is transferable — in every replacement problem, track the component the top-up does **not** contain. Also note that this is why the (1 − f)^n formula works: it is the same "the top-up adds none of this" logic applied repeatedly.
+> **Study cue.** The whole difficulty is choosing what to track. Anyone who tracks the milk has to handle both the removal *and* the addition, and the algebra doubles. Ask explicitly: *"Which quantity does the added liquid not touch?"* The water. That question is transferable — in every replacement problem, track the component the top-up does **not** contain. Also note that this is why the (1 − f)^n formula works: it is the same "the top-up adds none of this" logic applied repeatedly.
 
 ---
 
@@ -443,7 +437,7 @@ A = 30 kg,  B = 40 kg
 
 </details>
 
-> **Teaching note.** Two errors to expect. The first is reporting the ratio 4 : 3 and stopping — the question asks for masses, so the ratio is an intermediate value, exactly the wrong-quantity trap from the Translating capsule. The second is assigning 4 parts to A because the 20 was computed on A's side; that is the crossing, and it is why the sanity check exists. Insist that someone states "more of B" out loud before any parts are assigned.
+> **Study cue.** Two errors to expect. The first is reporting the ratio 4 : 3 and stopping — the question asks for masses, so the ratio is an intermediate value, exactly the wrong-quantity trap from the Translating capsule. The second is assigning 4 parts to A because the 20 was computed on A's side; that is the crossing, and it is why the sanity check exists. Insist that someone states "more of B" out loud before any parts are assigned.
 
 ---
 
@@ -475,11 +469,11 @@ ratio ($30 rice : $45 rice) = 5 : 10 = 1 : 2
 
 </details>
 
-> **Teaching note.** The trap is alligating straight to 48 — using the selling price as the blend's value. Point out that this is not merely wrong, it is *impossible*: 48 lies outside the range 30 to 45, and a weighted average can never fall outside the values being averaged. Anyone whose target sits outside both sources has misidentified the target. Ask the room, before anyone computes: *"Is $48 the cost of the blend or its price?"* Getting that one word right is the whole question. Note also the direction of the reversal: divide by 1.20, never subtract 20% from 48 (which would give $38.40 and a different, wrong ratio). This is the Percentages base rule reappearing inside a mixture problem, and it is worth saying so.
+> **Study cue.** The trap is alligating straight to 48 — using the selling price as the blend's value. Point out that this is not merely wrong, it is *impossible*: 48 lies outside the range 30 to 45, and a weighted average can never fall outside the values being averaged. Anyone whose target sits outside both sources has misidentified the target. Ask yourself, before anyone computes: *"Is $48 the cost of the blend or its price?"* Getting that one word right is the whole question. Note also the direction of the reversal: divide by 1.20, never subtract 20% from 48 (which would give $38.40 and a different, wrong ratio). This is the Percentages base rule reappearing inside a mixture problem, and it is worth saying so.
 
 ---
 
-## 10. Exit Ticket *(2 min)*
+## 10. Exit Ticket
 
 No calculator, no paper working.
 
@@ -501,11 +495,11 @@ No calculator, no paper working.
 
 </details>
 
-> **Teaching note.** Collect these at the door. Q1 and Q2 should be universal — Q2 is there precisely to confirm that averaging *is* right when the volumes are equal, so students do not over-correct. **Q3 and Q4 are the diagnostic ones.** A 1 : 2 answer on Q3 means the alligation is still inverted; anything other than 20% on Q4 means the fixed-numerator idea has not landed.
+> **Study cue.** Try these without looking at the answers. Q1 and Q2 should be universal — Q2 is there precisely to confirm that averaging *is* right when the volumes are equal, so you do not over-correct. **Q3 and Q4 are the diagnostic ones.** A 1 : 2 answer on Q3 means the alligation is still inverted; anything other than 20% on Q4 means the fixed-numerator idea has not landed.
 
 ---
 
-## 11. Close *(2 min)*
+## 11. Close
 
 ### Three sentences to take away
 
@@ -517,7 +511,7 @@ No calculator, no paper working.
 
 - Re-read sections 3 and 4 of this capsule — the master equation and alligation.
 - Attempt 15 questions from the **WRD-MIX** bank set.
-- On every question, write the pure-component amount for each source in the margin before starting. Then check whether the questions you got wrong were ones where you skipped that step. For most students they will be.
+- On every question, write the pure-component amount for each source in the margin before starting. Then check whether the questions you got wrong were ones where you skipped that step. Most misses will come from skipping that step.
 
 ### Next class
 

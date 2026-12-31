@@ -117,6 +117,6 @@ Two rays:
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > |x| means distance. Two cases for equations. Less-than = inside, greater-than = outside.

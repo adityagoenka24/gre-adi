@@ -1,0 +1,231 @@
+[
+  {
+    "difficulty": "hard",
+    "topic": "Statistics & Probability",
+    "id": "STA-MMM-039",
+    "type": "mcq",
+    "question": "The average (arithmetic mean) of five numbers is 30. The average of the three largest is 36 and the average of the three smallest is 25. What is the median of the five numbers?",
+    "options": [
+      "A. 25",
+      "B. 30",
+      "C. 30.5",
+      "D. 33",
+      "E. 36"
+    ],
+    "answer": "D",
+    "explanation": "Step 1 — write the sorted values as a <= b <= c <= d <= e. The median is c.\nStep 2 — turn every average into a sum:\nAll five: a + b + c + d + e = 5 x 30 = 150\nthree smallest: a + b + c = 3 x 25 = 75\nthree largest: c + d + e = 3 x 36 = 108\nStep 3 — add the two group sums: 75 + 108 = 183. That total counts each of a, b, d, e exactly once, but counts c TWICE, because the middle value belongs to both groups.\nStep 4 — so 183 = (a + b + c + d + e) + c = 150 + c, giving c = 33.\nCheck: a + b = 75 - 33 = 42 and d + e = 108 - 33 = 75, so the set could be 20, 22, 33, 37, 38 - sum 150, three smallest averaging 25, three largest averaging 36. Correct.\nAnswer: 33.",
+    "trap": "Choice B, 30, assumes the median must equal the mean. It is the overlap that pins the answer down: the two groups share the middle value, so 75 + 108 - 150 = 33. Choice C averages the two group means, (25 + 36)/2 = 30.5, and choices A and E simply report one of the group averages.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "sum-of-terms",
+      "median",
+      "overlapping-groups"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "topic": "Coordinate Geometry",
+    "id": "COG-GQF-033",
+    "type": "mcq",
+    "question": "The parabola y = x² + bx + c has its vertex on the line y = x. If the axis of symmetry is x = 3, what is the value of c?",
+    "options": [
+      "A. 0",
+      "B. 3",
+      "C. 6",
+      "D. 9",
+      "E. 12"
+    ],
+    "answer": "E",
+    "explanation": "Step 1: Axis of symmetry is x = −b/2 = 3, so b = −6. Step 2: The vertex x-coordinate is 3. Since the vertex lies on y = x, the vertex y-coordinate equals 3. So the vertex is (3, 3). Step 3: Substitute (3, 3) into y = x² + bx + c: 3 = (3)² + (−6)(3) + c = 9 − 18 + c = −9 + c. Solve: c = 12.",
+    "trap": "Students compute c = b²/4 = 36/4 = 9, confusing c with the result of the vertex formula c − b²/(4a). The vertex y-value is c − b²/(4a) = c − 9, and setting this equal to 3 gives c = 12.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "quadratic",
+      "coordinate-geometry",
+      "multi-step"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "topic": "Number Properties",
+    "id": "NUM-GCL-039",
+    "type": "mcq",
+    "question": "a, b, and c are positive integers. The greatest common divisor of a and b is 12, and the greatest common divisor of b and c is 15. What is the greatest possible value of the greatest common divisor of a, b, and c?",
+    "options": [
+      "A. 1",
+      "B. 3",
+      "C. 4",
+      "D. 6",
+      "E. 60"
+    ],
+    "answer": "B",
+    "explanation": "Step 1 — the greatest common divisor of a, b and c divides the greatest common divisor of a and b = 12, and it also divides the greatest common divisor of b and c = 15.\nStep 2 — so it divides the greatest common divisor of 12 and 15. Since 12 = 2^2 x 3 and 15 = 3 x 5, the greatest common divisor of 12 and 15 = 3.\nStep 3 — the divisors of 3 are 1 and 3, so the triple greatest common divisor is at most 3.\nStep 4 — 3 is attainable: take a = 12, b = 60, c = 15. Then the greatest common divisor of 12 and 60 = 12 and the greatest common divisor of 60 and 15 = 15, as required.\nCheck that triple: 12 = 2^2 x 3, 60 = 2^2 x 3 x 5, 15 = 3 x 5. The only prime all three share is 3, to the first power, so the greatest common divisor of 12, 60 and 15 = 3.\nAnswer: B, 3.",
+    "trap": "Answering 1 (option A) by assuming a, b, c must end up coprime because 12 and 15 look unrelated - they still share a 3. Answering 4 (option C) keeps the 2^2 from 12, but 15 is odd, so no power of 2 can survive into the triple greatest common divisor. Answering 6 (option D) takes 2 x 3, importing the same forbidden factor of 2. Answering 60 (option E) computes the least common multiple of 12 and 15 instead of a greatest common divisor; a common divisor here can never exceed 12.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "gcd",
+      "three-numbers",
+      "bounding"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "topic": "Word Problems",
+    "id": "WRD-DST-039",
+    "type": "mcq",
+    "question": "At noon two cars leave the same intersection. One travels due north at a constant 60 miles per hour and the other travels due east at a constant 45 miles per hour. At what time are the two cars 150 miles apart?",
+    "options": [
+      "A. 1:26 PM",
+      "B. 2:00 PM",
+      "C. 2:30 PM",
+      "D. 3:20 PM",
+      "E. 10:00 PM"
+    ],
+    "answer": "B",
+    "explanation": "After t hours the cars are 60t miles north and 45t miles east of the intersection.\nTheir paths are perpendicular, so the distance between them is the hypotenuse of a right triangle with legs 60t and 45t.\n60t and 45t are 15t * 4 and 15t * 3, a 3-4-5 triangle, so the hypotenuse is 15t * 5 = 75t.\n75t = 150 gives t = 2 hours, which is 2:00 PM.\nCheck: 120 miles and 90 miles; sqrt(14,400 + 8,100) = sqrt(22,500) = 150.\nAnswer: B.",
+    "trap": "Adding the speeds as if the cars moved in opposite directions: 150/105 is about 1.43 hours, or 1:26 PM (choice A). The cars move at right angles, so the gap grows at 75 miles per hour, not 105.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "distance-rate-time",
+      "pythagorean-theorem"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "topic": "Algebra",
+    "id": "ALG-QDR-041",
+    "type": "mcq",
+    "question": "k is an integer with -12 <= k <= 12. For how many values of k does 2x^2 + kx + 8 = 0 have two distinct real roots that are both negative?",
+    "options": [
+      "A. 4",
+      "B. 5",
+      "C. 8",
+      "D. 10",
+      "E. 14"
+    ],
+    "answer": "A",
+    "explanation": "Step 1 — three conditions must hold at once, and none of them needs the roots themselves: D > 0 for two distinct real roots, and then the sum and product of the roots must place both roots on the negative side.\nStep 2 — with a = 2, b = k, c = 8: D = k^2 - 4(2)(8) = k^2 - 64. Impose D > 0: k^2 > 64, so k > 8 or k < -8.\nStep 3 — product of roots = c/a = 8/2 = 4 > 0, so the two roots always have the SAME sign. That alone does not say which sign.\nStep 4 — sum of roots = -b/a = -k/2. Both roots negative means their sum is negative, so -k/2 < 0, which gives k > 0.\nStep 5 — combine: k > 8 and k > 0 and k <= 12 leaves k = 9, 10, 11, 12. That is 4 values.\nCheck k = 9: 2x^2 + 9x + 8 = 0 has D = 81 - 64 = 17 > 0 and roots (-9 +/- sqrt(17))/4, which are about -1.22 and -3.28: both negative. Check k = -9: D = 17 > 0 but the roots are about 1.22 and 3.28, both positive, so k = -9 is correctly excluded. Check k = 8: D = 0, a repeated root, excluded.\nAnswer: A.",
+    "trap": "Solving only D > 0 and counting both tails gives k = 9, 10, 11, 12 together with k = -9, -10, -11, -12, that is 8, choice C — the negative tail passes the discriminant test but produces two positive roots. Using D >= 0 as well as both tails admits k = 8 and k = -8 and gives 10, choice D, even though a repeated root is one root and not two distinct ones. Dropping the a = 2 and writing D = k^2 - 32 gives |k| > 5.66 and 14 values, choice E. Choice B is the correct four plus the boundary k = 8.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "discriminant",
+      "sign-of-roots",
+      "counting-integers"
+    ]
+  },
+  {
+    "difficulty": "extreme_hard",
+    "topic": "Statistics & Probability",
+    "id": "STA-RSD-050",
+    "type": "mcq",
+    "question": "A data set of 10 values has a mean of 50 and a standard deviation of 10. A second data set of 10 values has a mean of 70 and a standard deviation of 10. The two data sets are combined into a single data set of 20 values. What is the standard deviation of the combined data set?",
+    "options": [
+      "A. 10",
+      "B. 10 x sqrt(2)",
+      "C. 10 x sqrt(3)",
+      "D. 20",
+      "E. 10 x sqrt(5)"
+    ],
+    "answer": "B",
+    "explanation": "Combined mean = 60. Within-group sum of squares: 2 × 10 × 10² = 2000. Between-group: each group's mean is 10 from 60, giving 2 × 10 × 10² = 2000. Total 4000 over 20 values: variance 200, SD = 10 sqrt(2) ≈ 14.14.",
+    "trap": "Choice A ignores the gap between group centers. Choice C uses (gap)²/2 = 200 as the between-group variance, giving 300. Choice E uses an offset of 20 instead of 10 (500). Choice D reads the gap between means as the SD.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "standard-deviation",
+      "combining-sets",
+      "between-group-spread"
+    ]
+  },
+  {
+    "difficulty": "extreme_hard",
+    "topic": "Number Properties",
+    "id": "NUM-ABS-043",
+    "type": "mcq",
+    "question": "The real numbers a, b and c satisfy |a| = 7, |b| = 4 and |c| = 2. What is the greatest possible value of |a + b| - |b + c|?",
+    "options": [
+      "A. 1",
+      "B. 5",
+      "C. 9",
+      "D. 11",
+      "E. 13"
+    ],
+    "answer": "C",
+    "explanation": "Maximize the first term and minimize the second - but b appears in both, so the two choices are linked and must be shown compatible.\nStep 1 — |a + b| is largest when a and b share a sign, giving |a| + |b| = 7 + 4 = 11. That fixes a's sign relative to b's.\nStep 2 — |b + c| is smallest when b and c have opposite signs, giving |b| - |c| = 4 - 2 = 2. The sign of c is otherwise unused, so this costs nothing.\nStep 3 — the two requirements can be met at once. Take b = 4: then a = 7 gives |a + b| = |11| = 11, and c = -2 gives |b + c| = |2| = 2.\nStep 4 — the value is 11 - 2 = 9. The mirror choice works too: b = -4, a = -7 gives |-11| = 11, and c = 2 gives |-2| = 2, again 9.\nNo better is possible: 11 is the ceiling on the first term and 2 is the floor on the second, and both are reached together.\nAnswer: 9.",
+    "trap": "Choice D, 11, treats |b + c| as though it could be 0. It cannot: |b| = 4 and |c| = 2 are different sizes, so b + c is 6, -6, 2 or -2 and its absolute value is at least 2. Choice B, 5, maximizes both terms (11 - 6); choice A, 1, minimizes the first term as well (3 - 2); choice E, 13, is |a| + |b| + |c|, from reading the minus sign as a plus.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "triangle-inequality",
+      "optimisation",
+      "sign-choice"
+    ]
+  },
+  {
+    "difficulty": "extreme_hard",
+    "topic": "Word Problems",
+    "id": "WRD-MIX-057",
+    "type": "mcq",
+    "question": "A merchant blends Grade A coffee at $10 per kg, Grade B at $15 per kg and Grade C at $20 per kg into 50 kg of a blend worth exactly $14 per kg. Each grade is used in a positive whole number of kilograms. What is the greatest possible number of kilograms of Grade A in such a blend?",
+    "options": [
+      "A. 11",
+      "B. 20",
+      "C. 29",
+      "D. 30",
+      "E. 38"
+    ],
+    "answer": "C",
+    "explanation": "Step 1 — write the two conditions. With a, b and c kilograms of A, B and C:\na + b + c = 50\n10a + 15b + 20c = 14 x 50 = 700\nStep 2 — eliminate a. Multiply the first equation by 10 and subtract it from the second.\n(10a + 15b + 20c) - (10a + 10b + 10c) = 700 - 500\n5b + 10c = 200\nb + 2c = 40\nStep 3 — read what that says. Since a = 50 - (b + c), making a as large as possible means making b + c as small as possible. From b = 40 - 2c we get b + c = 40 - c, which shrinks as c grows. So push c up.\nStep 4 — apply the integer condition. b = 40 - 2c is always even, and b must be a positive whole number, so b >= 2 and therefore c <= 19.\nc = 19 gives b = 40 - 38 = 2 and a = 50 - 2 - 19 = 29.\nCheck: 29 + 2 + 19 = 50 kg, and 10(29) + 15(2) + 20(19) = 290 + 30 + 380 = 700 = 14 x 50. Correct.\nAnswer: 29 kg.",
+    "trap": "Choice D, 30, ignores the requirement that all three grades appear: c = 20 with b = 0 satisfies b + 2c = 40 and gives a = 30, but a blend containing no Grade B is not one of the blends described. Choice B, 20, is the Grade C weight in that illegal blend. Choice A, 11, minimizes a instead of maximizing it (c = 1, b = 38), and choice E, 38, is the Grade B weight in that same blend.",
+    "estimated_time_seconds": 130,
+    "tags": [
+      "three-component-blend",
+      "integer-constraint",
+      "optimization"
+    ]
+  },
+  {
+    "difficulty": "extreme_hard",
+    "topic": "Mixed Quant",
+    "id": "MIX-GEN-089",
+    "type": "mcq",
+    "question": "How many positive integers less than 1000 are divisible by exactly one of 4, 5, or 6?",
+    "options": [
+      "A. 298",
+      "B. 300",
+      "C. 332",
+      "D. 398",
+      "E. 410"
+    ],
+    "answer": "C",
+    "explanation": "Use inclusion-exclusion. A = multiples of 4 up to 999: ⌊999/4⌋ = 249. B = multiples of 5: ⌊999/5⌋ = 199. C = multiples of 6: ⌊999/6⌋ = 166. |A∩B| = multiples of the least common multiple of 4 and 5=20: ⌊999/20⌋ = 49. |A∩C| = multiples of the least common multiple of 4 and 6=12: ⌊999/12⌋ = 83. |B∩C| = multiples of the least common multiple of 5 and 6=30: ⌊999/30⌋ = 33. |A∩B∩C| = multiples of the least common multiple of 4, 5 and 6=60: ⌊999/60⌋ = 16. Count in exactly one: |A|+|B|+|C| − 2(|A∩B|+|A∩C|+|B∩C|) + 3|A∩B∩C| = 249+199+166 − 2(49+83+33) + 3(16) = 614 − 330 + 48 = 332.",
+    "trap": "Students compute |A∪B∪C| = 614−165+16 = 465 (the union count) instead of applying the 'exactly one' formula, which requires subtracting 2× the pairwise intersections and adding 3× the triple intersection.",
+    "estimated_time_seconds": 125,
+    "tags": [
+      "inclusion-exclusion",
+      "divisibility",
+      "multi-step"
+    ]
+  },
+  {
+    "difficulty": "extreme_hard",
+    "topic": "Algebra",
+    "id": "ALG-QDR-057",
+    "type": "mcq",
+    "question": "n is an integer with -10 <= n <= 10. For how many values of n does x^2 - 2nx + (4n - 3) = 0 have two distinct positive real roots?",
+    "options": [
+      "A. 7",
+      "B. 8",
+      "C. 9",
+      "D. 10",
+      "E. 18"
+    ],
+    "answer": "A",
+    "explanation": "Step 1 — three separate conditions have to hold at once, and none of them requires solving for the roots.\nStep 2 — distinct and real: D = (-2n)^2 - 4(4n - 3) = 4n^2 - 16n + 12 > 0. Divide by 4: n^2 - 4n + 3 > 0, which factors as (n - 1)(n - 3) > 0. This holds when n < 1 or n > 3.\nStep 3 — both roots positive means their sum is positive: sum = -b/a = 2n > 0, so n > 0.\nStep 4 — both roots positive also means their product is positive: product = c/a = 4n - 3 > 0, so n > 3/4.\nStep 5 — intersect all three. From Step 2 either n < 1 or n > 3; combined with n > 3/4 the first branch leaves only the open interval 3/4 < n < 1, which contains no integer. So n > 3, and for integers n >= 4.\nStep 6 — with n <= 10 the values are n = 4, 5, 6, 7, 8, 9, 10, which is 7 values.\nCheck n = 4: x^2 - 8x + 13 = 0 has D = 64 - 52 = 12 > 0, sum 8 > 0, product 13 > 0, so two distinct positive roots. Check n = 3: x^2 - 6x + 9 = (x - 3)^2, a repeated root, correctly excluded. Check n = 1: x^2 - 2x + 1 = (x - 1)^2, also repeated, excluded.\nAnswer: A.",
+    "trap": "Allowing D = 0 lets n = 3 back in and gives 8, choice B; letting both n = 1 and n = 3 back in gives 9, choice C. Dropping the discriminant condition entirely and keeping only 'sum positive, product positive' gives every n from 1 to 10, that is 10, choice D. Dropping the two positivity conditions and counting only D > 0 gives all n from -10 to 0 plus 4 to 10, that is 18, choice E. Sum and product positive together are what force both roots positive; either one alone is not enough.",
+    "estimated_time_seconds": 125,
+    "tags": [
+      "discriminant",
+      "vieta",
+      "sign-of-roots"
+    ]
+  }
+]

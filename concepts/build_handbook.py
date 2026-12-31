@@ -281,7 +281,7 @@ def shell(body, extra_head=''):
   <div class="nav-inner">
     <a href="/" class="nav-logo">GRE Quant <em>Pro</em></a>
     <div class="nav-links">
-      <a href="/index.html#how">How it works</a>
+      <a href="/index.html#free">How it works</a>
       <div class="nav-dropdown">
         <a href="/handbook/" class="is-current">Study Material <span class="nav-caret">▾</span></a>
         <div class="nav-dropdown-menu">
@@ -309,7 +309,7 @@ def shell(body, extra_head=''):
   </div>
 </nav>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="/index.html#how">How it works</a>
+  <a href="/index.html#free">How it works</a>
   <a href="/handbook/">Study Material</a>
   <div class="mobile-submenu">
     <a href="/learn/">Concept Notes</a>
@@ -338,9 +338,14 @@ def shell(body, extra_head=''):
       <a href="/handbook/">Handbook</a>
       <a href="/diagnostic.html">Diagnostic</a>
       <a href="/pricing.html">Pricing</a>
-      <a href="mailto:goenka.aditya.kol@gmail.com">Contact</a>
+      <a href="/about.html">About</a>
+      <a href="/quality.html">Question quality</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/refunds.html">Refunds</a>
+      <a href="mailto:datamisexperts@gmail.com">Contact</a>
     </div>
-    <div class="footer-copy">Built and maintained by the GRE Quant Pro team · <a href="mailto:goenka.aditya.kol@gmail.com">Contact us</a></div>
+    <div class="footer-copy">GRE Quant Pro · operated by Aditya Goenka · <a href="mailto:datamisexperts@gmail.com">Contact us</a></div>
   </div>
 </footer>
 

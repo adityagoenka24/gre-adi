@@ -115,6 +115,6 @@ Perimeter = 10 + 10 + 14 + 7 pi = **34 + 7 pi**, about 56.0.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Decompose or subtract. Trace the outline for perimeter — internal edges do not count.

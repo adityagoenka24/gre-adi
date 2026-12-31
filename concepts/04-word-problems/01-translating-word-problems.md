@@ -92,7 +92,7 @@ After spending 30% she has 0.7x. Then $40 more goes: 0.7x - 40 = 205.
 
 Check: 30% of 350 is 105, leaving 245; minus 40 leaves 205. Correct.
 
-*Teaching note:* model the sentence in the order it is written. "Spends 30%, then $40 more" is multiply first, subtract second — reversing the order gives a different (wrong) answer.
+> **Study cue.** Track the sentence in order: “spends 30%, then $40 more” means multiply first, then subtract. Reversing those operations changes the answer.
 
 ---
 
@@ -138,6 +138,6 @@ Check: 30% of 350 is 105, leaving 245; minus 40 leaves 205. Correct.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Name the unknown in words. Translate one sentence at a time. Then answer the question that was asked.

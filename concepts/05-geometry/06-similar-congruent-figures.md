@@ -118,6 +118,6 @@ h/20 = 1.8/2.4 -> h = 20 x 0.75 = **15 m**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Similar means equal angles and proportional sides. Lengths k, areas k squared, volumes k cubed.

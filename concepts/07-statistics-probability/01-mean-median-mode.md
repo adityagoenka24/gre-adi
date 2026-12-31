@@ -134,6 +134,6 @@ New set 4, 5, 6, 7, 88: mean = 110/5 = 22, median still **6**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Sum = mean x count. Sort before you take the median. Outliers move the mean, not the median.

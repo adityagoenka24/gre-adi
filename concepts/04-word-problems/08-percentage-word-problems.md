@@ -113,6 +113,6 @@ The two percentages differ because the bases differ. This asymmetry is the point
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Find the base before you find the percent. "Percent of the remainder" is not "percent of the original".

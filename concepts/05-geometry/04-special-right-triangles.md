@@ -129,6 +129,6 @@ Or directly: s^2 sqrt(3)/4 = 36 sqrt(3)/4 = 9 sqrt(3). Same.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > 45-45-90 is 1 : 1 : sqrt(2). 30-60-90 is 1 : sqrt(3) : 2, and the side opposite 30 is half the hypotenuse.

@@ -108,6 +108,6 @@ CI - SI = P r^2 = P(0.05)^2 = 0.0025P.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Simple grows on the principal; compound grows on the balance. Match the rate to the compounding period.

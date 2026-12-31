@@ -128,6 +128,6 @@ and look for Pythagorean triples.)
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Angles sum to 180. Third side is between the difference and the sum. Biggest side faces the biggest angle.

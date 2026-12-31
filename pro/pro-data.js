@@ -147,7 +147,7 @@
   /* A sentence a student can act on, for the page's own error box or toast. */
   window.greProMessage = function (status) {
     if (status === 401) return 'Please log in again from the Practice app — this device is not registered to your account.';
-    if (status === 403) return 'This is not part of your plan. Email our coaching team to add it.';
+    if (status === 403) return 'This is not part of your plan. Email GRE Quant Pro support to add it.';
     if (status === 429) return 'Too many files loaded today. Please try again tomorrow.';
     if (status === 404) return 'This file is not available right now. Please try again shortly.';
     return 'Could not load this file (error ' + status + '). Check your connection and try again.';

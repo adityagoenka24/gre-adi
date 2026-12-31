@@ -156,7 +156,7 @@ quantities look designed to be equal, suspect "equal" and then test one edge cas
 
 ### 1.1 Percentages
 
-Every percent question is really the question *percent of **what***. Errors here are almost never
+Every percent question is really the question *percent of what*. Errors here are almost never
 arithmetic; they are a wrong choice of base.
 
 **Formulas and rules**

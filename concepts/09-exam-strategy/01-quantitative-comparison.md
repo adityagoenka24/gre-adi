@@ -125,6 +125,6 @@ Since x > 5, **A is greater**. Answer A.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Compare, don't compute. Strip common terms. If two test values disagree, the answer is D — and D is impossible when both quantities are numbers.

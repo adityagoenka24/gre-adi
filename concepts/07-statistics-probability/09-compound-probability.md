@@ -109,6 +109,6 @@ P = 13/52 + 12/52 - 3/52 = 22/52 = **11/26**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > AND multiplies, OR adds minus the overlap. Without replacement, both numbers shrink.

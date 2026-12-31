@@ -119,6 +119,6 @@ Gaps: 80, 40, 0, 40. The largest gap is **80, in year 1**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Stacked segments are differences, not top edges. Steepest slope = fastest change; highest point = largest value.

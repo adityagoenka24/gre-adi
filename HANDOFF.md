@@ -172,7 +172,7 @@ The Free attempts tab was removed 2026-10-30 and the Events tab now hides `full_
 
 ## 2. Standing rules
 
-- **No personal name or credential on any GRE page.** Use an impersonal team voice. Never reintroduce a personal score claim. "We / our coaching team" is fine, but add no specifics (no team size, no bios).
+- **No personal name or credential on any GRE page.** Use an impersonal team voice. Never reintroduce a personal score claim. "We / GRE Quant Pro support" is fine, but add no specifics (no team size, no bios).
 - **Never delete or edit non-GRE material:** `afd/`, `sdp/` (including its own `*_Handoff.md` files), `internship/`, root `dashboard.html`.
 - **The bank has exactly two sources:** `bank/` (free) and `pro/bank/` (pro). `*_mixed_bag.json` files are roll-ups of their subtopic files, not new questions. Dedupe before auditing; propagate every fix to all copies. The free bank is nearly a subset of pro.
 - **Do not change config identifiers:** Worker URLs, localStorage keys (`gre_admin_secret`, `gre_admin_url`, `gre_pro_auth`, `gqp_free_sessions`, `gre_errlog_outbox`), GitHub URLs.

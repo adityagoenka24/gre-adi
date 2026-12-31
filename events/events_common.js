@@ -927,7 +927,7 @@ const Events = (() => {
     if (info.reason !== "proceed" || !evReview || !evReview.order.length) return;
     if (info.waived) {
       const host = document.getElementById("ev-insights");
-      if (host) host.innerHTML = `<div class="notice" style="margin-bottom:24px;">${info.clearedBy === "waived" ? "Our coaching team cleared your error log" : "Your error log is already cleared"}, so the mistake-pattern analysis is skipped for this attempt. Everything else is below.</div>`;
+      if (host) host.innerHTML = `<div class="notice" style="margin-bottom:24px;">${info.clearedBy === "waived" ? "GRE Quant Pro support cleared your error log" : "Your error log is already cleared"}, so the mistake-pattern analysis is skipped for this attempt. Everything else is below.</div>`;
       return;
     }
     if (!evInsightsShown) showEventInsights();

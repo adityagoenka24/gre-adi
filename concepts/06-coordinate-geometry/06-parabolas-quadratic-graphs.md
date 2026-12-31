@@ -129,6 +129,6 @@ x = 6/2 = 3. y = 9 - 18 + 11 = 2.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > a > 0 opens up (minimum). Vertex at x = -b/2a. (x - h) shifts RIGHT by h.

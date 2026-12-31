@@ -119,6 +119,6 @@ A = 4(3) = **12**. (B = 9. In 6 years: 18 and 15 = 6 : 5. Correct.)
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Everyone ages at the same rate. The difference is constant; the ratio is not. Build the table.

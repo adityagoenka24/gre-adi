@@ -121,6 +121,6 @@ Inscribed = half of central = **40 degrees**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Radius meets tangent at 90. Perpendicular from the centre bisects the chord. Inscribed angle is half the central angle.

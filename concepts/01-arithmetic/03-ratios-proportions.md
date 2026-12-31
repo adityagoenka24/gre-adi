@@ -1,6 +1,6 @@
-# Ratios & Proportions — Full Lecture
+# Ratios & Proportions
 
-**Section:** Arithmetic · **Bank code:** ARI-RAT · **GRE frequency:** High · **Class length:** ~75 min
+**Section:** Arithmetic · **Bank code:** ARI-RAT · **GRE frequency:** High
 
 > **Thesis of the whole lesson:** a ratio is not an amount. Until you have written `ak` and `bk` you have no numbers at all — and every ratio error is either forgetting that, or confusing a part with the whole.
 
@@ -8,19 +8,13 @@
 
 ## How to use this capsule
 
-Read straight through, it is a lecture script with timings. Sections are numbered in teaching order, and each opens with a time budget.
+Work through the sections in order. Each opens with a question or short prompt; pause to solve it before reading the explanation.
 
-Three kinds of block appear throughout:
-
-- **Teaching note** — what to say, what to ask, where to pause. Written for the teacher, but students self-studying should read them too: they name the mistake before you make it.
-- **Board** — the one line worth writing on the whiteboard.
-- **Answers** are hidden inside collapsible blocks so you can attempt first.
-
-**Running time:** hook 3 · foundation 11 · machinery 23 · worked examples 20 · practice 5 · traps & tricks 11 · challenge 15 · close 5.
+Study cues flag the tempting wrong turn and give you a way to check your reasoning. Takeaway lines condense the rule. Answers are hidden in collapsible blocks so you can attempt each question first.
 
 ---
 
-## 0. The Hook — why ratios are everywhere *(3 min)*
+## 0. The Hook — why ratios are everywhere
 
 A ratio is the most compressed way to state a relationship, which is exactly why the GRE loves it: it hands you a relationship and withholds the sizes.
 
@@ -32,13 +26,13 @@ A ratio is the most compressed way to state a relationship, which is exactly why
 | Data Interpretation | "The ratio of A to B in 2019 was…" on almost every set |
 | Statistics | Weighted averages are ratios of group sizes |
 
-> **Teaching note.** Open with a question that has no answer. *"In a class the ratio of boys to girls is 3 : 5. How many boys are there?"* Wait. Somebody will say 3. Somebody will say "you can't tell". Praise the second and make the first say why 3 is wrong — because 6 and 10, or 30 and 50, fit just as well. That one exchange sets up the entire class: a ratio constrains the *relationship*, and you need one extra fact to pin down the *sizes*.
+> **Study cue.** Start by asking yourself a question that has no answer. *"In a class the ratio of boys to girls is 3 : 5. How many boys are there?"* Wait. Somebody will say 3. Somebody will say "you can't tell". Praise the second and make the first say why 3 is wrong — because 6 and 10, or 30 and 50, fit just as well. That one exchange sets up the entire class: a ratio constrains the *relationship*, and you need one extra fact to pin down the *sizes*.
 
-> **Board.** A ratio is not an amount. Write ak and bk, then use the extra fact to find k.
+> **Takeaway.** A ratio is not an amount. Write ak and bk, then use the extra fact to find k.
 
 ---
 
-## 1. Core Idea — name the multiplier *(6 min)*
+## 1. Core Idea — name the multiplier
 
 ```
 a : b   means the quantities are   ak   and   bk   for some positive k
@@ -46,19 +40,19 @@ a : b   means the quantities are   ak   and   bk   for some positive k
 
 Introducing k is the single most powerful move in this topic. It converts a vague relationship into an equation with one unknown, and every ratio problem you will ever see then becomes "find k".
 
-If boys : girls = 3 : 5, write boys = 3k and girls = 5k, so the total is 8k. Then *"there are 12 more girls than boys"* gives 5k − 3k = 12, so k = 6 and the class is 18 and 30. Whereas *"there are 40 students"* gives 8k = 40, so k = 5 and the class is 15 and 25. Same ratio, different extra fact, different sizes: the ratio was never the answer, it was the shape of the answer.
+If boys : girls = 3 : 5, write boys = 3k and girls = 5k, so the total is 8k. Then *"there are 12 more girls than boys"* gives 5k − 3k = 12, so k = 6 and the quantities are 18 and 30. Whereas *"the total is 40"* gives 8k = 40, so k = 5 and the quantities are 15 and 25. Same ratio, different extra fact, different sizes: the ratio was never the answer, it was the shape of the answer.
 
 **Part-to-part versus part-to-whole.** The colon gives you part-to-part. To get a fraction of the whole, put the part over the *sum of all parts*.
 
 ```
-boys : girls = 3 : 5   ->   boys are 3/8 of the class, NOT 3/5
+boys : girls = 3 : 5   ->   boys are 3/8 of the total, NOT 3/5
 ```
 
-> **Teaching note.** Write `3 : 5` on the board and ask two questions in quick succession. *"Boys are what fraction of girls?"* → 3/5. *"Boys are what fraction of the class?"* → 3/8. Both are legitimate readings of the same ratio, and the question decides which one you want. Students who answer 3/5 to the second question are not careless — they simply never separated the two readings. Separate them now, out loud, and make them write both fractions down.
+> **Study cue.** Write `3 : 5` in your notes and ask two questions in quick succession. *"Boys are what fraction of girls?"* → 3/5. *"Boys are what fraction of the total?"* → 3/8. Both are legitimate readings of the same ratio, and the question decides which one you want. If you answer 3/5 to the second question, you are not careless — they simply never separated the two readings. Separate them now, out loud, and write both fractions down.
 
 ---
 
-## 2. Diagnose First — the four question types *(5 min)*
+## 2. Diagnose First — the four question types
 
 | # | Type | Sounds like | First move |
 |---|---|---|---|
@@ -69,11 +63,11 @@ boys : girls = 3 : 5   ->   boys are 3/8 of the class, NOT 3/5
 
 Type 4 is where the marks are. It is the only one where you must decide, carefully, which quantity the new information touches.
 
-> **Teaching note.** Thirty-second drill: call out stems and have the room shout the type number only. *"Divide 91 sweets between two children in the ratio 4 : 3"* → Type 1. *"Two similar cones, heights 3 : 4, volumes?"* → Type 2 (a proportion with a power). *"A : B = 5 : 7 and B : C = 14 : 9"* → Type 3. *"After 6 boys leave, the ratio becomes 1 : 2"* → Type 4. Classifying first is what stops students writing (2k+10)/(3k+10) when only the reds changed.
+> **Study cue.** Take thirty seconds to classify these stems by type, without solving: *"Divide 91 sweets between two children in the ratio 4 : 3"* → Type 1. *"Two similar cones, heights 3 : 4, volumes?"* → Type 2 (a proportion with a power). *"A : B = 5 : 7 and B : C = 14 : 9"* → Type 3. *"After 6 boys leave, the ratio becomes 1 : 2"* → Type 4. Classifying first keeps you from writing (2k+10)/(3k+10) when only the reds changed.
 
 ---
 
-## 3. Splitting a Total — the parts method *(6 min)*
+## 3. Splitting a Total — the parts method
 
 If a quantity T is split in the ratio `a : b : c`, then:
 
@@ -88,11 +82,11 @@ That is the whole of Type 1. Sum, divide, scale.
 
 **A free error-check:** if T does not divide neatly by the sum of the parts, either you have misread the ratio or the parts are not in lowest terms. On the GRE, Type 1 answers are almost always clean.
 
-> **Teaching note.** Ask what happens if the ratio is given as 6 : 10 : 16 rather than 3 : 5 : 8. Nothing — the parts sum to 32 instead of 16, one part is half as big, and the shares are identical. Reduce first and the arithmetic stays small.
+> **Study cue.** Ask what happens if the ratio is given as 6 : 10 : 16 rather than 3 : 5 : 8. Nothing — the parts sum to 32 instead of 16, one part is half as big, and the shares are identical. Reduce first and the arithmetic stays small.
 
 ---
 
-## 4. Proportions — direct, inverse, and cross-multiplication *(10 min)*
+## 4. Proportions — direct, inverse, and cross-multiplication
 
 A proportion is a statement that two ratios are equal.
 
@@ -124,13 +118,13 @@ For similar figures — same shape, different size — everything scales by a po
 
 Memorise it as **1-2-3 powers**. Sides in ratio 2 : 3 → areas in ratio 4 : 9 → volumes in ratio 8 : 27.
 
-> **Teaching note.** Do not let this be a memorised list. Draw a 1 × 1 square and a 2 × 2 square. The side doubled; ask how many of the small square fit in the big one. Four. Then say "now imagine cubes" — eight. The powers come from the number of dimensions, and a student who has seen the squares fit will never mix up k^2 and k^3 again. Then run it backwards, which is what the GRE actually asks: areas in ratio 49 : 81 means lengths in ratio 7 : 9.
+> **Study cue.** Do not let this be a memorised list. Draw a 1 × 1 square and a 2 × 2 square. The side doubled; ask how many of the small square fit in the big one. Four. Then say "now imagine cubes" — eight. The powers come from the number of dimensions, and a student who has seen the squares fit will never mix up k^2 and k^3 again. Then run it backwards, which is what the GRE actually asks: areas in ratio 49 : 81 means lengths in ratio 7 : 9.
 
-> **Board.** Length k, area k^2, volume k^3. Run it backwards by taking roots.
+> **Takeaway.** Length k, area k^2, volume k^3. Run it backwards by taking roots.
 
 ---
 
-## 5. Chaining Ratios and Tracking the Invariant *(7 min)*
+## 5. Chaining Ratios and Tracking the Invariant
 
 ### Chaining
 
@@ -159,11 +153,11 @@ In a problem where a mixture or a group *changes*, one quantity almost always st
 
 Once you have named the invariant, you have a second equation for free.
 
-> **Teaching note.** Demonstrate the invariant with your hands. Hold up a jug: *"I pour in water. What is the same before and after?"* The milk. Write "milk = 30 litres, before and after" on the board and leave it there for the rest of the section. Students who anchor to the invariant solve mixture problems in two lines; students who don't write three equations and lose the thread.
+> **Study cue.** Demonstrate the invariant with your hands. Hold up a jug: *"I pour in water. What is the same before and after?"* The milk. Write "milk = 30 litres, before and after" in your notes and leave it there for the rest of the section. Anchor to the invariant and the mixture problem often reduces to two lines. Skip it and you may need three equations.
 
 ---
 
-## 6. Worked Examples *(20 min)*
+## 6. Worked Examples
 
 State the method out loud *before* touching arithmetic.
 
@@ -179,7 +173,7 @@ State the method out loud *before* touching arithmetic.
 
 **Check:** 900 + 1,500 + 2,400 = 4,800. ✓
 
-> **Teaching note.** Always close a Type 1 problem by adding the shares back to the total. It costs four seconds and it catches the two errors that actually happen: multiplying by the wrong part, and summing the parts wrongly. Ask also for Q's share as a fraction of the total — 5/16 — so the part-to-whole reading gets rehearsed rather than just stated.
+> **Study cue.** Always close a Type 1 problem by adding the shares back to the total. It costs four seconds and it catches the two errors that actually happen: multiplying by the wrong part, and summing the parts wrongly. Ask also for Q's share as a fraction of the total — 5/16 — so the part-to-whole reading gets rehearsed rather than just stated.
 
 ---
 
@@ -208,7 +202,7 @@ k = 5
 
 **Check:** red was 10, now 20; and 20 : 15 = 4 : 3. ✓
 
-> **Teaching note.** Before solving, write the wrong equation on the board — `(2k + 10)/(3k + 10) = 4/3` — and ask what is wrong with it. Then solve it anyway: it gives k = −5/3, a negative number of marbles. A wrong model producing an impossible answer is the most persuasive correction available; use it. Also note the trap of stopping at k = 5 and calling that the answer. The question asked for blue.
+> **Study cue.** Before solving, write the wrong equation in your notes — `(2k + 10)/(3k + 10) = 4/3` — and ask what is wrong with it. Then solve it anyway: it gives k = −5/3, a negative number of marbles. A wrong model producing an impossible answer is the most persuasive correction available; use it. Also note the trap of stopping at k = 5 and calling that the answer. The question asked for blue.
 
 ---
 
@@ -228,7 +222,7 @@ days = 10
 
 **Answer: 10 days**, which is indeed below 15. ✓
 
-> **Teaching note.** Insist on step 1 every time, out loud, before any arithmetic. The trap answer here is 22.5 days, from setting up 8/15 = 12/d as a direct proportion. It is instantly killed by the direction check, and no algebra is needed to kill it. "Worker-days" is also worth writing on the board as a unit — it makes the constant feel like a real quantity rather than a trick.
+> **Study cue.** Insist on step 1 every time, out loud, before any arithmetic. The trap answer here is 22.5 days, from setting up 8/15 = 12/d as a direct proportion. It is instantly killed by the direction check, and no algebra is needed to kill it. "Worker-days" is also worth writing in your notes as a unit — it makes the constant feel like a real quantity rather than a trick.
 
 ---
 
@@ -254,7 +248,7 @@ C − A = 15k − 8k = 7k = 42   ->   k = 6
 
 **Check:** A = 48, C = 90, and 90 − 48 = 42. Also 48 : 72 = 2 : 3 ✓ and 72 : 90 = 4 : 5 ✓.
 
-> **Teaching note.** Two failure points, both worth pre-empting. First, writing A : B : C = 2 : 3 : 5 by just borrowing the C. Second, forgetting to re-scale the *first* ratio as well as the second — students multiply B : C by 3 and leave A : B alone. Make them say aloud which number the LCM is replacing, in both ratios, before they write anything.
+> **Study cue.** Two failure points, both worth pre-empting. First, writing A : B : C = 2 : 3 : 5 by just borrowing the C. Second, forgetting to re-scale the *first* ratio as well as the second — you multiply B : C by 3 and leave A : B alone. Say aloud which number the LCM is replacing, in both ratios, before they write anything.
 
 ---
 
@@ -276,7 +270,7 @@ area ratio 49 : 81   ->   linear ratio 7 : 9
 
 **Answer: 45 cm.**
 
-> **Teaching note.** The trap answer is 35 × 81/49 ≈ 57.9, from applying the *area* ratio to a *length*. Ask the class which of perimeter and area is a length before they compute — perimeter is a sum of sides, so it is a length, so it scales linearly. Getting them to classify the quantity first (length, area or volume) is the whole skill; the arithmetic is trivial once classified.
+> **Study cue.** The trap answer is 35 × 81/49 ≈ 57.9, from applying the *area* ratio to a *length*. Ask yourself which of perimeter and area is a length before they compute — perimeter is a sum of sides, so it is a length, so it scales linearly. Getting them to classify the quantity first (length, area or volume) is the whole skill; the arithmetic is trivial once classified.
 
 ---
 
@@ -294,11 +288,11 @@ area ratio 49 : 81   ->   linear ratio 7 : 9
 
 **Check:** the new mixture is 30 milk and 20 water, total 50 L, and 30 : 20 = 3 : 2. ✓
 
-> **Teaching note.** The classic wrong answer is 20 — the new water amount rather than the amount *added*. Read the final question aloud twice. Then extend: *"What if instead we wanted milk to be 50% of the mixture?"* Milk 30 must equal half the total, so total = 60, water = 30, add 20 litres. Same invariant, and it shows the bridge between ratio language and percent language.
+> **Study cue.** Your reasoningic wrong answer is 20 — the new water amount rather than the amount *added*. Read the final question aloud twice. Then extend: *"What if instead we wanted milk to be 50% of the mixture?"* Milk 30 must equal half the total, so total = 60, water = 30, add 20 litres. Same invariant, and it shows the bridge between ratio language and percent language.
 
 ---
 
-## 7. Practice Pause *(5 min)*
+## 7. Practice Pause
 
 Three minutes on the clock, no calculator. **Name the type first.**
 
@@ -317,26 +311,26 @@ Three minutes on the clock, no calculator. **Name the type first.**
 
 </details>
 
-> **Teaching note.** Stay quiet and walk the room. Q1 catches anyone gluing ratios together as 5 : 7 : 9. Q3 catches anyone who reached for k^2 out of habit — squaring is the reflex because area comes up more often in class, but the question says cylinders and volumes. Before revealing, ask one student for the *invariant or shared term* in each question rather than the answer.
+> **Study cue.** Work through each question and name the tempting wrong turn. Q1 catches the 5 : 7 : 9 chain error. Q3 catches the reflex to use k²: area uses a square, but cylinder volume uses a cube. Before checking answers, identify the *invariant or shared term* in each question.
 
 ---
 
-## 8. The Six Traps *(6 min)*
+## 8. The Six Traps
 
 | # | Trap | ✗ Wrong | ✓ Right |
 |---|---|---|---|
-| 1 | Part-to-part read as part-to-whole | boys : girls = 2 : 3, so boys are 2/3 of the class | boys are 2/5 of the class |
+| 1 | Part-to-part read as part-to-whole | boys : girls = 2 : 3, so boys are 2/3 of the total | boys are 2/5 of the total |
 | 2 | Changing both parts when only one moved | (2k + 10)/(3k + 10) = 4/3 | (2k + 10)/(3k) = 4/3 |
 | 3 | Chaining without matching the shared term | A:B = 2:3, B:C = 4:5, so A:B:C = 2:3:5 | scale to 8 : 12 : 15 |
 | 4 | Reading the ratio as the amounts | 3 : 5 means 3 boys and 5 girls | it means 3k and 5k for some k |
 | 5 | Direct used where inverse belongs | 12 workers take 15 × 12/8 = 22.5 days | 12 workers take 15 × 8/12 = 10 days |
 | 6 | Forgetting to square or cube | sides 2 : 3, so areas 2 : 3 | sides 2 : 3, so areas 4 : 9, volumes 8 : 27 |
 
-> **Teaching note.** For each, name why the wrong side is tempting. Trap 1 tempts because the numbers in front of you are 2 and 3, and 5 is nowhere on the page. Trap 2 tempts because symmetry feels right. Trap 5 tempts because "proportion" gets read as "direct proportion" by default. Trap 6 tempts because 2 : 3 is the only ratio the question printed. Make the room say each temptation back to you.
+> **Study cue.** For each trap, name why the wrong answer is tempting. Trap 1 tempts because the numbers in front of you are 2 and 3, and 5 is nowhere on the page. Trap 2 tempts because symmetry feels right. Trap 5 tempts because "proportion" gets read as "direct proportion" by default. Trap 6 tempts because 2 : 3 is the only ratio printed. Naming the temptation makes it easier to catch next time.
 
 ---
 
-## 9. Speed Tricks and Habits *(5 min)*
+## 9. Speed Tricks and Habits
 
 **Tricks:**
 
@@ -354,13 +348,13 @@ Three minutes on the clock, no calculator. **Name the type first.**
 | Re-read the final sentence before answering | Ratio problems routinely ask for the amount *added*, or for B when you solved for k |
 | Reduce the ratio before introducing k | 6 : 10 : 16 and 3 : 5 : 8 give the same shares with half the arithmetic |
 
-> **Teaching note.** Demonstrate the "sum of parts divides the total" check live. Offer: *"$500 divided in the ratio 3 : 5 : 8."* Parts sum to 16, and 500/16 = 31.25 — untidy, so on a real GRE question you would re-read the stem. It is not a proof of error, but it is a strong signal, and signals are what you want at speed.
+> **Study cue.** Demonstrate the "sum of parts divides the total" check live. Offer: *"$500 divided in the ratio 3 : 5 : 8."* Parts sum to 16, and 500/16 = 31.25 — untidy, so on a real GRE question you would re-read the stem. It is not a proof of error, but it is a strong signal, and signals are what you want at speed.
 
 ---
 
-## 10. Challenge Set — 165+ *(15 min)*
+## 10. Challenge Set — 165+
 
-Four problems at the difficulty where marks are actually won. Give the class four minutes each before solving.
+Four problems at the difficulty where marks are actually won. Give each four minutes before solving.
 
 ### Challenge 1 — successive replacement
 
@@ -387,7 +381,7 @@ each cycle:  alcohol  ×  3/4
 
 </details>
 
-> **Teaching note.** The wrong turn is 60 − 15 − 15 = 30, which treats the second draw as pure alcohol. Ask directly: *"When you scoop the second 15 litres, what is in the scoop?"* Once someone says "a mixture", the problem is over. Then name the general formula — after n replacements of size r from a vessel of size V, the original substance is V(1 − r/V)^n — and point out it is the multiplier chain from Percentages wearing a chemistry costume.
+> **Study cue.** The wrong turn is 60 − 15 − 15 = 30, which treats the second draw as pure alcohol. Ask directly: *"When you scoop the second 15 litres, what is in the scoop?"* Once someone says "a mixture", the problem is over. Then name the general formula — after n replacements of size r from a vessel of size V, the original substance is V(1 − r/V)^n — and point out it is the multiplier chain from Percentages wearing a chemistry costume.
 
 ---
 
@@ -419,7 +413,7 @@ k = 4
 
 </details>
 
-> **Teaching note.** Contrast this directly with Example 2. There, only one quantity changed and adding 10 to both was the error. Here, *both* change, because time passes for everyone — and a student who over-learned Example 2 will now wrongly add 12 to only one of them. The rule is not "change one" or "change both"; the rule is **read what actually happened**. Put the two problems side by side on the board.
+> **Study cue.** Contrast this directly with Example 2. There, only one quantity changed and adding 10 to both was the error. Here, *both* change, because time passes for everyone — and a student who over-learned Example 2 will now wrongly add 12 to only one of them. The rule is not "change one" or "change both"; the rule is **read what actually happened**. Put the two problems side by side in your notes.
 
 ---
 
@@ -454,7 +448,7 @@ w = 25
 
 </details>
 
-> **Teaching note.** The wrong turn is setting up a proportion between the *changes* — "5 more workers saves 5 days, so 10 more saves 10 days". Test that claim live: 35 workers would need 750/35 ≈ 21.4 days, not 20. Savings from extra workers shrink as the team grows, because inverse proportion is a curve, not a line. That single observation is worth more than the answer.
+> **Study cue.** The wrong turn is setting up a proportion between the *changes* — "5 more workers saves 5 days, so 10 more saves 10 days". Test that claim live: 35 workers would need 750/35 ≈ 21.4 days, not 20. Savings from extra workers shrink as the team grows, because inverse proportion is a curve, not a line. That single observation is worth more than the answer.
 
 ---
 
@@ -489,11 +483,11 @@ blue − green = 12k − 10k = 2k = 20   ->   k = 10
 
 </details>
 
-> **Teaching note.** Watch for two things. First, students who scale only the second ratio and get 3 : 4 : … stuck. Second, students who find k = 10 and hand in 10, or hand in the blue count. The habit to build is: circle the final question before starting, and check your answer against that circle. Extension: what fraction of the bag is green? 10/31 — a reminder that part-to-whole always uses the *sum* of the parts.
+> **Study cue.** Watch for two errors. Scaling only the second ratio leaves the shared term inconsistent. After finding k = 10, do not submit k or the blue count unless the question asks for it. Circle the final question before starting and check your answer against it. Extension: what fraction of the bag is green? 10/31 — part-to-whole uses the *sum* of the parts.
 
 ---
 
-## 11. Exit Ticket *(3 min)*
+## 11. Exit Ticket
 
 No calculator, no written working.
 
@@ -515,11 +509,11 @@ No calculator, no written working.
 
 </details>
 
-> **Teaching note.** Slips of paper at the door. Q1 and Q2 should be universal. **Q3 and Q4 are the diagnostic ones** — Q3 tests the power of the scale factor, Q4 tests part-to-whole, and those two are the errors that survive into Word Problems and Geometry. Anyone who wrote 5/3 on Q4 needs section 1 again before the next class.
+> **Study cue.** Slips of paper at the door. Q1 and Q2 should be universal. **Q3 and Q4 are the diagnostic ones** — Q3 tests the power of the scale factor, Q4 tests part-to-whole, and those two are the errors that survive into Word Problems and Geometry. Anyone who wrote 5/3 on Q4 needs section 1 again before the next class.
 
 ---
 
-## 12. Close *(2 min)*
+## 12. Close
 
 ### Three sentences to take away
 

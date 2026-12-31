@@ -107,6 +107,6 @@ Coin tosses are independent; previous results do not matter.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Does the pool change? If yes, dependent — update both numbers. Coins have no memory.

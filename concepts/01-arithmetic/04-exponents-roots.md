@@ -128,6 +128,6 @@ Since 256 > 243, **2^40 is greater**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Match the bases. Never add exponents across a plus sign — factor instead. x^2 = k has two roots.

@@ -118,6 +118,6 @@ Shaded = **100 - 25 pi** (about 21.5).
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Find r first. Arc and sector are just (angle/360) of the whole. Double the radius, quadruple the area.

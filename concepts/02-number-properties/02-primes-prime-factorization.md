@@ -114,6 +114,6 @@ Candidates: 23, 29, 31, 37. (21 = 3x7, 25 = 5^2, 27 = 3^3, 33 = 3x11, 35 = 5x7, 
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > 1 is not prime, 2 is the only even prime. Prime factorise first — everything else follows.

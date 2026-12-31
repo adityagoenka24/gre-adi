@@ -124,6 +124,6 @@ Adding 10: mean 110, SD **still 16**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Adding shifts (SD unchanged); multiplying scales (SD times |k|). Compare spread by eye — don't compute.

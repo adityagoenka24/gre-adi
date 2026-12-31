@@ -123,6 +123,6 @@ Exact value is 121.2, so the estimate is well inside 1%.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Read the answer choices before you calculate. If they are far apart, round — and round both parts the same way.

@@ -115,6 +115,6 @@ Longest side is 14. Compare 8^2 + 11^2 = 64 + 121 = 185 with 14^2 = 196.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Hypotenuse is opposite the right angle and is longest. Learn the triples — they turn calculation into recognition.

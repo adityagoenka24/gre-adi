@@ -118,6 +118,6 @@ This is always a loss when the two percentages are equal — the loss percent is
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Profit % is on CP. Discount % is on MP. Successive discounts multiply, never add.

@@ -114,6 +114,6 @@ Odd digits: 1, 3, 5, 7, 9 — five choices. Leading digit may be any of them (no
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > A two-digit number is 10a + b. Reverse-difference is a multiple of 9; reverse-sum a multiple of 11.

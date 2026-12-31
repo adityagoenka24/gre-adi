@@ -122,6 +122,6 @@ Cancel (x + 2): **(x - 2)/(x + 3)**, for x not equal to -2 or -3.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Common factor first, then match a pattern. Product = 0 means one of the factors is 0 — never divide the variable away.

@@ -118,6 +118,6 @@ Smallest above 2 is **37**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Write N = dq + r. Reduce at every step. Powers repeat with period 4 (or less).

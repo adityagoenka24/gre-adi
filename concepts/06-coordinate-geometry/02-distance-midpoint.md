@@ -106,6 +106,6 @@ Check: midpoint of (1,4) and (9,-8) is ((1+9)/2, (4-8)/2) = (5, -2). Correct.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Distance is Pythagoras on the gaps. Midpoint is the average of the coordinates.

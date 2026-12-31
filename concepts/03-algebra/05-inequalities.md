@@ -130,6 +130,6 @@ Common wrong answer: x <= 3 only, which forgets all the negative values.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Divide by a negative, flip the sign. x^2 < k gives a two-sided range. Never subtract inequalities.

@@ -127,6 +127,6 @@ Integers: **2, 3, 4**. Check: sum 9; twice smallest plus 5 = 4 + 5 = 9. Correct.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Clear fractions, distribute carefully, collect, isolate, check. "Less than" reverses the order.

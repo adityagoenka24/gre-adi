@@ -19,7 +19,7 @@ The GRE Quant section uses **four formats**, and each has its own scoring rule a
 | **Numeric entry** | a box (or two, for fractions) | No options to guide you; type the answer |
 | **Quantitative comparison** | the standard four choices | Compare, don't compute |
 
-**How to tell the two multiple-choice types apart:** **oval buttons = pick one; square boxes = pick all that apply.** Teach students to check the shape before answering.
+**How to tell the two multiple-choice types apart:** **oval buttons = pick one; square boxes = pick all that apply.** Check the shape before answering.
 
 **Multiple-answer questions:**
 
@@ -121,6 +121,6 @@ Answering 25 pi, or 78, both score zero.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Oval = pick one, square = pick all. Numeric entry has no safety net — verify. Follow rounding instructions exactly.

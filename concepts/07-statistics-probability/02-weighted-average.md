@@ -111,6 +111,6 @@ Women's total = 3,200,000, over 60 people = **$53,333.33**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Never average averages. Weight by count. The result always sits closer to the bigger group.

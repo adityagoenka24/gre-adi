@@ -107,6 +107,6 @@ Growth = **$0.6m**, a 25% increase (which equals the total's growth rate, since 
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Read the title, axes and units before the questions. Percent change always divides by the old value.

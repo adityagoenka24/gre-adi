@@ -116,6 +116,6 @@ Odd sums come only from even + odd. So **one is even and the other is odd** — 
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > odd + odd = even. even x anything = even. Zero is even. Division has no parity rule.

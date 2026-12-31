@@ -94,7 +94,7 @@ Counting the cases directly would take four separate calculations; the complemen
 
 - **Count the total first.** Get the denominator right and the rest usually follows.
 - **"At least one" -> 1 minus none.** Automatic.
-- **Draw the 6x6 grid** for two-dice questions once in class; students then recall the pattern rather than recounting.
+- **Draw the 6x6 grid** for two-dice questions once; then recall the pattern rather than recounting.
 - **Simplify fractions as you go** — GRE answer choices are in lowest terms.
 - **Sanity check the size:** a "likely" event should give a probability well above 1/2.
 - **For sequential draws, multiply stage by stage**, adjusting the counts each time.
@@ -122,6 +122,6 @@ Counting the cases directly would take four separate calculations; the complemen
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > P = favourable over total. Get the total right first. "At least one" means 1 minus none.

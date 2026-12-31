@@ -120,6 +120,6 @@ Largest = 6 x 24 = **144 degrees**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > With parallel lines there are only two angles on the page: x and 180 - x. Z = equal, C = supplementary.

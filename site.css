@@ -79,7 +79,7 @@ nav{position:sticky;top:0;background:rgba(250,248,244,.92);backdrop-filter:blur(
 .nav-cta-solid:hover{background:var(--accent-dark)!important}
 .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border:none;background:none}
 .hamburger span{display:block;width:22px;height:2px;background:var(--navy);border-radius:2px}
-.mobile-menu{display:none;position:fixed;top:66px;left:0;right:0;background:rgba(250,248,244,.99);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);z-index:99;padding:14px 24px;flex-direction:column}
+.mobile-menu{display:none;position:fixed;top:66px;left:0;right:0;max-height:calc(100vh - 66px);max-height:calc(100dvh - 66px);overflow-y:auto;overscroll-behavior:contain;background:rgba(250,248,244,.99);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);z-index:99;padding:14px 24px;flex-direction:column}
 .mobile-menu a{display:block;font-size:16px;color:var(--ink2);text-decoration:none;padding:13px 10px;font-weight:600;border-bottom:1px solid var(--line)}
 .mobile-menu a:last-child{border-bottom:none}
 .mobile-menu.open{display:flex}
@@ -352,6 +352,8 @@ footer{background:var(--navy-deep);padding:44px 0;margin-top:104px}
 /* ─── ANIMATION ───────────────────────────────────────────── */
 .fade-in{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .fade-in.visible{opacity:1;transform:translateY(0)}
+/* The first screen must be readable before the scroll observer runs. */
+.hero.fade-in{opacity:1;transform:none;transition:none}
 
 /* ─── FREE LAUNCHER ───────────────────────────────────────── */
 .free-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:28px;max-width:960px;margin:0 auto;box-shadow:var(--shadow-lg);border-top:3px solid var(--green)}

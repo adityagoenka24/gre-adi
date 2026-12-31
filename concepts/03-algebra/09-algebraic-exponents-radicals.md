@@ -122,6 +122,6 @@ Result: (18 - 6sqrt(3))/6 = **3 - sqrt(3)**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Same base, then equate exponents (base not 0, 1, -1). Sums of powers get FACTORED, never added.

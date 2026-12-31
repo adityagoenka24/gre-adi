@@ -31,7 +31,7 @@ The one rule that makes everything easy: **rates add, times do not.** If A takes
 
 **Method 2 — LCM units (usually faster).** Let the job = LCM(6, 3) = 6 units. A does 1 unit/h, B does 2 units/h, together 3 units/h. Time = 6/3 = 2 hours. **No fractions at all.**
 
-Teach Method 2 for speed; teach Method 1 so students understand why it works.
+Use Method 2 for speed; Method 1 shows why it works.
 
 **Man-days.** If 6 workers take 10 days, the job is 60 worker-days. Then 15 workers take 60/15 = 4 days. Worker-days is conserved (assuming equal efficiency).
 
@@ -118,6 +118,6 @@ B alone: 20/1.5 = **13.33 days** (40/3 days).
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Rates add, times don't. Set the job to the LCM of the times and the fractions disappear.

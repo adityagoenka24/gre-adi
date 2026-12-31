@@ -34,7 +34,7 @@ The efficiency skill is **selective reading**: never read the whole table. Locat
 | Average of a row | row total / number of entries |
 | Which is greatest | scan, shortlist, then compute |
 
-**Cross-referencing.** Many table questions need two cells from different rows and columns. Point to both with two fingers (or note them down) before computing — this prevents the classic "read the wrong row" error.
+**Cross-referencing.** Many table questions need two cells from different rows and columns. Identify both cells before computing — this prevents the classic "read the wrong row" error.
 
 ---
 
@@ -110,6 +110,6 @@ B: 2,100,000/30 = $70,000.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Read the headers and units first. Locate the exact cells, then compute — never total the whole table.

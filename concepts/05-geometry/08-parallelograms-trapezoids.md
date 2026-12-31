@@ -116,6 +116,6 @@ Area = (1/2)(7 + 13)(6) = (1/2)(20)(6) = **60**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Height is always perpendicular. Rhombus area = half the product of diagonals. Trapezoid = average of parallel sides times height.

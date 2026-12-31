@@ -119,6 +119,6 @@ r = 7.5, so area = pi(56.25) = **56.25 pi**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Circle in a square: diameter = side. Square in a circle: diagonal = diameter. Write the link before you compute.

@@ -110,6 +110,6 @@ n(n - 3)/2 = 10 x 7/2 = **35**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Interior sum = (n-2) x 180. Exterior sum = 360, always. Go through the exterior angle for regular polygons.

@@ -117,6 +117,6 @@ S = 8/(1 - 1/2) = 8/(1/2) = **16**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Differences constant = arithmetic; ratios constant = geometric. nth term uses (n-1). Count = (last - first)/step + 1.

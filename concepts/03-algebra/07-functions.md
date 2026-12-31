@@ -82,7 +82,7 @@ Different, as expected.
 - **Work from the inside out** for composites.
 - **Cover the x with your finger.** Whatever is in the brackets goes wherever your finger was.
 - **For "which function has this graph", test a single easy point** like x = 0 and eliminate.
-- **For strange-symbol questions, rewrite the definition with boxes** rather than letters if students find substitution confusing: "box1 # box2 = box1^2 - 2 x box2".
+- **For strange-symbol questions, rewrite the definition with boxes** rather than letters if substitution feels confusing: "box1 # box2 = box1^2 - 2 x box2".
 - **Inverse check:** f(f^(-1)(x)) should give back x. A 10-second verification.
 
 ---
@@ -108,6 +108,6 @@ Different, as expected.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > f(x) is a machine, not a product. Whatever is in the brackets replaces every x. Inner function first.

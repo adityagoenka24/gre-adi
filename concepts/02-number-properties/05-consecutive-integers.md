@@ -81,7 +81,7 @@ Check: 22 + 24 + 26 + 28 = 100. Correct.
 ## 4. GRE Traps
 
 - **Assuming "consecutive" means only positive integers.** -3, -2, -1, 0, 1 are consecutive integers.
-- **Consecutive even/odd spacing.** The gap is 2, not 1. Students write n, n+1, n+2 for "consecutive odd integers".
+- **Consecutive even/odd spacing.** The gap is 2, not 1. For "consecutive odd integers," write n, n+2, n+4.
 - **Count off by one.** Integers from 7 to 19 inclusive number 19 - 7 + 1 = 13, not 12.
 - **Average of an even-sized set is not a member of the set.** The average of 4, 5, 6, 7 is 5.5.
 - **Assuming the sum of consecutive integers is always divisible by the count.** True for odd counts only.
@@ -120,6 +120,6 @@ Check: 22 + 24 + 26 + 28 = 100. Correct.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Evenly spaced means mean = median. Sum = count x (first + last)/2. Product of k consecutive is divisible by k!.

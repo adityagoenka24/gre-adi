@@ -114,6 +114,6 @@ Product = (-2/3)(3/2) = -1. **Yes, perpendicular.**
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Parallel: same slope. Perpendicular: flip the fraction and change the sign.

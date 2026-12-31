@@ -115,6 +115,6 @@ Total = 24 x 2 = **48**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Order matters = permutation. Draw slots and multiply. Divide by the factorial of each repeat.

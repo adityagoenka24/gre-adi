@@ -120,6 +120,6 @@ Check: GCD(18, 30) = 6 and LCM(18, 30) = 90. Correct.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > GCD = lowest powers of shared primes (grouping). LCM = highest powers of all primes (coinciding). GCD x LCM = product, for two numbers only.

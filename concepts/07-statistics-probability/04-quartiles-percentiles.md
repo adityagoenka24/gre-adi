@@ -118,6 +118,6 @@ Set A's middle 50% is tightly clustered, with its spread coming mainly from a fe
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Percentile is a rank, not a score. Quartiles split the sorted data into four equal counts. IQR = Q3 - Q1.

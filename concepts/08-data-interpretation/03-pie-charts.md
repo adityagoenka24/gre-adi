@@ -110,6 +110,6 @@ Y: 0.45 x 800 = 360.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > A pie shows shares, not amounts. Multiply by the total before comparing across two pies. 1% = 3.6 degrees.

@@ -119,6 +119,6 @@ So 12 like none.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Total = A + B - both + neither. Build the 2x2 table; every row and column must add up.

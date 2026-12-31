@@ -114,6 +114,6 @@ Same slope through a shared point, so **yes, they are collinear**.
 
 ---
 
-## 7. One-Line Summary for the Board
+## 7. One-Line Summary
 
 > Slope = rise over run. Horizontal is 0, vertical is undefined. For Ax + By = C, slope = -A/B.
