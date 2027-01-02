@@ -99,3 +99,16 @@ This is still a fully offline step — no internet dependency, no browser-specif
 - The invoice-number counter is stored in that specific browser's local storage — tied to the browser/computer used. If you switch browsers or clear site data, the running number will reset to 01 for the current financial year (just type over it manually if so — nothing else breaks).
 - The Invoice History log lives the same way — this browser's local storage on this computer — and nothing writes it anywhere else automatically. Clearing site data, switching browsers, or moving to a different computer will show an empty History tab. Use **Download JSON** beforehand to keep a portable backup, and **Upload JSON** afterward (on the new browser/computer) to bring your invoices back — it merges into whatever's already there rather than replacing it, so it's safe to upload even if some invoices already exist locally.
 - The `invoicing/<Client>/` folders (where you move each downloaded PDF) remain the actual PDF record of every invoice regardless of the above — the History tab and its JSON backups are for quickly finding, searching, and re-downloading a past invoice; they don't replace keeping the PDFs themselves.
+
+## Sidmark expense statement import
+
+In the Sidmark tab, upload a SwilERP .xls or .xlsx statement. The app joins
+continuation lines, retains Date, Voucher, Particulars and Debit Amount, and
+fills the Re-imbursement of Expenses taxable value with the debit total.
+The preview offers a cleaned .xlsx download configured for one landscape
+A4 page. The original file stays unchanged. Keep xlsx.full.min.js and
+expense_statement.js beside invoice_generator.html for offline use.
+
+The December sample contains 50 transactions totaling ₹54,087.
+Statements with nonzero credits or a mismatched reported total require
+manual review. Manual taxable-value entry remains available.

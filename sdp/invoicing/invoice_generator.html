@@ -568,6 +568,22 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     <!-- SIDMARK PANEL: flat, flexible line items -->
     <div class="card client-panel" id="panel-sidmark">
       <h2>Line Items</h2>
+      <div class="calc-note" style="margin-bottom:16px;">
+        <b>Sidmark expense statement</b>
+        <p>Upload the monthly SwilERP Excel statement to review its transactions and fill Re-imbursement of Expenses.</p>
+        <input id="expenseFile" type="file" accept=".xls,.xlsx" aria-label="Upload expense statement">
+        <p id="expenseStatus" role="status"></p>
+        <div id="expenseReview" hidden>
+          <div style="overflow:auto; max-height:340px;">
+            <table class="items" style="white-space:nowrap; width:100%;">
+              <thead><tr><th>Date</th><th>Voucher</th><th>Particulars</th><th>Debit (₹)</th></tr></thead>
+              <tbody id="expenseRows"></tbody>
+            </table>
+          </div>
+          <p id="expenseTotal"></p>
+          <button class="secondary small" id="expenseExcel" type="button">Download cleaned statement Excel</button>
+        </div>
+      </div>
       <table class="items">
         <thead>
           <tr>
@@ -690,6 +706,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
 </div>
 
+<script src="xlsx.full.min.js"></script>
+<script src="expense_statement.js"></script>
 <script>
 (function(){
   "use strict";
@@ -982,6 +1000,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       tr.remove(); recalcActive();
     });
   }
+  document.addEventListener("sidmark-expense-total", function(e){
+    var row = Array.from(itemsBody.querySelectorAll("tr")).find(function(tr){
+      return tr.querySelector(".rDesc").value.replace(/[^a-z]/gi, "").toLowerCase() === "reimbursementofexpenses";
+    });
+    if(!row){ addRow("Re-imbursement of Expenses", "996713", e.detail.total, 18); }
+    else { row.querySelector(".rTaxable").value = e.detail.total; }
+    recalcActive();
+  });
   document.getElementById("addRowBtn").addEventListener("click", function(){ addRow(); });
 
   function seedSidmarkRows(){
@@ -1496,7 +1522,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   });
   document.getElementById("resetBtn").addEventListener("click", function(){
     if(!confirm("Clear the current client's entered numbers?")) return;
-    if(activeClientKey === "sidmark"){ seedSidmarkRows(); }
+    if(activeClientKey === "sidmark"){ seedSidmarkRows(); document.dispatchEvent(new Event("sidmark-expense-reset")); }
     else if(activeClientKey === "mankind"){ mkNetSalesEl.value=""; mkSalesReturnEl.value="0"; }
     else { pnTier1El.value=""; pnTier2El.value=""; }
     recalcActive();
