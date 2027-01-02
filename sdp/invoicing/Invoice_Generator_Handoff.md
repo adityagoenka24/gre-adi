@@ -106,7 +106,8 @@ In the Sidmark tab, upload a SwilERP .xls or .xlsx statement. The app joins
 continuation lines, retains Date, Voucher, Particulars and Debit Amount, and
 fills the Re-imbursement of Expenses taxable value with the debit total.
 The preview offers a cleaned .xlsx download configured for one landscape
-A4 page. The original file stays unchanged. Keep xlsx.full.min.js and
+A4 page with printed gridlines. The heading includes the month derived from
+transaction dates. The original file stays unchanged. Keep xlsx.full.min.js and
 expense_statement.js beside invoice_generator.html for offline use.
 
 The December sample contains 50 transactions totaling ₹54,087.

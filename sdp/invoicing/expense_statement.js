@@ -54,14 +54,31 @@
   return {parse};
 });
 
+function statementMonth(entries){
+  const months = new Set();
+  for(const entry of entries){
+    const date = String(entry.date).trim();
+    const match = date.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/);
+    const iso = date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const year = match ? Number(match[3]) : iso ? Number(iso[1]) : 0;
+    const month = match ? Number(match[2]) : iso ? Number(iso[2]) : 0;
+    if(year >= 1900 && month >= 1 && month <= 12)
+      months.add(year + "-" + String(month).padStart(2,"0"));
+  }
+  return Array.from(months).sort().map(value => {
+    const [year, month] = value.split("-").map(Number);
+    return new Date(year, month - 1, 1).toLocaleDateString("en-IN", {month:"long", year:"numeric"});
+  }).join(", ") || "Month unavailable";
+}
+
 function buildExpenseWorkbook(XLSX, result){
-const rows = [["S.D. Pharmaceuticals — Sidmark Expense Statement"], [],
+const rows = [["S.D. Pharmaceuticals — Sidmark Expense Statement"], [statementMonth(result.entries)],
   ["Date", "Voucher", "Particulars", "Debit Amount"],
   ...result.entries.map(e => [e.date, e.voucher, e.description, e.debit]),
   ["", "", "Total", result.total]];
 const sheet = XLSX.utils.aoa_to_sheet(rows);
 sheet["!cols"] = [{wch:13},{wch:15},{wch:Math.max(40, ...result.entries.map(e => e.description.length + 3))},{wch:18}];
-sheet["!merges"] = [XLSX.utils.decode_range("A1:D1")];
+sheet["!merges"] = [XLSX.utils.decode_range("A1:D1"), XLSX.utils.decode_range("A2:D2")];
 for(let r=3; r<rows.length; r++) if(sheet["D"+(r+1)]) sheet["D"+(r+1)].z = "#,##0.00";
 const book = XLSX.utils.book_new();
 XLSX.utils.book_append_sheet(book, sheet, "Expenses");
@@ -71,7 +88,7 @@ const zip = XLSX.CFB.read(new Uint8Array(bytes), {type:"buffer"});
 const part = XLSX.CFB.find(zip, "/xl/worksheets/sheet1.xml");
 let xml = new TextDecoder().decode(part.content);
 xml = xml.replace("<dimension", '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension');
-const page = '<pageMargins left="0.25" right="0.25" top="0.3" bottom="0.3" header="0.1" footer="0.1"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="1"/>';
+const page = '<printOptions gridLines="1" gridLinesSet="1"/><pageMargins left="0.25" right="0.25" top="0.3" bottom="0.3" header="0.1" footer="0.1"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="1"/>';
 if(xml.includes("<ignoredErrors>")) xml = xml.replace("<ignoredErrors>", page + "<ignoredErrors>");
 else xml = xml.replace("</worksheet>", page + "</worksheet>");
 XLSX.CFB.utils.cfb_add(zip, "/xl/worksheets/sheet1.xml", new TextEncoder().encode(xml));
